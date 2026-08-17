@@ -1,5 +1,3 @@
-import { SoundcheckChecklist } from "./SoundcheckChecklist";
-
 const channels = [
   {
     number: 1,
@@ -76,13 +74,27 @@ const setupSteps = [
   },
 ];
 
-const openItems = [
-  "CH 3 · CH 4 보컬 담당자",
-  "CH 5–12 입력 소스와 담당자",
-  "Electronic Drum 모델·출력·채널",
-  "악기별 최종 입력 채널",
-  "Apollo–ADA8200 연결과 라우팅",
-  "마이크 스탠드와 케이블 수량",
+const soundcheckItems = [
+  {
+    title: "전원을 순서대로 켭니다",
+    body: "Power station과 오디오 장비를 먼저 켜고, QSC 메인 스피커는 마지막에 켭니다.",
+  },
+  {
+    title: "UAD Console 신호를 봅니다",
+    body: "보컬과 악기를 하나씩 연주하며 각 채널 미터가 움직이고 MUTE가 꺼져 있는지 확인합니다.",
+  },
+  {
+    title: "메인 스피커를 확인합니다",
+    body: "MONITOR L/R → QSC A IN 연결, INPUT A · LINE, GAIN A · 0 dB를 확인한 뒤 MONITOR 레벨을 천천히 올립니다.",
+  },
+  {
+    title: "인이어 네 대를 확인합니다",
+    body: "Voxfull 전원과 배터리, UAD Console CUE MIX의 채널별 레벨과 마스터 레벨을 확인합니다.",
+  },
+  {
+    title: "한 곡을 함께 테스트합니다",
+    body: "메인과 각 인이어 밸런스를 짧게 확인하고 UAD Console과 REAPER 설정을 저장합니다.",
+  },
 ];
 
 export default function Home() {
@@ -644,33 +656,94 @@ export default function Home() {
           <div className="section-heading split-heading heading-on-dark">
             <div>
               <p className="eyebrow eyebrow-light">06 · SOUNDCHECK</p>
-              <h2>예배 전 최종 확인</h2>
+              <h2>짧고 확실하게 확인합니다</h2>
             </div>
             <p>
-              체크한 항목은 이 기기에 저장됩니다. 다음 셋업 때 다시 이어서
-              확인할 수 있습니다.
+              복잡한 체크박스 없이, 위에서 아래로 한 번씩 확인하면 준비가
+              끝납니다.
             </p>
           </div>
 
-          <div className="soundcheck-layout">
-            <SoundcheckChecklist />
+          <ol className="simple-soundcheck" aria-label="간단한 사운드체크 순서">
+            {soundcheckItems.map((item, index) => (
+              <li key={item.title}>
+                <span className="soundcheck-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ol>
 
-            <aside className="open-decisions" aria-labelledby="open-title">
-              <span className="decision-label">OPEN DECISIONS · 07</span>
-              <h3 id="open-title">아직 결정이 필요합니다</h3>
-              <p>
-                빈칸은 실수가 아니라 다음 리허설에서 함께 정할 항목입니다.
-              </p>
-              <ul>
-                {openItems.map((item, index) => (
-                  <li key={item}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <a href="#channels">채널표로 돌아가기 <span aria-hidden="true">↑</span></a>
-            </aside>
+          <div className="troubleshooting-heading">
+            <div>
+              <span>COMMON TROUBLESHOOTING</span>
+              <h3>소리가 안 날 때</h3>
+            </div>
+            <p>볼륨을 낮춘 뒤, 각 항목을 위에서 아래 순서로 확인하세요.</p>
+          </div>
+
+          <div className="troubleshooting-grid">
+            <article className="troubleshooting-card main-output-trouble">
+              <div className="trouble-card-header">
+                <span>01 · MAIN OUTPUT</span>
+                <strong aria-hidden="true">QSC</strong>
+              </div>
+              <h4>메인 스피커에서<br />소리가 안 나요</h4>
+              <ol>
+                <li>
+                  <strong>전원</strong>
+                  <p>Battery bank가 켜져 있고 QSC 후면의 POWER 표시등이 들어오는지 확인합니다.</p>
+                </li>
+                <li>
+                  <strong>케이블</strong>
+                  <p>Apollo MONITOR L/R이 각 스피커 후면의 MIC/LINE <b>A IN</b>에 끝까지 연결되어 있는지 확인합니다.</p>
+                </li>
+                <li>
+                  <strong>QSC 설정</strong>
+                  <p>화면에 <b>A · LINE</b>이 표시되고 GAIN A가 OFF가 아닌 0 dB 위치인지 확인합니다.</p>
+                </li>
+                <li>
+                  <strong>UAD Console</strong>
+                  <p>채널과 MONITOR가 MUTE되지 않았고 출력 미터가 움직이는지 확인한 뒤 Apollo MONITOR를 천천히 올립니다.</p>
+                </li>
+              </ol>
+            </article>
+
+            <article className="troubleshooting-card iem-output-trouble">
+              <div className="trouble-card-header">
+                <span>02 · IN-EAR</span>
+                <strong aria-hidden="true">IEM</strong>
+              </div>
+              <h4>인이어에서<br />소리가 안 나요</h4>
+              <ol>
+                <li>
+                  <strong>전원과 배터리</strong>
+                  <p>Voxfull 송신기와 수신기가 모두 켜져 있고 수신기 배터리가 충분한지 확인합니다.</p>
+                </li>
+                <li>
+                  <strong>연결</strong>
+                  <p>송신기 입력 케이블과 이어폰 플러그가 끝까지 연결되어 있는지 확인합니다.</p>
+                </li>
+                <li>
+                  <strong>UAD Console CUE MIX</strong>
+                  <p>해당 채널의 CUE SEND와 CUE 마스터 레벨이 올라가 있고 MUTE되지 않았는지 확인합니다.</p>
+                </li>
+                <li>
+                  <strong>수신기 설정</strong>
+                  <p>송신기와 수신기 채널을 맞춘 뒤, 귀를 보호하도록 수신기 볼륨을 낮은 위치부터 올립니다.</p>
+                </li>
+              </ol>
+            </article>
+          </div>
+
+          <div className="troubleshooting-safety">
+            <span aria-hidden="true">!</span>
+            <p>
+              케이블을 다시 꽂거나 설정을 바꾸기 전에는 Apollo MONITOR와
+              인이어 수신기 볼륨을 먼저 낮추세요.
+            </p>
           </div>
         </div>
       </section>

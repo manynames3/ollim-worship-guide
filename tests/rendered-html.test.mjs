@@ -48,7 +48,12 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /꽃과 말씀 나눔팀/);
   assert.match(html, /기도팀/);
   assert.match(html, /두 팀 모두 이 버스킹 미션의 중요한 사역입니다/);
-  assert.match(html, /예배 전 최종 확인/);
+  assert.match(html, /짧고 확실하게 확인합니다/);
+  assert.match(html, /메인 스피커에서/);
+  assert.match(html, /인이어에서/);
+  assert.match(html, /MIC\/LINE/);
+  assert.match(html, /UAD Console CUE MIX/);
+  assert.doesNotMatch(html, /OPEN DECISIONS|아직 결정이 필요합니다|LIVE PROGRESS|type=["']checkbox["']/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });
 
@@ -59,10 +64,12 @@ test("removes the disposable starter preview", async () => {
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /SoundcheckChecklist/);
+  assert.match(page, /soundcheckItems/);
+  assert.doesNotMatch(page, /SoundcheckChecklist|openItems|open-decisions/);
   assert.match(layout, /Ollim Worship · Busking Mission/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(layout, /Starter Project|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   await assert.rejects(access(new URL("app/_sites-preview", templateRoot)));
+  await assert.rejects(access(new URL("../app/SoundcheckChecklist.tsx", import.meta.url)));
 });
