@@ -39,6 +39,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /12채널 입력표/);
   assert.match(html, /UA Apollo x4/);
   assert.match(html, /src=["']\/media\/behringer-ada8200\.webp["']/);
+  assert.match(html, /Sony α7 IV/);
+  assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
+  assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
   assert.match(html, /MONITOR L/);
   assert.match(html, /Left QSC · A IN/);
   assert.match(html, /INPUT A/);
