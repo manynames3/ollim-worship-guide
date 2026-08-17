@@ -197,9 +197,30 @@ export default function Home() {
                 <span>TEAM 01</span>
                 <strong>SHARE</strong>
               </div>
-              <div className="mission-symbol flower-symbol" aria-hidden="true">
-                <span>✦</span>
+
+              <div className="flower-team-gallery">
+                <figure>
+                  <img
+                    src="/media/flower-share-1.webp"
+                    alt="꽃과 말씀 카드가 담긴 꽃다발을 들고 있는 참가자"
+                    width="1400"
+                    height="1050"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure>
+                  <img
+                    src="/media/flower-share-2.webp"
+                    alt="장미와 함께 포장된 말씀 카드의 가까운 모습"
+                    width="1050"
+                    height="1400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
               </div>
+
               <div className="mission-card-copy">
                 <small>FLOWER + BIBLE VERSE SHARE TEAM</small>
                 <h3>꽃과 말씀 나눔팀</h3>

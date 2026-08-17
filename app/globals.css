@@ -544,6 +544,37 @@ section[id] {
   background: #f3b987;
 }
 
+.flower-team-gallery {
+  height: 196px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(110px, 0.75fr);
+  gap: 10px;
+  margin: 30px 0 26px;
+}
+
+.flower-team-gallery figure {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(16, 32, 29, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.flower-team-gallery img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.flower-team-gallery figure:first-child img {
+  object-position: center 48%;
+}
+
+.flower-team-gallery figure:last-child img {
+  object-position: center 36%;
+}
+
 .prayer-team {
   background: #cbd7ff;
 }
@@ -576,23 +607,6 @@ section[id] {
   place-items: center;
   border-radius: 50%;
   transform: translateX(50%);
-}
-
-.flower-symbol {
-  background:
-    radial-gradient(circle at 50% 50%, var(--lime) 0 17%, transparent 18%),
-    radial-gradient(ellipse at 50% 17%, #fff8df 0 23%, transparent 24%),
-    radial-gradient(ellipse at 83% 50%, #fff8df 0 23%, transparent 24%),
-    radial-gradient(ellipse at 50% 83%, #fff8df 0 23%, transparent 24%),
-    radial-gradient(ellipse at 17% 50%, #fff8df 0 23%, transparent 24%);
-  filter: drop-shadow(0 22px 28px rgba(80, 38, 16, 0.16));
-  transform: translateX(50%) rotate(11deg);
-}
-
-.flower-symbol span {
-  color: var(--ink);
-  font-size: 1.8rem;
-  transform: rotate(-11deg);
 }
 
 .prayer-symbol {
@@ -2425,6 +2439,17 @@ section[id] {
     min-height: 470px;
     padding: 22px;
     border-radius: 22px;
+  }
+
+  .flower-team-gallery {
+    height: 160px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(88px, 0.75fr);
+    gap: 8px;
+    margin: 24px 0 20px;
+  }
+
+  .flower-team-gallery figure {
+    border-radius: 14px;
   }
 
   .mission-symbol {
