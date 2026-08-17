@@ -152,8 +152,8 @@ export default function Home() {
         </a>
         <nav className="top-nav" aria-label="주요 메뉴">
           <a href="#mission">미션 팀</a>
-          <a href="#flow">신호 흐름</a>
           <a href="#setup">연결 순서</a>
+          <a href="#flow">신호 흐름</a>
           <a href="#channels">채널표</a>
           <a href="#gear">장비</a>
           <a href="#soundcheck">사운드체크</a>
@@ -374,11 +374,50 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section setup-section" id="setup">
+        <div className="page-shell">
+          <div className="section-heading split-heading">
+            <div>
+              <p className="eyebrow">02 · SETUP</p>
+              <h2>다섯 단계로 준비합니다</h2>
+            </div>
+            <p>
+              위에서 아래 순서대로 진행하세요. 출력은 항상 낮춘 상태에서
+              시작합니다.
+            </p>
+          </div>
+
+          <div className="setup-list">
+            {setupSteps.map((step) => (
+              <article className="setup-step" key={step.number}>
+                <div className="step-index">
+                  <strong>{step.number}</strong>
+                  <span>{step.label}</span>
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <span className="step-arrow" aria-hidden="true">↘</span>
+              </article>
+            ))}
+          </div>
+
+          <div className="safety-note">
+            <strong>SAFE START</strong>
+            <p>
+              모든 케이블은 QSC 스피커 전원을 켜기 전에 먼저 연결하세요.
+              스피커가 이미 켜져 있다면 Apollo 또는 UAD Console의 메인 출력을
+              MUTE한 뒤 연결합니다. 연결과 전원 순서를 확인한 후 MUTE를
+              해제하고 메인 스피커 볼륨을 천천히 올리세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="section flow-section" id="flow">
         <div className="page-shell">
           <div className="section-heading split-heading">
             <div>
-              <p className="eyebrow">02 · SIGNAL FLOW</p>
+              <p className="eyebrow">03 · SIGNAL FLOW</p>
               <h2>소리가 이동하는 경로</h2>
             </div>
             <p>
@@ -455,45 +494,6 @@ export default function Home() {
                 라우팅은 전원을 올리기 전에 확인하세요.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section setup-section" id="setup">
-        <div className="page-shell">
-          <div className="section-heading split-heading">
-            <div>
-              <p className="eyebrow">03 · SETUP</p>
-              <h2>다섯 단계로 준비합니다</h2>
-            </div>
-            <p>
-              위에서 아래 순서대로 진행하세요. 출력은 항상 낮춘 상태에서
-              시작합니다.
-            </p>
-          </div>
-
-          <div className="setup-list">
-            {setupSteps.map((step) => (
-              <article className="setup-step" key={step.number}>
-                <div className="step-index">
-                  <strong>{step.number}</strong>
-                  <span>{step.label}</span>
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <span className="step-arrow" aria-hidden="true">↘</span>
-              </article>
-            ))}
-          </div>
-
-          <div className="safety-note">
-            <strong>SAFE START</strong>
-            <p>
-              모든 케이블은 QSC 스피커 전원을 켜기 전에 먼저 연결하세요.
-              스피커가 이미 켜져 있다면 Apollo 또는 UAD Console의 메인 출력을
-              MUTE한 뒤 연결합니다. 연결과 전원 순서를 확인한 후 MUTE를
-              해제하고 메인 스피커 볼륨을 천천히 올리세요.
-            </p>
           </div>
         </div>
       </section>

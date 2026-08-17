@@ -42,6 +42,19 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /href=["']\/apple-touch-icon\.png["']/);
   assert.match(html, /음악으로 연결하고/);
   assert.match(html, /말씀과 기도로 함께합니다/);
+  assert.match(html, /02 · SETUP/);
+  assert.match(html, /03 · SIGNAL FLOW/);
+  assert.doesNotMatch(html, /02 · SIGNAL FLOW|03 · SETUP/);
+  const missionIndex = html.indexOf('id="mission"');
+  const setupIndex = html.indexOf('id="setup"');
+  const flowIndex = html.indexOf('id="flow"');
+  const channelsIndex = html.indexOf('id="channels"');
+  assert.ok(
+    missionIndex < setupIndex &&
+      setupIndex < flowIndex &&
+      flowIndex < channelsIndex,
+    "Setup should be section 02 before Signal Flow section 03",
+  );
   assert.match(html, /12채널 입력표/);
   assert.match(html, /Acoustic Guitar \(Taylor\)/);
   assert.match(html, /Acoustic Guitar \(Martin\)/);
