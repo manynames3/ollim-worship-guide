@@ -14,14 +14,14 @@ const channels = [
   {
     number: 3,
     source: "Sennheiser E945",
-    status: "assign",
-    label: "마이크 확정",
+    status: "ready",
+    label: "확정",
   },
   {
     number: 4,
     source: "Sennheiser E945",
-    status: "assign",
-    label: "마이크 확정",
+    status: "ready",
+    label: "확정",
   },
   {
     number: 5,
@@ -506,8 +506,7 @@ export default function Home() {
               <h2>12채널 입력표</h2>
             </div>
             <div className="channel-legend" aria-label="채널 상태 범례">
-              <span><i className="legend-ready" />확정 8</span>
-              <span><i className="legend-assign" />마이크 확정 2</span>
+              <span><i className="legend-ready" />확정 10</span>
               <span><i className="legend-empty" />비어 있음 2</span>
             </div>
           </div>

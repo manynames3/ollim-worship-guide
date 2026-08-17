@@ -1125,7 +1125,6 @@ section[id] {
 }
 
 .legend-ready { background: var(--mint); }
-.legend-assign { background: var(--amber); }
 .legend-empty { border: 1px solid rgba(255, 255, 255, 0.75); }
 
 .channel-group + .channel-group {
@@ -1215,7 +1214,6 @@ section[id] {
 }
 
 .channel-ready { --channel-accent: var(--mint); }
-.channel-assign { --channel-accent: var(--amber); }
 .channel-empty { --channel-accent: rgba(255, 255, 255, 0.46); }
 
 .channel-topline {
