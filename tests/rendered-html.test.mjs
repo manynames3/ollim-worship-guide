@@ -53,6 +53,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /비어 있음 2/);
   assert.match(html, /6 ASSIGNED · 2 EMPTY/);
   assert.doesNotMatch(html, /입력 미정 8|8 INPUTS TBD/);
+  assert.match(html, /<li><span>Keyboard<\/span><strong>Yamaha P-45<\/strong><\/li>/);
+  assert.match(html, /<li><span>Elec Guitar<\/span><strong>Telecaster Type<\/strong><\/li>/);
+  assert.match(html, /<li><span>Bass<\/span><strong>Ibanez Soundgear<\/strong><\/li>/);
+  assert.match(html, /<li><span>Elec Drum<\/span><strong>TBD<\/strong><\/li>/);
+  assert.doesNotMatch(html, /Headphone out/);
   assert.match(html, /UA Apollo x4/);
   assert.match(html, /src=["']\/media\/behringer-ada8200\.webp["']/);
   assert.match(html, /Sony α7 IV/);

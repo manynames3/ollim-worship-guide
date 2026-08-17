@@ -696,10 +696,10 @@ export default function Home() {
               <span className="card-kicker">INSTRUMENTS</span>
               <h3>악기</h3>
               <ul>
-                <li><span>Yamaha P-45</span><strong>Headphone out</strong></li>
-                <li><span>Telecaster Type</span><strong>Elec Guitar</strong></li>
-                <li><span>Ibanez Soundgear</span><strong>Bass</strong></li>
-                <li><span>Electronic Drum</span><strong>TBD</strong></li>
+                <li><span>Keyboard</span><strong>Yamaha P-45</strong></li>
+                <li><span>Elec Guitar</span><strong>Telecaster Type</strong></li>
+                <li><span>Bass</span><strong>Ibanez Soundgear</strong></li>
+                <li><span>Elec Drum</span><strong>TBD</strong></li>
               </ul>
             </article>
             <article className="compact-gear-card stage-card">
