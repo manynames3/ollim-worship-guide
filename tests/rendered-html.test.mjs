@@ -131,6 +131,14 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Left QSC · A IN/);
   assert.match(html, /INPUT A/);
   assert.match(html, /GAIN A/);
+  const qscGuideStart = html.indexOf('id="qsc-connection-title"');
+  const qscGuideEnd = html.indexOf('class="qsc-panel-figure"');
+  const qscGuide = html.slice(qscGuideStart, qscGuideEnd);
+  assert.match(qscGuide, /XLR ×2/);
+  assert.match(qscGuide, /메인 스피커 연결에는 XLR 케이블 2개만 사용합니다/);
+  assert.match(qscGuide, /1\/4″[\s\S]*케이블은 메인 출력에 사용하지 않습니다/);
+  assert.doesNotMatch(qscGuide, /TRS → XLR|TRS → TRS|Balanced ×2/);
+  assert.match(html, /XLR Main Cables/);
   assert.match(html, /QSC 스피커 전원을 켜기 전에 먼저 연결하세요/);
   assert.match(html, /Apollo 또는 UAD Console의 메인 출력을/);
   assert.match(html, /MUTE한 뒤 연결합니다/);

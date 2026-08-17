@@ -706,7 +706,7 @@ export default function Home() {
                 <li><span>Mic Stands</span><strong>수량 확인</strong></li>
                 <li><span>XLR Mic Cables</span><strong>수량 확인</strong></li>
                 <li><span>1/4″ Instrument Cables</span><strong>수량 확인</strong></li>
-                <li><span>Balanced TRS Main Cables</span><strong>×2 · L/R</strong></li>
+                <li><span>XLR Main Cables</span><strong>×2 · L/R</strong></li>
                 <li><span>Power Station</span><strong>모델 확인</strong></li>
               </ul>
             </article>
@@ -775,15 +775,14 @@ export default function Home() {
               <div className="qsc-setting-grid" aria-label="QSC 입력 설정">
                 <div><small>INPUT A</small><strong>LINE</strong></div>
                 <div><small>GAIN A</small><strong>0 dB</strong></div>
-                <div><small>CABLES</small><strong>Balanced ×2</strong></div>
+                <div><small>CABLES</small><strong>XLR ×2</strong></div>
               </div>
 
               <div className="qsc-cable-note">
                 <strong>케이블</strong>
                 <p>
-                  밸런스 1/4″ TRS → XLR(M), 또는 TRS → TRS 케이블 2개를
-                  사용합니다. 일반 TS 악기 케이블은 메인 출력에 사용하지
-                  않습니다.
+                  메인 스피커 연결에는 XLR 케이블 2개만 사용합니다. 1/4″
+                  케이블은 메인 출력에 사용하지 않습니다.
                 </p>
               </div>
 
