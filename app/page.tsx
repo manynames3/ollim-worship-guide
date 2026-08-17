@@ -1144,6 +1144,7 @@ export default function Home() {
         <a href="#setup"><span>02</span>셋업·체크</a>
         <a href="#flow"><span>03</span>흐름</a>
         <a href="#channels"><span>04</span>채널</a>
+        <a href="#workstation"><span>05</span>제어·녹음</a>
         <a href="#gear"><span>06</span>장비</a>
       </nav>
     </main>

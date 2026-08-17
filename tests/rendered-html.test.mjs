@@ -118,13 +118,20 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   );
   assert.match(
     mobileDock,
-    /<span>01<\/span>미션[\s\S]*<span>02<\/span>셋업·체크[\s\S]*<span>03<\/span>흐름[\s\S]*<span>04<\/span>채널[\s\S]*<span>06<\/span>장비/,
+    /<span>01<\/span>미션[\s\S]*<span>02<\/span>셋업·체크[\s\S]*<span>03<\/span>흐름[\s\S]*<span>04<\/span>채널[\s\S]*<span>05<\/span>제어·녹음[\s\S]*<span>06<\/span>장비/,
   );
+  assert.match(mobileDock, /href="#workstation"><span>05<\/span>제어·녹음/);
+  assert.equal((mobileDock.match(/<a /g) ?? []).length, 6);
   assert.doesNotMatch(mobileDock, /href="#soundcheck"/);
   assert.equal(
     (html.match(/class="gear-card software-card"/g) ?? []).length,
     1,
     "The MacBook workstation panel should render once",
+  );
+  const workstationSection = html.slice(workstationIndex, gearIndex);
+  assert.match(
+    workstationSection,
+    /src="\/media\/uad-console\.jpg"[\s\S]*src="\/media\/reaper-daw\.jpg"/,
   );
   const setupSection = html.slice(setupIndex, flowIndex);
   assert.match(setupSection, /장비 관리/);
@@ -395,4 +402,32 @@ test("visually separates the camera and teamwear sections", async () => {
   assert.match(cameraRule, /padding\s*:\s*76px 0 30px/);
   assert.match(teamwearRule, /padding\s*:\s*30px 0 76px/);
   assert.match(teamwearRule, /border-top\s*:\s*1px solid/);
+});
+
+test("stacks workstation screenshots and keeps mobile navigation coherent", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const softwareCardRule =
+    css.match(/\.software-card\s*\{([^}]*)\}/)?.[1] ?? "";
+  const softwareStackRule =
+    css.match(/\.software-stack\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobileStart = css.indexOf("@media (max-width: 680px)");
+  const mobileEnd = css.indexOf("@media (max-width: 360px)", mobileStart);
+  const mobileCss = css.slice(mobileStart, mobileEnd);
+  const mobileHeaderRule =
+    mobileCss.match(/\.site-header\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobileDockRule =
+    mobileCss.match(/\.mobile-dock\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(softwareCardRule, /grid-template-columns\s*:\s*1fr/);
+  assert.match(softwareCardRule, /grid-template-rows\s*:\s*auto auto auto/);
+  assert.match(softwareStackRule, /grid-template-columns\s*:\s*1fr/);
+  assert.match(softwareStackRule, /grid-row\s*:\s*3/);
+  assert.match(mobileHeaderRule, /position\s*:\s*absolute/);
+  assert.match(
+    mobileDockRule,
+    /grid-template-columns\s*:\s*repeat\(6, minmax\(0, 1fr\)\)/,
+  );
 });

@@ -1627,10 +1627,10 @@ section[id] {
 .software-card {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1.58fr);
-  grid-template-rows: auto 1fr;
-  gap: 24px 32px;
-  min-height: 520px;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 24px;
+  min-height: auto;
   background: var(--ink);
   color: var(--white);
 }
@@ -1643,11 +1643,11 @@ section[id] {
 .software-stack {
   min-width: 0;
   display: grid;
-  grid-column: 2;
-  grid-row: 2;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-self: center;
-  gap: 16px;
+  grid-column: 1;
+  grid-row: 3;
+  grid-template-columns: 1fr;
+  align-self: stretch;
+  gap: 24px;
 }
 
 .software-stack figure {
@@ -2983,6 +2983,7 @@ section[id] {
   }
 
   .site-header {
+    position: absolute;
     top: 10px;
     width: calc(100% - 20px);
     min-height: 62px;
@@ -3588,7 +3589,7 @@ section[id] {
     left: 10px;
     height: 68px;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     padding: 5px;
     border: 1px solid rgba(255, 255, 255, 0.5);
