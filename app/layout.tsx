@@ -18,6 +18,19 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Ollim Worship 버스킹 미션의 오디오 연결, 꽃과 말씀 나눔팀, 기도팀과 사운드체크 가이드.",
     applicationName: "Ollim Worship Busking Mission",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", type: "image/x-icon", sizes: "32x32" },
+        { url: "/favicon-16.png", type: "image/png", sizes: "16x16" },
+        { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+        { url: "/favicon-192.png", type: "image/png", sizes: "192x192" },
+        { url: "/favicon-512.png", type: "image/png", sizes: "512x512" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [
+        { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+      ],
+    },
     openGraph: {
       title: "Ollim Worship · Busking Mission",
       description: "음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다.",

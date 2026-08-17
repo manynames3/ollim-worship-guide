@@ -93,13 +93,13 @@ export default function Home() {
       <a className="skip-link" href="#mission">본문으로 바로가기</a>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Ollim Worship 홈">
-          <span className="brand-mark" aria-hidden="true">
-            O<span>/</span>W
-          </span>
-          <span className="brand-copy">
-            <strong>OLLIM</strong>
-            <small>WORSHIP</small>
-          </span>
+          <img
+            className="brand-logo header-brand-logo"
+            src="/media/ollim-worship-logo.png"
+            alt=""
+            width="1100"
+            height="496"
+          />
         </a>
         <nav className="top-nav" aria-label="주요 메뉴">
           <a href="#mission">미션 팀</a>
@@ -939,8 +939,15 @@ export default function Home() {
       <footer className="site-footer">
         <div className="page-shell footer-grid">
           <div className="footer-brand">
-            <span className="brand-mark" aria-hidden="true">O<span>/</span>W</span>
-            <div><strong>OLLIM WORSHIP</strong><small>AUDIO ONBOARDING</small></div>
+            <img
+              className="brand-logo footer-brand-logo"
+              src="/media/ollim-worship-logo.png"
+              alt="The Ollim Worship"
+              width="1100"
+              height="496"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <p>Connect with clarity. Worship with confidence.</p>
           <div className="footer-actions">

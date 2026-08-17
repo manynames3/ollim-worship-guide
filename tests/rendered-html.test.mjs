@@ -34,6 +34,12 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /<html[^>]+lang=["']ko["']/i);
   assert.match(html, /<title>Ollim Worship · Busking Mission<\/title>/i);
   assert.match(html, /src=["']\/og\.png["']/);
+  assert.match(html, /src=["']\/media\/ollim-worship-logo\.png["']/);
+  assert.match(html, /class=["']brand-logo header-brand-logo["'][^>]+alt=["']["']/);
+  assert.match(html, /class=["']brand-logo footer-brand-logo["'][^>]+alt=["']The Ollim Worship["']/);
+  assert.match(html, /href=["']\/favicon-16\.png["']/);
+  assert.match(html, /href=["']\/favicon-32\.png["']/);
+  assert.match(html, /href=["']\/apple-touch-icon\.png["']/);
   assert.match(html, /음악으로 연결하고/);
   assert.match(html, /말씀과 기도로 함께합니다/);
   assert.match(html, /12채널 입력표/);
@@ -89,10 +95,21 @@ test("removes the disposable starter preview", async () => {
 
   assert.match(page, /soundcheckItems/);
   assert.doesNotMatch(page, /SoundcheckChecklist|openItems|open-decisions/);
+  assert.doesNotMatch(page, /brand-mark|brand-copy/);
   assert.match(layout, /Ollim Worship · Busking Mission/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(layout, /Starter Project|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   await assert.rejects(access(new URL("app/_sites-preview", templateRoot)));
   await assert.rejects(access(new URL("../app/SoundcheckChecklist.tsx", import.meta.url)));
+  await Promise.all([
+    access(new URL("../public/media/ollim-worship-logo.png", import.meta.url)),
+    access(new URL("../public/favicon-16.png", import.meta.url)),
+    access(new URL("../public/favicon-32.png", import.meta.url)),
+    access(new URL("../public/favicon-192.png", import.meta.url)),
+    access(new URL("../public/favicon-512.png", import.meta.url)),
+    access(new URL("../public/apple-touch-icon.png", import.meta.url)),
+    access(new URL("../public/favicon.ico", import.meta.url)),
+  ]);
+  await assert.rejects(access(new URL("../public/favicon.svg", import.meta.url)));
 });

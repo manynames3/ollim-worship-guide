@@ -139,49 +139,27 @@ section[id] {
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
 }
 
 .brand {
   min-height: 48px;
 }
 
-.brand-mark {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.08em;
-  flex: 0 0 auto;
-  border-radius: 11px;
-  background: var(--ink);
-  color: var(--paper-bright);
-  font-size: 0.83rem;
-  font-weight: 900;
-  letter-spacing: -0.08em;
+.brand-logo {
+  width: auto;
+  display: block;
+  object-fit: contain;
+  background: #000;
 }
 
-.brand-mark span {
-  color: var(--lime);
+.header-brand-logo {
+  height: 48px;
+  border-radius: 8px;
 }
 
-.brand-copy {
-  display: grid;
-  line-height: 1;
-}
-
-.brand-copy strong {
-  font-size: 0.88rem;
-  letter-spacing: 0.16em;
-}
-
-.brand-copy small {
-  margin-top: 6px;
-  color: rgba(16, 32, 29, 0.58);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.27em;
+.footer-brand-logo {
+  height: 58px;
+  border-radius: 9px;
 }
 
 .top-nav {
@@ -2281,27 +2259,8 @@ section[id] {
   gap: 24px;
 }
 
-.footer-brand .brand-mark {
-  width: 40px;
-  height: 40px;
-}
-
-.footer-brand > div {
-  display: grid;
-  line-height: 1.2;
-}
-
-.footer-brand strong {
-  font-size: 0.69rem;
-  letter-spacing: 0.14em;
-}
-
-.footer-brand small {
-  margin-top: 3px;
-  color: rgba(16, 32, 29, 0.52);
-  font-size: 0.48rem;
-  font-weight: 750;
-  letter-spacing: 0.14em;
+.footer-brand {
+  min-height: 58px;
 }
 
 .site-footer p {
@@ -2643,14 +2602,9 @@ section[id] {
     min-height: 44px;
   }
 
-  .brand-mark {
-    width: 40px;
+  .header-brand-logo {
     height: 40px;
-    border-radius: 10px;
-  }
-
-  .brand-copy {
-    display: none;
+    border-radius: 7px;
   }
 
   .header-cta {
