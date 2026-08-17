@@ -1,18 +1,45 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Ollim Worship · Audio Onboarding",
-  description:
-    "Ollim Worship의 12채널 오디오 연결, 장비, 채널 배정과 사운드체크 가이드.",
-  applicationName: "Ollim Worship Audio Onboarding",
-  openGraph: {
-    title: "Ollim Worship · Audio Onboarding",
-    description: "연결부터 사운드체크까지, 한 화면에서.",
-    type: "website",
-    locale: "ko_KR",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("host") ?? "ollim-worship-guide.hangi87.chatgpt.site";
+  const forwardedProtocol = requestHeaders
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim();
+  const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1");
+  const protocol = forwardedProtocol ?? (isLocal ? "http" : "https");
+  const imageUrl = `${protocol}://${host}/og.png`;
+
+  return {
+    title: "Ollim Worship · Busking Mission",
+    description:
+      "Ollim Worship 버스킹 미션의 오디오 연결, 꽃과 말씀 나눔팀, 기도팀과 사운드체크 가이드.",
+    applicationName: "Ollim Worship Busking Mission",
+    openGraph: {
+      title: "Ollim Worship · Busking Mission",
+      description: "음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다.",
+      type: "website",
+      locale: "ko_KR",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: "Ollim Worship Busking Mission — Connect, Share, Pray",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Ollim Worship · Busking Mission",
+      description: "Connect · Share · Pray",
+      images: [imageUrl],
+    },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -100,14 +100,15 @@ export default function Home() {
           </span>
         </a>
         <nav className="top-nav" aria-label="주요 메뉴">
+          <a href="#mission">미션 팀</a>
           <a href="#flow">신호 흐름</a>
           <a href="#setup">연결 순서</a>
           <a href="#channels">채널표</a>
           <a href="#gear">장비</a>
           <a href="#soundcheck">사운드체크</a>
         </nav>
-        <a className="header-cta" href="#setup">
-          시작하기 <span aria-hidden="true">↘</span>
+        <a className="header-cta" href="#mission">
+          미션 보기 <span aria-hidden="true">↘</span>
         </a>
       </header>
 
@@ -124,14 +125,15 @@ export default function Home() {
             </h1>
             <p className="hero-lede">
               12개의 입력과 하나의 명확한 흐름. 처음 합류한 팀원도 이
-              페이지를 따라 예배 오디오를 준비할 수 있습니다.
+              페이지를 따라 오디오를 준비하고, 꽃과 말씀, 기도로 사람들을
+              섬길 수 있습니다.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#setup">
-                셋업 시작하기 <span aria-hidden="true">→</span>
+              <a className="button button-primary" href="#mission">
+                버스킹 미션 보기 <span aria-hidden="true">→</span>
               </a>
-              <a className="button button-ghost" href="#channels">
-                채널표 보기
+              <a className="button button-ghost" href="#setup">
+                오디오 셋업
               </a>
             </div>
             <div className="hero-facts" aria-label="시스템 요약">
@@ -145,7 +147,7 @@ export default function Home() {
               </div>
               <div>
                 <strong>02</strong>
-                <span>MAIN SPEAKERS</span>
+                <span>MISSION TEAMS</span>
               </div>
             </div>
           </div>
@@ -192,10 +194,70 @@ export default function Home() {
         </div>
         <div className="hero-ticker" aria-hidden="true">
           <div>
-            <span>CONNECT</span><i>•</i><span>ROUTE</span><i>•</i>
-            <span>CHECK</span><i>•</i><span>WORSHIP</span><i>•</i>
-            <span>CONNECT</span><i>•</i><span>ROUTE</span><i>•</i>
-            <span>CHECK</span><i>•</i><span>WORSHIP</span>
+            <span>CONNECT</span><i>•</i><span>SHARE</span><i>•</i>
+            <span>PRAY</span><i>•</i><span>WORSHIP</span><i>•</i>
+            <span>CONNECT</span><i>•</i><span>SHARE</span><i>•</i>
+            <span>PRAY</span><i>•</i><span>WORSHIP</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section mission-section" id="mission">
+        <div className="page-shell">
+          <div className="section-heading mission-heading">
+            <p className="eyebrow">01 · BUSKING MISSION</p>
+            <h2>
+              우리의 버스킹은
+              <span>음악으로 끝나지 않습니다.</span>
+            </h2>
+            <p>
+              좋은 사운드가 사람들의 발걸음을 멈추게 한다면, 따뜻한 나눔과
+              기도는 그 만남을 오래 남게 합니다.
+            </p>
+          </div>
+
+          <div className="mission-team-grid">
+            <article className="mission-team-card flower-team">
+              <div className="mission-card-topline">
+                <span>TEAM 01</span>
+                <strong>SHARE</strong>
+              </div>
+              <div className="mission-symbol flower-symbol" aria-hidden="true">
+                <span>✦</span>
+              </div>
+              <div className="mission-card-copy">
+                <small>FLOWER + BIBLE VERSE SHARE TEAM</small>
+                <h3>꽃과 말씀 나눔팀</h3>
+                <p>
+                  꽃과 성경 말씀을 함께 나누며 먼저 다가가 환영하고, 자연스럽게
+                  대화의 문을 엽니다.
+                </p>
+              </div>
+            </article>
+
+            <article className="mission-team-card prayer-team">
+              <div className="mission-card-topline">
+                <span>TEAM 02</span>
+                <strong>PRAY</strong>
+              </div>
+              <div className="mission-symbol prayer-symbol" aria-hidden="true">
+                <span>PRAY</span>
+              </div>
+              <div className="mission-card-copy">
+                <small>PRAYER TEAM</small>
+                <h3>기도팀</h3>
+                <p>
+                  버스킹 현장과 만나는 사람들을 위해 중보하고, 기도가 필요한
+                  분에게 조용히 다가가 함께 기도합니다.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div className="mission-statement">
+            <span>ONE MISSION · TWO TEAMS</span>
+            <strong>두 팀 모두 이 버스킹 미션의 중요한 사역입니다.</strong>
+            <p>음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다.</p>
           </div>
         </div>
       </section>
@@ -204,7 +266,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading">
             <div>
-              <p className="eyebrow">01 · SIGNAL FLOW</p>
+              <p className="eyebrow">02 · SIGNAL FLOW</p>
               <h2>소리가 이동하는 경로</h2>
             </div>
             <p>
@@ -267,7 +329,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading">
             <div>
-              <p className="eyebrow">02 · SETUP</p>
+              <p className="eyebrow">03 · SETUP</p>
               <h2>다섯 단계로 준비합니다</h2>
             </div>
             <p>
@@ -304,7 +366,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading heading-on-dark">
             <div>
-              <p className="eyebrow eyebrow-light">03 · CHANNEL MAP</p>
+              <p className="eyebrow eyebrow-light">04 · CHANNEL MAP</p>
               <h2>12채널 입력표</h2>
             </div>
             <div className="channel-legend" aria-label="채널 상태 범례">
@@ -382,7 +444,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading">
             <div>
-              <p className="eyebrow">04 · GEAR</p>
+              <p className="eyebrow">05 · GEAR</p>
               <h2>장비 한눈에 보기</h2>
             </div>
             <p>
@@ -540,7 +602,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading heading-on-dark">
             <div>
-              <p className="eyebrow eyebrow-light">05 · SOUNDCHECK</p>
+              <p className="eyebrow eyebrow-light">06 · SOUNDCHECK</p>
               <h2>예배 전 최종 확인</h2>
             </div>
             <p>
@@ -553,7 +615,7 @@ export default function Home() {
             <SoundcheckChecklist />
 
             <aside className="open-decisions" aria-labelledby="open-title">
-              <span className="decision-label">OPEN DECISIONS · 06</span>
+              <span className="decision-label">OPEN DECISIONS · 07</span>
               <h3 id="open-title">아직 결정이 필요합니다</h3>
               <p>
                 빈칸은 실수가 아니라 다음 리허설에서 함께 정할 항목입니다.
@@ -584,10 +646,11 @@ export default function Home() {
       </footer>
 
       <nav className="mobile-dock" aria-label="모바일 빠른 메뉴">
-        <a href="#setup"><span>01</span>셋업</a>
-        <a href="#channels"><span>02</span>채널</a>
-        <a href="#gear"><span>03</span>장비</a>
-        <a href="#soundcheck"><span>04</span>체크</a>
+        <a href="#mission"><span>01</span>미션</a>
+        <a href="#setup"><span>02</span>셋업</a>
+        <a href="#channels"><span>03</span>채널</a>
+        <a href="#gear"><span>04</span>장비</a>
+        <a href="#soundcheck"><span>05</span>체크</a>
       </nav>
     </main>
   );

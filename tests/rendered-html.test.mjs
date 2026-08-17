@@ -32,12 +32,16 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
 
   const html = await response.text();
   assert.match(html, /<html[^>]+lang=["']ko["']/i);
-  assert.match(html, /<title>Ollim Worship · Audio Onboarding<\/title>/i);
+  assert.match(html, /<title>Ollim Worship · Busking Mission<\/title>/i);
   assert.match(html, /연결부터/);
   assert.match(html, /12채널 입력표/);
   assert.match(html, /UA Apollo x4/);
   assert.match(html, /진선희/);
   assert.match(html, /박한별/);
+  assert.match(html, /FLOWER \+ BIBLE VERSE SHARE TEAM/);
+  assert.match(html, /꽃과 말씀 나눔팀/);
+  assert.match(html, /기도팀/);
+  assert.match(html, /두 팀 모두 이 버스킹 미션의 중요한 사역입니다/);
   assert.match(html, /예배 전 최종 확인/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });
@@ -50,7 +54,7 @@ test("removes the disposable starter preview", async () => {
   ]);
 
   assert.match(page, /SoundcheckChecklist/);
-  assert.match(layout, /Ollim Worship · Audio Onboarding/);
+  assert.match(layout, /Ollim Worship · Busking Mission/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(layout, /Starter Project|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);

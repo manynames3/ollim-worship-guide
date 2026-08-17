@@ -633,6 +633,228 @@ section[id] {
   word-break: keep-all;
 }
 
+.mission-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(242, 185, 95, 0.18), transparent 25%),
+    radial-gradient(circle at 88% 72%, rgba(142, 168, 255, 0.17), transparent 28%),
+    #f3f0e7;
+}
+
+.mission-heading {
+  max-width: 1040px;
+}
+
+.mission-heading h2 {
+  margin-top: 22px;
+  font-size: clamp(3rem, 5.7vw, 5.8rem);
+  font-weight: 790;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  word-break: keep-all;
+}
+
+.mission-heading h2 span {
+  display: block;
+  color: #d86645;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+}
+
+.mission-heading > p:last-child {
+  max-width: 620px;
+  margin-top: 28px;
+  color: rgba(16, 32, 29, 0.62);
+  font-size: 1rem;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+
+.mission-team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.mission-team-card {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 30px;
+  border: 1px solid rgba(16, 32, 29, 0.16);
+  border-radius: 28px;
+  isolation: isolate;
+}
+
+.mission-team-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(rgba(16, 32, 29, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 32, 29, 0.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.flower-team {
+  background: #f3b987;
+}
+
+.prayer-team {
+  background: #cbd7ff;
+}
+
+.mission-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mission-card-topline span,
+.mission-card-topline strong {
+  font-size: 0.58rem;
+  font-weight: 860;
+  letter-spacing: 0.16em;
+}
+
+.mission-card-topline span {
+  color: rgba(16, 32, 29, 0.48);
+}
+
+.mission-symbol {
+  position: absolute;
+  top: 78px;
+  right: 50%;
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: translateX(50%);
+}
+
+.flower-symbol {
+  background:
+    radial-gradient(circle at 50% 50%, var(--lime) 0 17%, transparent 18%),
+    radial-gradient(ellipse at 50% 17%, #fff8df 0 23%, transparent 24%),
+    radial-gradient(ellipse at 83% 50%, #fff8df 0 23%, transparent 24%),
+    radial-gradient(ellipse at 50% 83%, #fff8df 0 23%, transparent 24%),
+    radial-gradient(ellipse at 17% 50%, #fff8df 0 23%, transparent 24%);
+  filter: drop-shadow(0 22px 28px rgba(80, 38, 16, 0.16));
+  transform: translateX(50%) rotate(11deg);
+}
+
+.flower-symbol span {
+  color: var(--ink);
+  font-size: 1.8rem;
+  transform: rotate(-11deg);
+}
+
+.prayer-symbol {
+  border: 1px solid rgba(16, 32, 29, 0.18);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 34px rgba(255, 255, 255, 0.18);
+}
+
+.prayer-symbol::before,
+.prayer-symbol::after {
+  position: absolute;
+  width: 82px;
+  height: 126px;
+  border: 2px solid rgba(16, 32, 29, 0.52);
+  border-radius: 60px 60px 24px 24px;
+  content: "";
+}
+
+.prayer-symbol::before {
+  left: 34px;
+  transform: rotate(14deg);
+}
+
+.prayer-symbol::after {
+  right: 34px;
+  transform: rotate(-14deg);
+}
+
+.prayer-symbol span {
+  position: relative;
+  z-index: 2;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.55rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.mission-card-copy {
+  max-width: 520px;
+  margin-top: auto;
+}
+
+.mission-card-copy small {
+  color: rgba(16, 32, 29, 0.5);
+  font-size: 0.56rem;
+  font-weight: 860;
+  letter-spacing: 0.14em;
+}
+
+.mission-card-copy h3 {
+  margin-top: 10px;
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+}
+
+.mission-card-copy p {
+  max-width: 480px;
+  margin-top: 16px;
+  color: rgba(16, 32, 29, 0.68);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.mission-statement {
+  display: grid;
+  grid-template-columns: auto minmax(320px, 1fr) minmax(260px, 0.75fr);
+  align-items: center;
+  gap: 34px;
+  margin-top: 18px;
+  padding: 27px 30px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.mission-statement span {
+  color: var(--lime);
+  font-size: 0.58rem;
+  font-weight: 870;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.mission-statement strong {
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+
+.mission-statement p {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
 .flow-section {
   background: var(--paper-bright);
 }
@@ -1824,6 +2046,18 @@ section[id] {
     padding: 18px;
   }
 
+  .mission-team-card {
+    min-height: 510px;
+  }
+
+  .mission-statement {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mission-statement p {
+    grid-column: 2;
+  }
+
   .setup-step {
     min-height: 232px;
   }
@@ -1887,6 +2121,15 @@ section[id] {
 
   .signal-path {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mission-heading {
+    max-width: 800px;
+  }
+
+  .mission-team-card {
+    min-height: 500px;
+    padding: 25px;
   }
 
   .signal-node:last-of-type {
@@ -2049,6 +2292,65 @@ section[id] {
 
   .hero-ticker {
     height: 58px;
+  }
+
+  .mission-heading h2 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+
+  .mission-heading > p:last-child {
+    margin-top: 22px;
+    font-size: 0.92rem;
+  }
+
+  .mission-team-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mission-team-card {
+    min-height: 470px;
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .mission-symbol {
+    top: 70px;
+    width: 166px;
+    height: 166px;
+  }
+
+  .prayer-symbol::before,
+  .prayer-symbol::after {
+    width: 70px;
+    height: 112px;
+  }
+
+  .prayer-symbol::before {
+    left: 29px;
+  }
+
+  .prayer-symbol::after {
+    right: 29px;
+  }
+
+  .mission-card-copy h3 {
+    font-size: 2.25rem;
+  }
+
+  .mission-card-copy p {
+    font-size: 0.82rem;
+  }
+
+  .mission-statement {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 23px;
+  }
+
+  .mission-statement p {
+    grid-column: auto;
+    margin-top: 3px;
   }
 
   .section {
@@ -2284,7 +2586,7 @@ section[id] {
     left: 10px;
     height: 62px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     align-items: center;
     padding: 5px;
     border: 1px solid rgba(255, 255, 255, 0.5);
