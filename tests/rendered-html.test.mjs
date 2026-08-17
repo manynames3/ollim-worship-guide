@@ -48,6 +48,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /꽃과 말씀 나눔팀/);
   assert.match(html, /기도팀/);
   assert.match(html, /두 팀 모두 이 버스킹 미션의 중요한 사역입니다/);
+  assert.match(html, /우리는 기도로 시작하고/);
+  assert.match(html, /기도로 마칩니다/);
+  assert.match(html, /src=["']\/media\/prayer-start\.webp["']/);
+  assert.match(html, /src=["']\/media\/prayer-end\.webp["']/);
   assert.match(html, /짧고 확실하게 확인합니다/);
   assert.match(html, /메인 스피커에서/);
   assert.match(html, /인이어에서/);

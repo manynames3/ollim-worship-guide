@@ -694,6 +694,96 @@ section[id] {
   word-break: keep-all;
 }
 
+.prayer-rhythm {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.5fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.prayer-rhythm-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.prayer-rhythm-copy > span {
+  color: var(--lime);
+  font-size: 0.58rem;
+  font-weight: 860;
+  letter-spacing: 0.17em;
+}
+
+.prayer-rhythm-copy h3 {
+  margin-top: auto;
+  padding-top: 42px;
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+  word-break: keep-all;
+}
+
+.prayer-rhythm-copy h3 em {
+  display: block;
+  color: var(--lime);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.prayer-rhythm-copy p {
+  max-width: 420px;
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+.prayer-rhythm-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.prayer-moment {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(16, 32, 29, 0.14);
+  border-radius: 24px;
+  background: var(--paper-bright);
+}
+
+.prayer-moment img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.prayer-moment figcaption {
+  display: grid;
+  gap: 6px;
+  padding: 17px 19px 19px;
+}
+
+.prayer-moment figcaption small {
+  color: rgba(16, 32, 29, 0.46);
+  font-size: 0.5rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+}
+
+.prayer-moment figcaption strong {
+  font-size: 1rem;
+  letter-spacing: -0.035em;
+}
+
 .flow-section {
   background: var(--paper-bright);
 }
@@ -2133,6 +2223,14 @@ section[id] {
     max-width: 800px;
   }
 
+  .prayer-rhythm {
+    grid-template-columns: 1fr;
+  }
+
+  .prayer-rhythm-copy {
+    min-height: 280px;
+  }
+
   .mission-team-card {
     min-height: 500px;
     padding: 25px;
@@ -2366,6 +2464,33 @@ section[id] {
   .mission-statement p {
     grid-column: auto;
     margin-top: 3px;
+  }
+
+  .prayer-rhythm {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .prayer-rhythm-copy {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .prayer-rhythm-copy h3 {
+    padding-top: 36px;
+    font-size: clamp(2.1rem, 11vw, 3rem);
+  }
+
+  .prayer-rhythm-copy p {
+    margin-top: 18px;
+  }
+
+  .prayer-rhythm-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .prayer-moment {
+    border-radius: 20px;
   }
 
   .section {

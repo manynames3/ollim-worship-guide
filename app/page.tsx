@@ -234,6 +234,52 @@ export default function Home() {
             <strong>두 팀 모두 이 버스킹 미션의 중요한 사역입니다.</strong>
             <p>음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다.</p>
           </div>
+
+          <section className="prayer-rhythm" aria-labelledby="prayer-rhythm-title">
+            <div className="prayer-rhythm-copy">
+              <span>WE START WITH PRAYER · WE END WITH PRAYER</span>
+              <h3 id="prayer-rhythm-title">
+                우리는 기도로 시작하고,
+                <em>기도로 마칩니다.</em>
+              </h3>
+              <p>
+                준비보다 먼저 하나님의 인도하심을 구하고, 모든 만남과
+                열매를 감사로 올려 드리며 사역을 마칩니다.
+              </p>
+            </div>
+
+            <div className="prayer-rhythm-gallery">
+              <figure className="prayer-moment">
+                <img
+                  src="/media/prayer-start.webp"
+                  alt="버스킹 사역을 시작하기 전 함께 모여 기도하는 Ollim Worship 팀"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <small>START WITH PRAYER</small>
+                  <strong>시작의 기도</strong>
+                </figcaption>
+              </figure>
+
+              <figure className="prayer-moment">
+                <img
+                  src="/media/prayer-end.webp"
+                  alt="버스킹 사역을 마친 뒤 함께 모여 기도하는 Ollim Worship 팀"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <small>END WITH PRAYER</small>
+                  <strong>마침의 기도</strong>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
         </div>
       </section>
 
