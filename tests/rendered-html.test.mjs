@@ -191,4 +191,8 @@ test("keeps interface text at a readable minimum", async () => {
   }
 
   assert.deepEqual(violations, []);
+
+  const apolloImageRule = css.match(/\.interface-images img\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(apolloImageRule, /max-height\s*:\s*none/);
+  assert.match(apolloImageRule, /object-fit\s*:\s*cover/);
 });
