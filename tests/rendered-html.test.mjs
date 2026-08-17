@@ -85,7 +85,6 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Elec Guitar/);
   assert.match(html, /확정 10/);
   assert.match(html, /비어 있음 2/);
-  assert.match(html, /6 ASSIGNED · 2 EMPTY/);
   assert.doesNotMatch(html, /마이크 확정|channel-assign|입력 미정 8|8 INPUTS TBD/);
   assert.match(html, /<li><span>Acoustic Guitar 1<\/span><strong>Taylor<\/strong><\/li>/);
   assert.match(html, /<li><span>Acoustic Guitar 2<\/span><strong>Martin<\/strong><\/li>/);
@@ -98,6 +97,25 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.doesNotMatch(html, /Headphone out/);
   assert.match(html, /UA Apollo x4/);
   assert.match(html, /src=["']\/media\/behringer-ada8200\.webp["']/);
+  const adaCardStart = html.indexOf('class="gear-card expansion-card"');
+  const adaCardEnd = html.indexOf('class="gear-list-grid"', adaCardStart);
+  const adaCard = html.slice(adaCardStart, adaCardEnd);
+  assert.ok(
+    adaCardStart >= 0 && adaCardEnd > adaCardStart,
+    "ADA8200 gear card should render",
+  );
+  assert.match(adaCard, /ADAT CONNECTION TO APOLLO/);
+  assert.match(adaCard, /2 × OPTICAL CABLES/);
+  assert.match(adaCard, /OUT과 IN을 교차 연결합니다/);
+  assert.match(adaCard, /To connect the ADA8200 to the Apollo x4/);
+  assert.match(adaCard, /We use two[\s\S]*optical cables/);
+  assert.match(adaCard, /Apollo x4 · OPTICAL OUT[\s\S]*ADA8200 · ADAT IN/);
+  assert.match(adaCard, /Apollo x4 · OPTICAL IN[\s\S]*ADA8200 · ADAT OUT/);
+  assert.match(
+    adaCard,
+    /src=["']\/media\/behringer-ada8200-adat-optical-io\.webp["']/,
+  );
+  assert.doesNotMatch(adaCard, /6 ASSIGNED · 2 EMPTY/);
   assert.match(html, /UAD Console과 REAPER는 모두 MacBook 14″에서 실행됩니다/);
   const signalFlowStart = html.indexOf('aria-label="오디오 신호 흐름"');
   const signalFlowEnd = html.indexOf('class="verify-callout"');
@@ -226,6 +244,12 @@ test("removes the disposable starter preview", async () => {
     access(new URL("../public/favicon.ico", import.meta.url)),
     access(new URL("../public/media/shure-sm7b.webp", import.meta.url)),
     access(new URL("../public/media/sennheiser-e945.webp", import.meta.url)),
+    access(
+      new URL(
+        "../public/media/behringer-ada8200-adat-optical-io.webp",
+        import.meta.url,
+      ),
+    ),
   ]);
   await assert.rejects(access(new URL("../public/favicon.svg", import.meta.url)));
 });

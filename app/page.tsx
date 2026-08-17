@@ -685,7 +685,52 @@ export default function Home() {
               </figure>
               <h3>Behringer ADA8200</h3>
               <p>추가 8채널 입력 · CH 5–12</p>
-              <span className="status-badge status-open">6 ASSIGNED · 2 EMPTY</span>
+              <div className="adat-connection-guide">
+                <div className="adat-connection-heading">
+                  <strong>ADAT CONNECTION TO APOLLO</strong>
+                  <span>2 × OPTICAL CABLES</span>
+                </div>
+                <figure className="adat-port-visual">
+                  <img
+                    src="/media/behringer-ada8200-adat-optical-io.webp"
+                    alt="Behringer ADA8200 후면의 ADAT 광 출력과 입력 단자"
+                    width="464"
+                    height="189"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>ADA8200 REAR · ADAT OPTICAL I/O</figcaption>
+                </figure>
+                <div className="adat-connection-copy">
+                  <h4>OUT과 IN을 교차 연결합니다.</h4>
+                  <p>
+                    ADA8200과 Apollo x4는 광(Optical/TOSLINK) 케이블 2개로
+                    서로의 OUT을 상대 장비의 IN에 연결합니다.
+                  </p>
+                  <small lang="en">
+                    To connect the ADA8200 to the Apollo x4, pair each optical
+                    OUT with the other device&apos;s optical IN. We use two
+                    optical cables.
+                  </small>
+                </div>
+                <ol
+                  className="adat-route-list"
+                  aria-label="Apollo x4와 ADA8200 ADAT 광 연결"
+                >
+                  <li>
+                    <span>01</span>
+                    <strong>Apollo x4 · OPTICAL OUT</strong>
+                    <i aria-hidden="true">→</i>
+                    <b>ADA8200 · ADAT IN</b>
+                  </li>
+                  <li>
+                    <span>02</span>
+                    <strong>Apollo x4 · OPTICAL IN</strong>
+                    <i aria-hidden="true">←</i>
+                    <b>ADA8200 · ADAT OUT</b>
+                  </li>
+                </ol>
+              </div>
             </article>
 
           </div>

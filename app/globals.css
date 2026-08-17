@@ -1477,16 +1477,133 @@ section[id] {
   font-size: 0.75rem;
 }
 
-.status-badge {
-  display: inline-flex;
-  margin-top: 26px;
-  padding: 7px 10px;
-  border: 1px solid rgba(16, 32, 29, 0.32);
-  border-radius: 999px;
+.adat-connection-guide {
+  margin-top: 24px;
+  padding: 14px;
+  border-radius: 17px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.adat-connection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.adat-connection-heading strong,
+.adat-connection-heading span {
   font-size: 0.75rem;
-  font-weight: 850;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+}
+
+.adat-connection-heading strong {
+  color: var(--lime);
+}
+
+.adat-connection-heading span {
+  color: rgba(255, 255, 255, 0.68);
+  text-align: right;
+}
+
+.adat-port-visual {
+  overflow: hidden;
+  margin-top: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  background: #0b1210;
+}
+
+.adat-port-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 464 / 189;
+  object-fit: contain;
+}
+
+.adat-port-visual figcaption {
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  font-weight: 820;
   line-height: 1.35;
   letter-spacing: 0.06em;
+}
+
+.adat-connection-copy {
+  margin-top: 15px;
+}
+
+.adat-connection-copy h4 {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.adat-connection-copy p,
+.adat-connection-copy small {
+  display: block;
+  margin-top: 7px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.adat-connection-copy small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem;
+}
+
+.adat-route-list {
+  margin-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+}
+
+.adat-route-list li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.adat-route-list span,
+.adat-route-list strong,
+.adat-route-list b {
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.adat-route-list span {
+  color: var(--lime);
+  font-weight: 900;
+}
+
+.adat-route-list strong,
+.adat-route-list b {
+  color: var(--white);
+  font-weight: 820;
+}
+
+.adat-route-list b {
+  color: rgba(255, 255, 255, 0.72);
+  text-align: right;
+}
+
+.adat-route-list i {
+  color: var(--lime);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 900;
 }
 
 .software-card {
@@ -3105,6 +3222,16 @@ section[id] {
 
   .expansion-card {
     min-height: 410px;
+  }
+
+  .adat-connection-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .adat-connection-heading span {
+    text-align: left;
   }
 
   .software-card {
