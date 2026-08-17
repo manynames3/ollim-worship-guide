@@ -72,6 +72,29 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(signalFlow, /LIVE MIX SOFTWARE[\s\S]*UAD Console/);
   assert.match(signalFlow, /RECORDING SOFTWARE[\s\S]*REAPER/);
   assert.doesNotMatch(signalFlow, /MacBook 14″ · Record/);
+  const cueGuideStart = html.indexOf('class="cue-mix-guide"');
+  const cueGuideEnd = html.indexOf('class="verify-callout"');
+  const cueGuide = html.slice(cueGuideStart, cueGuideEnd);
+  assert.equal(
+    (cueGuide.match(/class="cue-mix-route"/g) ?? []).length,
+    4,
+    "Cue Mix guide should include four routes",
+  );
+  assert.match(cueGuide, /CUE MIX 1[\s\S]*Main Out \(QSC\)/);
+  assert.match(cueGuide, /CUE MIX 2[\s\S]*Wireless Monitor Mix 1/);
+  assert.match(cueGuide, /CUE MIX 3[\s\S]*Wireless Monitor Mix 2/);
+  assert.match(cueGuide, /CUE MIX 4[\s\S]*Wireless Monitor Mix 3/);
+  assert.ok(
+    signalFlowStart < cueGuideStart && cueGuideStart < cueGuideEnd,
+    "Cue Mix guide should appear after signal flow and before its verification note",
+  );
+  const soundcheckStart = html.indexOf('id="soundcheck"');
+  const soundcheckEnd = html.indexOf('class="camera-showcase-section"');
+  const soundcheck = html.slice(soundcheckStart, soundcheckEnd);
+  assert.match(
+    soundcheck,
+    /악기 본체의 출력 레벨[\s\S]*80%[\s\S]*ADA8200의 해당 채널 GAIN[\s\S]*UAD Console의 악기 채널 피크[\s\S]*−20 dB에서 −10 dB/,
+  );
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);

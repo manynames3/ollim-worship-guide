@@ -96,7 +96,7 @@ const setupSteps = [
     number: "04",
     label: "OUTPUTS",
     title: "메인과 인이어를 확인합니다",
-    body: "Apollo MONITOR OUT L/R을 QSC 두 대의 A IN에 각각 연결하고, 두 스피커 모두 INPUT A를 LINE으로 설정합니다. Voxfull 인이어 4대의 라우팅도 확인합니다.",
+    body: "Apollo MONITOR OUT L/R을 QSC 두 대의 A IN에 각각 연결하고, 두 스피커 모두 INPUT A를 LINE으로 설정합니다. Cue Mix 1은 QSC 메인, Cue Mix 2–4는 Wireless Monitor Mix 1–3으로 라우팅합니다.",
   },
   {
     number: "05",
@@ -112,8 +112,8 @@ const soundcheckItems = [
     body: "Power station과 오디오 장비를 먼저 켜고, QSC 메인 스피커는 마지막에 켭니다.",
   },
   {
-    title: "UAD Console 신호를 봅니다",
-    body: "보컬과 악기를 하나씩 연주하며 각 채널 미터가 움직이고 MUTE가 꺼져 있는지 확인합니다.",
+    title: "ADA8200 악기 게인을 맞춥니다",
+    body: "악기 본체의 출력 레벨을 먼저 올립니다. 적정값이 확실하지 않으면 80%에서 시작하세요. 실제 연주 강도로 소리를 내면서 ADA8200의 해당 채널 GAIN 노브를 돌려 UAD Console의 악기 채널 피크가 −20 dB에서 −10 dB 사이에 오도록 맞춥니다.",
   },
   {
     title: "메인 스피커를 확인합니다",
@@ -127,6 +127,13 @@ const soundcheckItems = [
     title: "한 곡을 함께 테스트합니다",
     body: "메인과 각 인이어 밸런스를 짧게 확인하고 UAD Console과 REAPER 설정을 저장합니다.",
   },
+];
+
+const cueMixRoutes = [
+  { cue: "CUE MIX 1", destination: "Main Out (QSC)" },
+  { cue: "CUE MIX 2", destination: "Wireless Monitor Mix 1" },
+  { cue: "CUE MIX 3", destination: "Wireless Monitor Mix 2" },
+  { cue: "CUE MIX 4", destination: "Wireless Monitor Mix 3" },
 ];
 
 export default function Home() {
@@ -419,6 +426,25 @@ export default function Home() {
               <p>MONITOR OUT L/R → QSC A IN · LINE</p>
             </article>
           </div>
+
+          <article className="cue-mix-guide" aria-labelledby="cue-mix-title">
+            <div className="cue-mix-copy">
+              <span>UAD CONSOLE · OUTPUT ROUTING</span>
+              <h3 id="cue-mix-title">Cue Mix 라우팅</h3>
+              <p>
+                메인 스피커와 무선 모니터 믹스가 항상 같은 Cue 번호를
+                사용하도록 유지합니다.
+              </p>
+            </div>
+            <ol className="cue-mix-list" aria-label="UAD Console Cue Mix 출력 라우팅">
+              {cueMixRoutes.map((route) => (
+                <li className="cue-mix-route" key={route.cue}>
+                  <span>{route.cue}</span>
+                  <strong>{route.destination}</strong>
+                </li>
+              ))}
+            </ol>
+          </article>
 
           <div className="verify-callout">
             <span className="callout-mark">!</span>

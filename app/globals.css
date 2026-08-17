@@ -843,6 +843,83 @@ section[id] {
   font-size: 1.25rem;
 }
 
+.cue-mix-guide {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.52fr) minmax(0, 1.48fr);
+  align-items: stretch;
+  gap: clamp(24px, 3.5vw, 48px);
+  margin-top: 24px;
+  padding: clamp(24px, 3.5vw, 38px);
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.cue-mix-copy {
+  align-self: center;
+}
+
+.cue-mix-copy > span {
+  color: var(--lime);
+  font-size: 0.75rem;
+  font-weight: 850;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+}
+
+.cue-mix-copy h3 {
+  margin-top: 12px;
+  font-size: clamp(1.75rem, 3vw, 2.7rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.cue-mix-copy p {
+  max-width: 360px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.cue-mix-list {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  list-style: none;
+}
+
+.cue-mix-route {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.32fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 62px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.cue-mix-route + .cue-mix-route {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cue-mix-route span {
+  color: var(--lime);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 760;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.cue-mix-route strong {
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 .verify-callout {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2827,12 +2904,33 @@ section[id] {
     grid-template-columns: 1fr;
   }
 
+  .cue-mix-guide {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cue-mix-copy p {
+    max-width: 520px;
+  }
+
   .signal-node:last-of-type {
     grid-column: auto;
   }
 
   .signal-node {
     min-height: 190px;
+  }
+
+  .cue-mix-guide {
+    margin-top: 18px;
+    padding: 22px;
+  }
+
+  .cue-mix-route {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 58px;
+    padding: 11px 13px;
   }
 
   .verify-callout {
