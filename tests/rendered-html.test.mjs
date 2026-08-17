@@ -71,6 +71,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /\$25/);
   assert.match(html, /src=["']\/media\/team-shirt-black\.webp["']/);
   assert.match(html, /src=["']\/media\/team-shirt-brown\.webp["']/);
+  assert.match(html, /href=["']https:\/\/www\.youtube\.com\/@THEOLLIMWORSHIP["']/);
+  assert.match(html, /@THEOLLIMWORSHIP/);
+  assert.match(html, /target=["']_blank["']/);
+  assert.match(html, /rel=["']noopener noreferrer["']/);
+  assert.match(html, /Ollim Worship 공식 YouTube 채널 새 탭에서 열기/);
   assert.doesNotMatch(html, /OPEN DECISIONS|아직 결정이 필요합니다|LIVE PROGRESS|type=["']checkbox["']/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });

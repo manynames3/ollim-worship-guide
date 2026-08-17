@@ -943,7 +943,24 @@ export default function Home() {
             <div><strong>OLLIM WORSHIP</strong><small>AUDIO ONBOARDING</small></div>
           </div>
           <p>Connect with clarity. Worship with confidence.</p>
-          <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+          <div className="footer-actions">
+            <a
+              className="footer-youtube"
+              href="https://www.youtube.com/@THEOLLIMWORSHIP"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ollim Worship 공식 YouTube 채널 새 탭에서 열기"
+            >
+              <span className="youtube-play" aria-hidden="true">▶</span>
+              <span>
+                <small>YOUTUBE CHANNEL</small>
+                <strong>@THEOLLIMWORSHIP</strong>
+              </span>
+            </a>
+            <a className="footer-top" href="#top">
+              BACK TO TOP <span aria-hidden="true">↑</span>
+            </a>
+          </div>
         </div>
       </footer>
 
