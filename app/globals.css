@@ -1260,6 +1260,15 @@ section[id] {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.workstation-section {
+  padding: clamp(32px, 5vw, 64px) 0 0;
+  background: var(--paper);
+}
+
+.workstation-section + .gear-section {
+  padding-top: 48px;
+}
+
 .gear-section {
   background: var(--paper);
 }

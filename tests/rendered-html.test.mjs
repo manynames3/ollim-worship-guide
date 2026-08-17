@@ -49,11 +49,20 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const setupIndex = html.indexOf('id="setup"');
   const flowIndex = html.indexOf('id="flow"');
   const channelsIndex = html.indexOf('id="channels"');
+  const workstationIndex = html.indexOf('class="workstation-section"');
+  const gearIndex = html.indexOf('id="gear"');
   assert.ok(
     missionIndex < setupIndex &&
       setupIndex < flowIndex &&
-      flowIndex < channelsIndex,
-    "Setup should be section 02 before Signal Flow section 03",
+      flowIndex < channelsIndex &&
+      channelsIndex < workstationIndex &&
+      workstationIndex < gearIndex,
+    "Setup, Signal Flow, Channel Map, workstation, and Gear should appear in order",
+  );
+  assert.equal(
+    (html.match(/class="gear-card software-card"/g) ?? []).length,
+    1,
+    "The MacBook workstation panel should render once",
   );
   assert.match(html, /12채널 입력표/);
   assert.match(html, /Acoustic Guitar \(Taylor\)/);

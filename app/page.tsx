@@ -565,6 +565,51 @@ export default function Home() {
         </div>
       </section>
 
+      <section
+        className="workstation-section"
+        aria-labelledby="workstation-title"
+      >
+        <div className="page-shell">
+          <article className="gear-card software-card">
+            <span className="card-kicker">CONTROL & RECORD · 03</span>
+            <div className="software-copy">
+              <span>WORKSTATION</span>
+              <h3 id="workstation-title">MacBook 14″</h3>
+              <p>
+                UAD Console로 라이브 믹스를 제어하고, REAPER로 멀티트랙을
+                녹음합니다.
+              </p>
+              <div className="software-flow" aria-label="소프트웨어 역할">
+                <span>01 · LIVE MIX</span>
+                <span>02 · RECORD</span>
+              </div>
+            </div>
+            <div className="software-stack">
+              <figure>
+                <img
+                  src="/media/uad-console.jpg"
+                  alt="UAD Console 라이브 믹서 화면"
+                  width="1366"
+                  height="965"
+                  loading="lazy"
+                />
+                <figcaption>UAD CONSOLE</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/media/reaper-daw.jpg"
+                  alt="REAPER 녹음 세션과 믹서 화면"
+                  width="1280"
+                  height="983"
+                  loading="lazy"
+                />
+                <figcaption>REAPER DAW</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="section gear-section" id="gear">
         <div className="page-shell">
           <div className="section-heading split-heading">
@@ -631,41 +676,6 @@ export default function Home() {
               <h3>Behringer ADA8200</h3>
               <p>추가 8채널 입력 · CH 5–12</p>
               <span className="status-badge status-open">6 ASSIGNED · 2 EMPTY</span>
-            </article>
-
-            <article className="gear-card software-card">
-              <span className="card-kicker">CONTROL & RECORD · 03</span>
-              <div className="software-copy">
-                <span>WORKSTATION</span>
-                <h3>MacBook 14″</h3>
-                <p>UAD Console로 라이브 믹스를 제어하고, REAPER로 멀티트랙을 녹음합니다.</p>
-                <div className="software-flow" aria-label="소프트웨어 역할">
-                  <span>01 · LIVE MIX</span>
-                  <span>02 · RECORD</span>
-                </div>
-              </div>
-              <div className="software-stack">
-                <figure>
-                  <img
-                    src="/media/uad-console.jpg"
-                    alt="UAD Console 라이브 믹서 화면"
-                    width="1366"
-                    height="965"
-                    loading="lazy"
-                  />
-                  <figcaption>UAD CONSOLE</figcaption>
-                </figure>
-                <figure>
-                  <img
-                    src="/media/reaper-daw.jpg"
-                    alt="REAPER 녹음 세션과 믹서 화면"
-                    width="1280"
-                    height="983"
-                    loading="lazy"
-                  />
-                  <figcaption>REAPER DAW</figcaption>
-                </figure>
-              </div>
             </article>
 
           </div>
