@@ -141,7 +141,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.doesNotMatch(setupSection, /ADA8200와 인이어 장비를 연결합니다/);
   assert.match(setupSection, /장비 관리/);
   assert.match(setupSection, /소중한 장비를 함께 아껴 주세요/);
-  assert.match(setupSection, /금속 커넥터가 거친 콘크리트 바닥에 닿거나[\s\S]*살짝 들어 주세요/);
+  assert.match(
+    setupSection,
+    /사용 후 케이블을 기기들에서 빼고 정리할 때 금속 커넥터가 거친[\s\S]*콘크리트 바닥에 끌리지 않도록 주의해 주세요/,
+  );
+  assert.doesNotMatch(setupSection, /케이블을 옮길 때|살짝 들어 주세요/);
   assert.doesNotMatch(setupSection, /Please help us keep|Keep metal[\s\S]*cable connectors/);
   assert.match(html, /12채널 입력표/);
   assert.match(html, /Acoustic Guitar \(Taylor\)/);
