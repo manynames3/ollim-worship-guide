@@ -1031,7 +1031,7 @@ section[id] {
 
 .legend-ready { background: var(--mint); }
 .legend-assign { background: var(--amber); }
-.legend-tbd { border: 1px solid rgba(255, 255, 255, 0.55); }
+.legend-empty { border: 1px solid rgba(255, 255, 255, 0.75); }
 
 .channel-group + .channel-group {
   margin-top: 38px;
@@ -1121,7 +1121,7 @@ section[id] {
 
 .channel-ready { --channel-accent: var(--mint); }
 .channel-assign { --channel-accent: var(--amber); }
-.channel-tbd { --channel-accent: rgba(255, 255, 255, 0.28); }
+.channel-empty { --channel-accent: rgba(255, 255, 255, 0.46); }
 
 .channel-topline {
   display: grid;
@@ -1163,7 +1163,7 @@ section[id] {
   letter-spacing: -0.025em;
 }
 
-.channel-tbd h4 {
+.channel-empty h4 {
   color: rgba(255, 255, 255, 0.65);
 }
 

@@ -23,12 +23,54 @@ const channels = [
     status: "assign",
     label: "마이크 확정",
   },
-  ...Array.from({ length: 8 }, (_, index) => ({
-    number: index + 5,
-    source: "입력 미정",
-    status: "tbd",
-    label: "TBD",
-  })),
+  {
+    number: 5,
+    source: "Acoustic Guitar (Taylor)",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 6,
+    source: "Acoustic Guitar (Martin)",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 7,
+    source: "Keyboard through DI",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 8,
+    source: "Drum",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 9,
+    source: "Bass",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 10,
+    source: "Elec Guitar",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 11,
+    source: "Empty",
+    status: "empty",
+    label: "EMPTY",
+  },
+  {
+    number: 12,
+    source: "Empty",
+    status: "empty",
+    label: "EMPTY",
+  },
 ];
 
 const setupSteps = [
@@ -435,9 +477,9 @@ export default function Home() {
               <h2>12채널 입력표</h2>
             </div>
             <div className="channel-legend" aria-label="채널 상태 범례">
-              <span><i className="legend-ready" />확정 2</span>
+              <span><i className="legend-ready" />확정 8</span>
               <span><i className="legend-assign" />마이크 확정 2</span>
-              <span><i className="legend-tbd" />입력 미정 8</span>
+              <span><i className="legend-empty" />비어 있음 2</span>
             </div>
           </div>
 
@@ -560,7 +602,7 @@ export default function Home() {
               </figure>
               <h3>Behringer ADA8200</h3>
               <p>추가 8채널 입력 · CH 5–12</p>
-              <span className="status-badge status-open">8 INPUTS TBD</span>
+              <span className="status-badge status-open">6 ASSIGNED · 2 EMPTY</span>
             </article>
 
             <article className="gear-card software-card">
