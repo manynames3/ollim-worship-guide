@@ -1190,13 +1190,17 @@ section[id] {
 
 .interface-card {
   grid-column: span 8;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+  align-items: stretch;
+  gap: clamp(24px, 3vw, 42px);
   background: #e3e2da;
 }
 
 .gear-card-copy {
-  position: relative;
-  z-index: 3;
-  max-width: 310px;
+  min-width: 0;
+  max-width: 340px;
+  align-self: center;
 }
 
 .spec-list {
@@ -1218,40 +1222,46 @@ section[id] {
 }
 
 .interface-images {
-  position: absolute;
-  right: -1%;
-  bottom: -2%;
-  width: 72%;
-  height: 80%;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .interface-images figure {
-  position: absolute;
+  position: relative;
+  min-height: 174px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  overflow: hidden;
+  padding: 14px 20px;
+  border: 1px solid rgba(16, 32, 29, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.46);
 }
 
 .interface-images figure:first-child {
-  z-index: 2;
-  right: 0;
-  bottom: -12%;
-  width: 94%;
+  background: rgba(255, 255, 255, 0.58);
 }
 
 .interface-images figure:last-child {
-  top: 6%;
-  right: 4%;
-  width: 80%;
-  opacity: 0.38;
+  background: rgba(16, 32, 29, 0.055);
 }
 
 .interface-images img {
   width: 100%;
-  filter: drop-shadow(0 28px 25px rgba(16, 32, 29, 0.26));
+  height: 100%;
+  max-height: 170px;
+  justify-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 16px rgba(16, 32, 29, 0.2));
 }
 
 .interface-images figcaption {
-  position: absolute;
-  right: 12%;
-  bottom: 12%;
+  position: static;
+  justify-self: end;
+  margin-top: 4px;
   padding: 4px 7px;
   border-radius: 999px;
   background: rgba(16, 32, 29, 0.82);
@@ -1286,6 +1296,7 @@ section[id] {
 
 .ada8200-visual img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1000 / 528;
   object-fit: cover;
 }
@@ -1324,60 +1335,62 @@ section[id] {
 
 .software-card {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1.58fr);
+  grid-template-rows: auto 1fr;
+  gap: 24px 32px;
   min-height: 520px;
   background: var(--ink);
   color: var(--white);
 }
 
 .software-card .card-kicker {
+  grid-column: 1 / -1;
   color: rgba(255, 255, 255, 0.4);
 }
 
 .software-stack {
-  position: absolute;
-  top: 78px;
-  right: 32px;
-  bottom: 30px;
-  left: 32px;
+  min-width: 0;
+  display: grid;
+  grid-column: 2;
+  grid-row: 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: center;
+  gap: 16px;
 }
 
 .software-stack figure {
-  position: absolute;
+  position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
   background: #111;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.44);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
 }
 
 .software-stack figure:first-child {
-  z-index: 1;
-  right: 2%;
-  width: 61%;
-  transform: rotate(1.5deg);
+  transform: none;
 }
 
 .software-stack figure:last-child {
-  z-index: 2;
-  bottom: 0;
-  left: 2%;
-  width: 58%;
-  transform: rotate(-1.8deg);
+  transform: none;
 }
 
 .software-stack img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .software-stack figcaption {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 5px 8px;
-  border-radius: 999px;
-  background: rgba(16, 32, 29, 0.78);
+  position: static;
+  align-self: flex-end;
+  margin: 9px 10px 10px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.72);
   font-size: 0.48rem;
   font-weight: 850;
@@ -1385,25 +1398,51 @@ section[id] {
 }
 
 .software-copy {
-  position: absolute;
-  z-index: 4;
-  right: 52px;
-  bottom: 42px;
-  padding: 20px 22px;
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
-  background: rgba(11, 21, 19, 0.84);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.software-copy > span {
+  color: var(--lime);
+  font-size: 0.52rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
 }
 
 .software-copy h3 {
-  margin: 0;
-  font-size: 1.2rem;
+  margin-top: 11px;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
 }
 
 .software-copy p {
   color: rgba(255, 255, 255, 0.54);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.software-flow {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.software-flow span {
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.52rem;
+  font-weight: 760;
+  letter-spacing: 0.12em;
 }
 
 .gear-list-grid {
@@ -2148,6 +2187,35 @@ section[id] {
     grid-column: 1 / -1;
   }
 
+  .interface-card {
+    grid-template-columns: 1fr;
+  }
+
+  .gear-card-copy {
+    max-width: 620px;
+  }
+
+  .interface-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .software-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    min-height: auto;
+  }
+
+  .software-copy {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .software-stack {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
   .gear-list-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2441,7 +2509,7 @@ section[id] {
   }
 
   .interface-card {
-    min-height: 500px;
+    min-height: auto;
   }
 
   .gear-card-copy {
@@ -2449,10 +2517,13 @@ section[id] {
   }
 
   .interface-images {
-    right: -8%;
-    bottom: -1%;
-    width: 108%;
-    height: 58%;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .interface-images figure {
+    min-height: 190px;
   }
 
   .expansion-card {
@@ -2460,30 +2531,16 @@ section[id] {
   }
 
   .software-card {
-    min-height: 520px;
+    min-height: auto;
   }
 
   .software-stack {
-    top: 70px;
-    right: 18px;
-    left: 18px;
-  }
-
-  .software-stack figure:first-child {
-    right: 0;
-    width: 92%;
-  }
-
-  .software-stack figure:last-child {
-    bottom: 64px;
-    left: 0;
-    width: 90%;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .software-copy {
-    right: 22px;
-    bottom: 22px;
-    left: 22px;
+    padding: 22px;
   }
 
   .gear-list-grid,

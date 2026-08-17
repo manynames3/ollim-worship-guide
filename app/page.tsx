@@ -495,6 +495,15 @@ export default function Home() {
 
             <article className="gear-card software-card">
               <span className="card-kicker">CONTROL & RECORD · 03</span>
+              <div className="software-copy">
+                <span>WORKSTATION</span>
+                <h3>MacBook 14″</h3>
+                <p>UAD Console로 라이브 믹스를 제어하고, REAPER로 멀티트랙을 녹음합니다.</p>
+                <div className="software-flow" aria-label="소프트웨어 역할">
+                  <span>01 · LIVE MIX</span>
+                  <span>02 · RECORD</span>
+                </div>
+              </div>
               <div className="software-stack">
                 <figure>
                   <img
@@ -516,10 +525,6 @@ export default function Home() {
                   />
                   <figcaption>REAPER DAW</figcaption>
                 </figure>
-              </div>
-              <div className="software-copy">
-                <h3>MacBook 14″</h3>
-                <p>입력 제어부터 멀티트랙 녹음까지</p>
               </div>
             </article>
           </div>
