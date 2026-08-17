@@ -828,6 +828,61 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section teamwear-section" id="teamwear">
+        <div className="page-shell teamwear-layout">
+          <div className="teamwear-copy">
+            <span>TEAM WEAR · OLLIM WORSHIP</span>
+            <h2>Ollim Worship<br />팀 티셔츠</h2>
+            <p>
+              블랙과 브라운 두 가지 컬러로 준비되며, 주문 시 제작 원가
+              그대로 $25입니다.
+            </p>
+            <div className="teamwear-meta" aria-label="팀 티셔츠 주문 정보">
+              <div>
+                <small>AVAILABLE COLORS</small>
+                <strong>BLACK · BROWN</strong>
+              </div>
+              <div>
+                <small>ORDERED AT COST</small>
+                <strong>$25</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="teamwear-designs" aria-label="팀 티셔츠 컬러 디자인">
+            <figure className="teamwear-design">
+              <img
+                src="/media/team-shirt-black.webp"
+                alt="Ollim Worship 블랙 팀 티셔츠의 앞면, 뒷면과 디테일 디자인"
+                width="1402"
+                height="1122"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span className="teamwear-color color-black">BLACK</span>
+                <small>COLOR 01</small>
+              </figcaption>
+            </figure>
+
+            <figure className="teamwear-design">
+              <img
+                src="/media/team-shirt-brown.webp"
+                alt="Ollim Worship 브라운 팀 티셔츠의 앞면, 뒷면과 디테일 디자인"
+                width="1402"
+                height="1122"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span className="teamwear-color color-brown">BROWN</span>
+                <small>COLOR 02</small>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <figure className="team-photo">
         <img
           src="/media/ollim-worship-team.webp"

@@ -62,6 +62,12 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /MIC\/LINE/);
   assert.match(html, /UAD Console CUE MIX/);
   assert.match(html, /src=["']\/media\/ollim-worship-team\.webp["']/);
+  assert.match(html, /Ollim Worship(?:<br\s*\/?>)?팀 티셔츠/);
+  assert.match(html, /BLACK · BROWN/);
+  assert.match(html, /ORDERED AT COST/);
+  assert.match(html, /\$25/);
+  assert.match(html, /src=["']\/media\/team-shirt-black\.webp["']/);
+  assert.match(html, /src=["']\/media\/team-shirt-brown\.webp["']/);
   assert.doesNotMatch(html, /OPEN DECISIONS|아직 결정이 필요합니다|LIVE PROGRESS|type=["']checkbox["']/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });
