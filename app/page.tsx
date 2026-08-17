@@ -591,16 +591,6 @@ export default function Home() {
             </ol>
           </article>
 
-          <div className="verify-callout">
-            <span className="callout-mark">!</span>
-            <div>
-              <strong>현장 확인 포인트</strong>
-              <p>
-                Apollo–ADA8200 연결 방식, 샘플레이트·클록 상태와 최종 출력
-                라우팅은 전원을 올리기 전에 확인하세요.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

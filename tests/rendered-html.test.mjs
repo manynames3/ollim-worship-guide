@@ -173,7 +173,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.doesNotMatch(adaCard, /6 ASSIGNED · 2 EMPTY/);
   assert.match(html, /UAD Console과 REAPER는 모두 MacBook 14″에서 실행됩니다/);
   const signalFlowStart = html.indexOf('aria-label="오디오 신호 흐름"');
-  const signalFlowEnd = html.indexOf('class="verify-callout"');
+  const signalFlowEnd = html.indexOf('class="cue-mix-guide"');
   const signalFlow = html.slice(signalFlowStart, signalFlowEnd);
   assert.equal(
     (signalFlow.match(/RUNS ON · MACBOOK 14″/g) ?? []).length,
@@ -184,7 +184,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(signalFlow, /RECORDING SOFTWARE[\s\S]*REAPER/);
   assert.doesNotMatch(signalFlow, /MacBook 14″ · Record/);
   const cueGuideStart = html.indexOf('class="cue-mix-guide"');
-  const cueGuideEnd = html.indexOf('class="verify-callout"');
+  const cueGuideEnd = channelsIndex;
   const cueGuide = html.slice(cueGuideStart, cueGuideEnd);
   assert.equal(
     (cueGuide.match(/class="cue-mix-route"/g) ?? []).length,
@@ -197,8 +197,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(cueGuide, /CUE MIX 4[\s\S]*Wireless Monitor Mix 3/);
   assert.ok(
     signalFlowStart < cueGuideStart && cueGuideStart < cueGuideEnd,
-    "Cue Mix guide should appear after signal flow and before its verification note",
+    "Cue Mix guide should appear after the signal-flow path",
   );
+  assert.doesNotMatch(flowSection, /현장 확인 포인트|샘플레이트·클록 상태/);
   const soundcheckStart = html.indexOf('id="soundcheck"');
   const soundcheckEnd = html.indexOf('id="flow"');
   const soundcheck = html.slice(soundcheckStart, soundcheckEnd);

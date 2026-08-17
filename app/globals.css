@@ -905,40 +905,6 @@ section[id] {
   overflow-wrap: anywhere;
 }
 
-.verify-callout {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 18px;
-  margin-top: 24px;
-  padding: 18px 22px;
-  border: 1px solid rgba(242, 185, 95, 0.52);
-  border-radius: 15px;
-  background: #fff8e7;
-}
-
-.callout-mark {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--amber);
-  font-family: Georgia, serif;
-  font-weight: 800;
-}
-
-.verify-callout strong {
-  font-size: 0.8125rem;
-}
-
-.verify-callout p {
-  margin-top: 2px;
-  color: rgba(16, 32, 29, 0.7);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
 .setup-section {
   background: #d9f7c6;
 }
@@ -3208,11 +3174,6 @@ section[id] {
     gap: 12px;
     min-height: 58px;
     padding: 11px 13px;
-  }
-
-  .verify-callout {
-    align-items: start;
-    padding: 17px;
   }
 
   .setup-list {
