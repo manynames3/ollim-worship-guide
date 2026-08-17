@@ -42,13 +42,14 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /href=["']\/apple-touch-icon\.png["']/);
   assert.match(html, /음악으로 연결하고/);
   assert.match(html, /말씀과 기도로 함께합니다/);
+  assert.match(html, /src=["']\/media\/ollim-worship-field\.webp["']/);
   const tickerStart = html.indexOf('class="hero-ticker"');
   const tickerEnd = html.indexOf("</section>", tickerStart);
   const ticker = html.slice(tickerStart, tickerEnd);
   assert.equal((ticker.match(/<span>/g) ?? []).length, 4);
   assert.equal((ticker.match(/<i>/g) ?? []).length, 3);
   assert.match(ticker, /CONNECT[\s\S]*SHARE[\s\S]*PRAY[\s\S]*WORSHIP/);
-  assert.match(html, /02 · SETUP/);
+  assert.match(html, /02 · SETUP &amp; SOUNDCHECK/);
   assert.match(html, /03 · SIGNAL FLOW/);
   assert.doesNotMatch(html, /02 · SIGNAL FLOW|03 · SETUP/);
   const missionIndex = html.indexOf('id="mission"');
@@ -60,18 +61,18 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const heroBriefStart = html.indexOf('class="hero-brief page-shell"');
   const heroBriefEnd = html.indexOf('class="hero-ticker"', heroBriefStart);
   const heroBrief = html.slice(heroBriefStart, heroBriefEnd);
+  const heroSection = html.slice(html.indexOf('class="hero"'), missionIndex);
   const flowSection = html.slice(flowIndex, channelsIndex);
   const channelsSection = html.slice(channelsIndex, workstationIndex);
   const sectionLabels = [
     "01 · BUSKING MISSION",
-    "02 · SETUP",
+    "02 · SETUP &amp; SOUNDCHECK",
     "03 · SIGNAL FLOW",
     "04 · CHANNEL MAP",
     "05 · CONTROL &amp; RECORD",
     "06 · GEAR",
-    "07 · SOUNDCHECK",
-    "08 · PHOTO &amp; VIDEO",
-    "09 · TEAM WEAR",
+    "07 · PHOTO &amp; VIDEO",
+    "08 · TEAM WEAR · OLLIM WORSHIP",
   ];
   let previousSectionIndex = -1;
 
@@ -89,6 +90,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /CONTROL & RECORD · 03|PHOTO & VIDEO · 04|AUDIO INTERFACE · 01|INPUT EXPANSION · 02/,
   );
   assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
+  assert.match(heroSection, /src=["']\/media\/ollim-worship-field\.webp["']/);
+  assert.match(heroSection, /WORSHIP IN THE OPEN/);
+  assert.match(heroSection, /함께 예배하는 우리의 현장/);
+  assert.doesNotMatch(heroSection, /12[\s\S]*INPUTS|04[\s\S]*WIRELESS IEM/);
   assert.doesNotMatch(
     flowSection,
     /무대의 소스부터 메인 스피커와 인이어까지 모든 팀원이 같은\s*흐름을 봅니다/,
@@ -113,8 +118,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   );
   assert.match(
     mobileDock,
-    /<span>01<\/span>미션[\s\S]*<span>02<\/span>셋업[\s\S]*<span>04<\/span>채널[\s\S]*<span>06<\/span>장비[\s\S]*<span>07<\/span>체크/,
+    /<span>01<\/span>미션[\s\S]*<span>02<\/span>셋업·체크[\s\S]*<span>03<\/span>흐름[\s\S]*<span>04<\/span>채널[\s\S]*<span>06<\/span>장비/,
   );
+  assert.doesNotMatch(mobileDock, /href="#soundcheck"/);
   assert.equal(
     (html.match(/class="gear-card software-card"/g) ?? []).length,
     1,
@@ -194,9 +200,22 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     signalFlowStart < cueGuideStart && cueGuideStart < cueGuideEnd,
     "Cue Mix guide should appear after signal flow and before its verification note",
   );
+  const signalInputStart = html.indexOf('class="signal-node signal-input"');
+  const signalInputEnd = html.indexOf("</article>", signalInputStart);
+  const signalInput = html.slice(signalInputStart, signalInputEnd);
+  assert.doesNotMatch(signalInput, /<small>INPUTS<\/small>/);
   const soundcheckStart = html.indexOf('id="soundcheck"');
-  const soundcheckEnd = html.indexOf('class="camera-showcase-section"');
+  const soundcheckEnd = html.indexOf('id="flow"');
   const soundcheck = html.slice(soundcheckStart, soundcheckEnd);
+  assert.ok(
+    setupIndex < soundcheckStart && soundcheckStart < flowIndex,
+    "Soundcheck should live inside the setup section before signal flow",
+  );
+  assert.match(soundcheck, /PART 2 · SOUNDCHECK/);
+  assert.match(
+    soundcheck,
+    /soundcheck-number">06<[\s\S]*soundcheck-number">07<[\s\S]*soundcheck-number">08<[\s\S]*soundcheck-number">09</,
+  );
   assert.match(
     soundcheck,
     /악기 본체의 출력 레벨[\s\S]*80%[\s\S]*ADA8200의 해당 채널 GAIN[\s\S]*UAD Console의 악기 채널 피크[\s\S]*−20 dB에서 −10 dB/,
@@ -204,12 +223,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
-  const soundcheckIndex = html.indexOf('id="soundcheck"');
   const cameraIndex = html.indexOf("Sony α7 IV");
   const teamwearIndex = html.indexOf("TEAM WEAR · OLLIM WORSHIP");
   assert.ok(
-    soundcheckIndex < cameraIndex && cameraIndex < teamwearIndex,
-    "Sony α7 IV section should sit between soundcheck and team T-shirt sections",
+    gearIndex < cameraIndex && cameraIndex < teamwearIndex,
+    "Sony α7 IV section should sit between gear and team T-shirt sections",
   );
   assert.match(html, /MONITOR L/);
   assert.match(html, /Left QSC · A IN/);
@@ -227,6 +245,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /src=["']\/media\/sennheiser-e945\.webp["']/);
   assert.match(html, /alt=["'][^"']*Shure SM7B[^"']*["']/);
   assert.match(html, /alt=["'][^"']*Sennheiser E945[^"']*["']/);
+  const iemCardStart = html.indexOf('class="output-card iem-card"');
+  const iemCardEnd = html.indexOf("</article>", iemCardStart);
+  const iemCard = html.slice(iemCardStart, iemCardEnd);
+  assert.doesNotMatch(iemCard, /class="quantity"|×\s*4/);
   assert.match(html, /QSC 스피커 전원을 켜기 전에 먼저 연결하세요/);
   assert.match(html, /Apollo 또는 UAD Console의 메인 출력을/);
   assert.match(html, /MUTE한 뒤 연결합니다/);
@@ -247,7 +269,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /기도로 마칩니다/);
   assert.match(html, /src=["']\/media\/prayer-start\.webp["']/);
   assert.match(html, /src=["']\/media\/prayer-end\.webp["']/);
-  assert.match(html, /짧고 확실하게 확인합니다/);
+  assert.match(html, /연결부터 사운드체크까지/);
+  assert.match(html, /PART 1 · SETUP/);
+  assert.match(html, /PART 2 · SOUNDCHECK/);
   assert.match(html, /메인 스피커에서/);
   assert.match(html, /인이어에서/);
   assert.match(html, /MIC\/LINE/);
@@ -266,6 +290,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Ollim Worship 공식 YouTube 채널 새 탭에서 열기/);
   assert.doesNotMatch(html, /OPEN DECISIONS|아직 결정이 필요합니다|LIVE PROGRESS|type=["']checkbox["']/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
+  assert.doesNotMatch(html, /class="hero-facts"|07 · SOUNDCHECK|09 · TEAM WEAR|08 · PHOTO &amp; VIDEO/);
 });
 
 test("removes the disposable starter preview", async () => {
@@ -278,14 +303,13 @@ test("removes the disposable starter preview", async () => {
   assert.match(page, /soundcheckItems/);
   for (const label of [
     "01 · BUSKING MISSION",
-    "02 · SETUP",
+    "02 · SETUP & SOUNDCHECK",
     "03 · SIGNAL FLOW",
     "04 · CHANNEL MAP",
     "05 · CONTROL & RECORD",
     "06 · GEAR",
-    "07 · SOUNDCHECK",
-    "08 · PHOTO & VIDEO",
-    "09 · TEAM WEAR",
+    "07 · PHOTO & VIDEO",
+    "08 · TEAM WEAR · OLLIM WORSHIP",
   ]) {
     assert.equal(
       page.split(label).length - 1,
@@ -294,6 +318,8 @@ test("removes the disposable starter preview", async () => {
     );
   }
   assert.doesNotMatch(page, /SoundcheckChecklist|openItems|open-decisions/);
+  assert.doesNotMatch(page, /soundcheck-section|07 · SOUNDCHECK|08 · PHOTO & VIDEO|09 · TEAM WEAR/);
+  assert.doesNotMatch(page, /hero-facts|WIRELESS IEM/);
   assert.doesNotMatch(page, /brand-mark|brand-copy/);
   assert.match(layout, /Ollim Worship · Busking Mission/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
@@ -303,6 +329,7 @@ test("removes the disposable starter preview", async () => {
   await assert.rejects(access(new URL("../app/SoundcheckChecklist.tsx", import.meta.url)));
   await Promise.all([
     access(new URL("../public/media/ollim-worship-logo.png", import.meta.url)),
+    access(new URL("../public/media/ollim-worship-field.webp", import.meta.url)),
     access(new URL("../public/favicon-16.png", import.meta.url)),
     access(new URL("../public/favicon-32.png", import.meta.url)),
     access(new URL("../public/favicon-192.png", import.meta.url)),

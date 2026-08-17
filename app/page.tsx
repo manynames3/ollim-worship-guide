@@ -77,8 +77,8 @@ const setupSteps = [
   {
     number: "01",
     label: "POWER",
-    title: "전원을 먼저 준비합니다",
-    body: "Power station에 MacBook, Apollo x4, ADA8200, 메인 스피커와 인이어 장비의 전원을 연결합니다.",
+    title: "전원과 장비를 준비합니다",
+    body: "Power station에 MacBook, Apollo x4, ADA8200와 인이어 장비를 연결합니다. QSC 메인 스피커 전원은 아직 켜지 않습니다.",
   },
   {
     number: "02",
@@ -88,42 +88,42 @@ const setupSteps = [
   },
   {
     number: "03",
+    label: "OUTPUTS",
+    title: "메인과 인이어를 연결합니다",
+    body: "Apollo MONITOR OUT L/R을 QSC 두 대의 A IN에 각각 연결합니다. Cue Mix 1은 QSC 메인, Cue Mix 2–4는 Wireless Monitor Mix 1–3으로 라우팅합니다.",
+  },
+  {
+    number: "04",
     label: "SOFTWARE",
     title: "Console과 REAPER를 엽니다",
     body: "MacBook에서 UAD Console을 먼저 확인한 뒤 REAPER 세션을 열고 12개 입력이 보이는지 확인합니다.",
   },
   {
-    number: "04",
-    label: "OUTPUTS",
-    title: "메인과 인이어를 확인합니다",
-    body: "Apollo MONITOR OUT L/R을 QSC 두 대의 A IN에 각각 연결하고, 두 스피커 모두 INPUT A를 LINE으로 설정합니다. Cue Mix 1은 QSC 메인, Cue Mix 2–4는 Wireless Monitor Mix 1–3으로 라우팅합니다.",
-  },
-  {
     number: "05",
-    label: "CHECK",
-    title: "채널별로 사운드체크합니다",
-    body: "입력 신호, 게인, 메인 출력, 각 인이어 출력을 한 채널씩 확인하고 세션을 저장합니다.",
+    label: "POWER ON",
+    title: "전원을 순서대로 켭니다",
+    body: "오디오 장비를 먼저 켠 뒤 QSC 메인 스피커를 마지막에 켭니다. 두 스피커 모두 INPUT A를 LINE으로 설정합니다.",
   },
 ];
 
 const soundcheckItems = [
   {
-    title: "전원을 순서대로 켭니다",
-    body: "Power station과 오디오 장비를 먼저 켜고, QSC 메인 스피커는 마지막에 켭니다.",
-  },
-  {
+    number: "06",
     title: "ADA8200 악기 게인을 맞춥니다",
     body: "악기 본체의 출력 레벨을 먼저 올립니다. 적정값이 확실하지 않으면 80%에서 시작하세요. 실제 연주 강도로 소리를 내면서 ADA8200의 해당 채널 GAIN 노브를 돌려 UAD Console의 악기 채널 피크가 −20 dB에서 −10 dB 사이에 오도록 맞춥니다.",
   },
   {
+    number: "07",
     title: "메인 스피커를 확인합니다",
     body: "MONITOR L/R → QSC A IN 연결, INPUT A · LINE, GAIN A · 0 dB를 확인한 뒤 MONITOR 레벨을 천천히 올립니다.",
   },
   {
+    number: "08",
     title: "인이어 네 대를 확인합니다",
     body: "Voxfull 전원과 배터리, UAD Console CUE MIX의 채널별 레벨과 마스터 레벨을 확인합니다.",
   },
   {
+    number: "09",
     title: "한 곡을 함께 테스트합니다",
     body: "메인과 각 인이어 밸런스를 짧게 확인하고 UAD Console과 REAPER 설정을 저장합니다.",
   },
@@ -152,11 +152,10 @@ export default function Home() {
         </a>
         <nav className="top-nav" aria-label="주요 메뉴">
           <a href="#mission">미션 팀</a>
-          <a href="#setup">연결 순서</a>
+          <a href="#setup">셋업·체크</a>
           <a href="#flow">신호 흐름</a>
           <a href="#channels">채널표</a>
           <a href="#gear">장비</a>
-          <a href="#soundcheck">사운드체크</a>
         </nav>
         <a className="header-cta" href="#mission">
           미션 보기 <span aria-hidden="true">↘</span>
@@ -197,21 +196,27 @@ export default function Home() {
                 버스킹 미션 보기 <span aria-hidden="true">→</span>
               </a>
               <a className="button button-ghost" href="#setup">
-                오디오 셋업
+                셋업 &amp; 사운드체크
               </a>
-            </div>
-            <div className="hero-facts" aria-label="시스템 요약">
-              <div>
-                <strong>12</strong>
-                <span>INPUTS</span>
-              </div>
-              <div>
-                <strong>04</strong>
-                <span>WIRELESS IEM</span>
-              </div>
             </div>
           </div>
         </div>
+
+        <figure className="hero-field-photo">
+          <img
+            src="/media/ollim-worship-field.webp"
+            alt="분수와 산책로 앞에서 함께 찬양하는 Ollim Worship 버스킹 팀"
+            width="2500"
+            height="1399"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span>WORSHIP IN THE OPEN</span>
+            <strong>함께 예배하는 우리의 현장</strong>
+          </figcaption>
+        </figure>
+
         <div className="hero-ticker" aria-hidden="true">
           <div className="hero-ticker-track">
             <span>CONNECT</span><i>•</i><span>SHARE</span><i>•</i>
@@ -366,13 +371,18 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading">
             <div>
-              <p className="eyebrow">02 · SETUP</p>
-              <h2>다섯 단계로 준비합니다</h2>
+              <p className="eyebrow">02 · SETUP & SOUNDCHECK</p>
+              <h2>연결부터 사운드체크까지</h2>
             </div>
             <p>
-              위에서 아래 순서대로 진행하세요. 출력은 항상 낮춘 상태에서
-              시작합니다.
+              아래 순서대로 연결한 뒤, 메인과 인이어까지 한 번에 확인하세요.
+              모든 출력은 낮춘 상태에서 시작합니다.
             </p>
+          </div>
+
+          <div className="setup-phase-heading">
+            <span>PART 1 · SETUP</span>
+            <h3>먼저 연결합니다</h3>
           </div>
 
           <div className="setup-list">
@@ -416,6 +426,103 @@ export default function Home() {
               </div>
             </aside>
           </div>
+
+          <section
+            className="setup-soundcheck"
+            id="soundcheck"
+            aria-labelledby="soundcheck-title"
+          >
+            <div className="setup-soundcheck-heading">
+              <div>
+                <span>PART 2 · SOUNDCHECK</span>
+                <h3 id="soundcheck-title">소리를 확인합니다</h3>
+              </div>
+              <p>
+                복잡한 체크박스 없이 위에서 아래로 한 번씩 확인하면 준비가
+                끝납니다.
+              </p>
+            </div>
+
+            <ol className="simple-soundcheck" aria-label="간단한 사운드체크 순서">
+              {soundcheckItems.map((item) => (
+                <li key={item.number}>
+                  <span className="soundcheck-number">{item.number}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="troubleshooting-heading">
+              <div>
+                <span>COMMON TROUBLESHOOTING</span>
+                <h3>소리가 안 날 때</h3>
+              </div>
+              <p>볼륨을 낮춘 뒤, 각 항목을 위에서 아래 순서로 확인하세요.</p>
+            </div>
+
+            <div className="troubleshooting-grid">
+              <article className="troubleshooting-card main-output-trouble">
+                <div className="trouble-card-header">
+                  <span>01 · MAIN OUTPUT</span>
+                  <strong aria-hidden="true">QSC</strong>
+                </div>
+                <h4>메인 스피커에서<br />소리가 안 나요</h4>
+                <ol>
+                  <li>
+                    <strong>전원</strong>
+                    <p>Battery bank가 켜져 있고 QSC 후면의 POWER 표시등이 들어오는지 확인합니다.</p>
+                  </li>
+                  <li>
+                    <strong>케이블</strong>
+                    <p>Apollo MONITOR L/R이 각 스피커 후면의 MIC/LINE <b>A IN</b>에 끝까지 연결되어 있는지 확인합니다.</p>
+                  </li>
+                  <li>
+                    <strong>QSC 설정</strong>
+                    <p>화면에 <b>A · LINE</b>이 표시되고 GAIN A가 OFF가 아닌 0 dB 위치인지 확인합니다.</p>
+                  </li>
+                  <li>
+                    <strong>UAD Console</strong>
+                    <p>채널과 MONITOR가 MUTE되지 않았고 출력 미터가 움직이는지 확인한 뒤 Apollo MONITOR를 천천히 올립니다.</p>
+                  </li>
+                </ol>
+              </article>
+
+              <article className="troubleshooting-card iem-output-trouble">
+                <div className="trouble-card-header">
+                  <span>02 · IN-EAR</span>
+                  <strong aria-hidden="true">IEM</strong>
+                </div>
+                <h4>인이어에서<br />소리가 안 나요</h4>
+                <ol>
+                  <li>
+                    <strong>전원과 배터리</strong>
+                    <p>Voxfull 송신기와 수신기가 모두 켜져 있고 수신기 배터리가 충분한지 확인합니다.</p>
+                  </li>
+                  <li>
+                    <strong>연결</strong>
+                    <p>송신기 입력 케이블과 이어폰 플러그가 끝까지 연결되어 있는지 확인합니다.</p>
+                  </li>
+                  <li>
+                    <strong>UAD Console CUE MIX</strong>
+                    <p>해당 채널의 CUE SEND와 CUE 마스터 레벨이 올라가 있고 MUTE되지 않았는지 확인합니다.</p>
+                  </li>
+                  <li>
+                    <strong>수신기 설정</strong>
+                    <p>송신기와 수신기 채널을 맞춘 뒤, 귀를 보호하도록 수신기 볼륨을 낮은 위치부터 올립니다.</p>
+                  </li>
+                </ol>
+              </article>
+            </div>
+
+            <div className="troubleshooting-safety">
+              <span aria-hidden="true">!</span>
+              <p>
+                케이블을 다시 꽂거나 설정을 바꾸기 전에는 Apollo MONITOR와
+                인이어 수신기 볼륨을 먼저 낮추세요.
+              </p>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -441,7 +548,6 @@ export default function Home() {
             <span className="flow-arrow" aria-hidden="true">→</span>
             <article className="signal-node signal-input">
               <span className="node-number">02</span>
-              <small>INPUTS</small>
               <h3>Apollo + ADA8200</h3>
               <p>CH 1–4 / CH 5–12</p>
             </article>
@@ -817,7 +923,6 @@ export default function Home() {
                 <span className="card-kicker">PERSONAL MONITORING</span>
                 <h3>Voxfull Wireless IEM</h3>
                 <p>각 팀원의 무선 인이어 모니터링</p>
-                <strong className="quantity">× 4</strong>
               </div>
               <img
                 src="/media/voxfull-wireless-iem.png"
@@ -897,103 +1002,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section soundcheck-section" id="soundcheck">
-        <div className="page-shell">
-          <div className="section-heading split-heading heading-on-dark">
-            <div>
-              <p className="eyebrow eyebrow-light">07 · SOUNDCHECK</p>
-              <h2>짧고 확실하게 확인합니다</h2>
-            </div>
-            <p>
-              복잡한 체크박스 없이, 위에서 아래로 한 번씩 확인하면 준비가
-              끝납니다.
-            </p>
-          </div>
-
-          <ol className="simple-soundcheck" aria-label="간단한 사운드체크 순서">
-            {soundcheckItems.map((item, index) => (
-              <li key={item.title}>
-                <span className="soundcheck-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="troubleshooting-heading">
-            <div>
-              <span>COMMON TROUBLESHOOTING</span>
-              <h3>소리가 안 날 때</h3>
-            </div>
-            <p>볼륨을 낮춘 뒤, 각 항목을 위에서 아래 순서로 확인하세요.</p>
-          </div>
-
-          <div className="troubleshooting-grid">
-            <article className="troubleshooting-card main-output-trouble">
-              <div className="trouble-card-header">
-                <span>01 · MAIN OUTPUT</span>
-                <strong aria-hidden="true">QSC</strong>
-              </div>
-              <h4>메인 스피커에서<br />소리가 안 나요</h4>
-              <ol>
-                <li>
-                  <strong>전원</strong>
-                  <p>Battery bank가 켜져 있고 QSC 후면의 POWER 표시등이 들어오는지 확인합니다.</p>
-                </li>
-                <li>
-                  <strong>케이블</strong>
-                  <p>Apollo MONITOR L/R이 각 스피커 후면의 MIC/LINE <b>A IN</b>에 끝까지 연결되어 있는지 확인합니다.</p>
-                </li>
-                <li>
-                  <strong>QSC 설정</strong>
-                  <p>화면에 <b>A · LINE</b>이 표시되고 GAIN A가 OFF가 아닌 0 dB 위치인지 확인합니다.</p>
-                </li>
-                <li>
-                  <strong>UAD Console</strong>
-                  <p>채널과 MONITOR가 MUTE되지 않았고 출력 미터가 움직이는지 확인한 뒤 Apollo MONITOR를 천천히 올립니다.</p>
-                </li>
-              </ol>
-            </article>
-
-            <article className="troubleshooting-card iem-output-trouble">
-              <div className="trouble-card-header">
-                <span>02 · IN-EAR</span>
-                <strong aria-hidden="true">IEM</strong>
-              </div>
-              <h4>인이어에서<br />소리가 안 나요</h4>
-              <ol>
-                <li>
-                  <strong>전원과 배터리</strong>
-                  <p>Voxfull 송신기와 수신기가 모두 켜져 있고 수신기 배터리가 충분한지 확인합니다.</p>
-                </li>
-                <li>
-                  <strong>연결</strong>
-                  <p>송신기 입력 케이블과 이어폰 플러그가 끝까지 연결되어 있는지 확인합니다.</p>
-                </li>
-                <li>
-                  <strong>UAD Console CUE MIX</strong>
-                  <p>해당 채널의 CUE SEND와 CUE 마스터 레벨이 올라가 있고 MUTE되지 않았는지 확인합니다.</p>
-                </li>
-                <li>
-                  <strong>수신기 설정</strong>
-                  <p>송신기와 수신기 채널을 맞춘 뒤, 귀를 보호하도록 수신기 볼륨을 낮은 위치부터 올립니다.</p>
-                </li>
-              </ol>
-            </article>
-          </div>
-
-          <div className="troubleshooting-safety">
-            <span aria-hidden="true">!</span>
-            <p>
-              케이블을 다시 꽂거나 설정을 바꾸기 전에는 Apollo MONITOR와
-              인이어 수신기 볼륨을 먼저 낮추세요.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section
         className="camera-showcase-section"
         id="camera"
@@ -1002,7 +1010,7 @@ export default function Home() {
         <div className="page-shell">
           <article className="gear-card camera-card">
             <div className="camera-copy">
-              <span className="card-kicker">08 · PHOTO & VIDEO</span>
+              <span className="card-kicker">07 · PHOTO & VIDEO</span>
               <div>
                 <small>FULL-FRAME HYBRID CAMERA</small>
                 <h3 id="camera-title">Sony α7 IV</h3>
@@ -1047,7 +1055,7 @@ export default function Home() {
       <section className="section teamwear-section" id="teamwear">
         <div className="page-shell teamwear-layout">
           <div className="teamwear-copy">
-            <span>09 · TEAM WEAR · OLLIM WORSHIP</span>
+            <span>08 · TEAM WEAR · OLLIM WORSHIP</span>
             <h2>Ollim Worship<br />팀 티셔츠</h2>
             <p>
               블랙과 브라운 두 가지 컬러로 준비되며, 주문 시 제작 원가
@@ -1147,10 +1155,10 @@ export default function Home() {
 
       <nav className="mobile-dock" aria-label="모바일 빠른 메뉴">
         <a href="#mission"><span>01</span>미션</a>
-        <a href="#setup"><span>02</span>셋업</a>
+        <a href="#setup"><span>02</span>셋업·체크</a>
+        <a href="#flow"><span>03</span>흐름</a>
         <a href="#channels"><span>04</span>채널</a>
         <a href="#gear"><span>06</span>장비</a>
-        <a href="#soundcheck"><span>07</span>체크</a>
       </nav>
     </main>
   );
