@@ -52,6 +52,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Left QSC · A IN/);
   assert.match(html, /INPUT A/);
   assert.match(html, /GAIN A/);
+  assert.match(html, /QSC 스피커 전원을 켜기 전에 먼저 연결하세요/);
+  assert.match(html, /Apollo 또는 UAD Console의 메인 출력을/);
+  assert.match(html, /MUTE한 뒤 연결합니다/);
   assert.doesNotMatch(html, /진선희|박한별|담당자/);
   assert.match(html, /FLOWER \+ BIBLE VERSE SHARE TEAM/);
   assert.match(html, /꽃과 말씀 나눔팀/);
