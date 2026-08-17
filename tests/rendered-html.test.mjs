@@ -116,3 +116,22 @@ test("removes the disposable starter preview", async () => {
   ]);
   await assert.rejects(access(new URL("../public/favicon.svg", import.meta.url)));
 });
+
+test("keeps interface text at a readable minimum", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const violations = [];
+
+  for (const declaration of css.matchAll(/font-size\s*:\s*([^;{}]+);/g)) {
+    for (const value of declaration[1].matchAll(/(\d*\.?\d+)rem\b/g)) {
+      if (Number(value[1]) < 0.75) {
+        const line = css.slice(0, declaration.index).split("\n").length;
+        violations.push(`line ${line}: ${value[1]}rem`);
+      }
+    }
+  }
+
+  assert.deepEqual(violations, []);
+});

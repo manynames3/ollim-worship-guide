@@ -24,6 +24,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -174,7 +176,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   color: rgba(16, 32, 29, 0.68);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 760;
   white-space: nowrap;
   transition: color 160ms ease;
@@ -193,7 +195,7 @@ section[id] {
   border-radius: 11px;
   background: var(--ink);
   color: var(--white);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 800;
 }
 
@@ -269,10 +271,11 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: rgba(16, 32, 29, 0.6);
-  font-size: 0.7rem;
+  color: rgba(16, 32, 29, 0.72);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.18em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .eyebrow::before {
@@ -284,7 +287,7 @@ section[id] {
 }
 
 .eyebrow-light {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .eyebrow-light span {
@@ -312,7 +315,7 @@ section[id] {
 
 .hero-lede {
   max-width: 520px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.78);
   font-size: clamp(0.96rem, 1.25vw, 1.08rem);
   line-height: 1.85;
   word-break: keep-all;
@@ -334,7 +337,7 @@ section[id] {
   padding: 0 22px;
   border: 1px solid transparent;
   border-radius: 12px;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   font-weight: 820;
   transition: transform 160ms ease, background 160ms ease;
 }
@@ -382,10 +385,11 @@ section[id] {
 }
 
 .hero-facts span {
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .hero-ticker {
@@ -406,9 +410,9 @@ section[id] {
   align-items: center;
   gap: 34px;
   padding-inline: 34px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
 }
 
 .hero-ticker i {
@@ -582,13 +586,14 @@ section[id] {
 
 .mission-card-topline span,
 .mission-card-topline strong {
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 860;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .mission-card-topline span {
-  color: rgba(16, 32, 29, 0.48);
+  color: rgba(16, 32, 29, 0.65);
 }
 
 .mission-card-copy {
@@ -597,10 +602,11 @@ section[id] {
 }
 
 .mission-card-copy small {
-  color: rgba(16, 32, 29, 0.5);
-  font-size: 0.56rem;
+  color: rgba(16, 32, 29, 0.68);
+  font-size: 0.75rem;
   font-weight: 860;
-  letter-spacing: 0.14em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .mission-card-copy h3 {
@@ -613,7 +619,7 @@ section[id] {
 .mission-card-copy p {
   max-width: 480px;
   margin-top: 16px;
-  color: rgba(16, 32, 29, 0.68);
+  color: rgba(16, 32, 29, 0.72);
   font-size: 0.9rem;
   line-height: 1.8;
   word-break: keep-all;
@@ -633,9 +639,10 @@ section[id] {
 
 .mission-statement span {
   color: var(--lime);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 870;
-  letter-spacing: 0.15em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 
@@ -646,9 +653,9 @@ section[id] {
 }
 
 .mission-statement p {
-  color: rgba(255, 255, 255, 0.58);
-  font-size: 0.78rem;
-  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.75;
   word-break: keep-all;
 }
 
@@ -671,9 +678,10 @@ section[id] {
 
 .prayer-rhythm-copy > span {
   color: var(--lime);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 860;
-  letter-spacing: 0.17em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .prayer-rhythm-copy h3 {
@@ -696,8 +704,8 @@ section[id] {
 .prayer-rhythm-copy p {
   max-width: 420px;
   margin-top: 24px;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
   line-height: 1.75;
   word-break: keep-all;
 }
@@ -731,10 +739,11 @@ section[id] {
 }
 
 .prayer-moment figcaption small {
-  color: rgba(16, 32, 29, 0.46);
-  font-size: 0.5rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.15em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .prayer-moment figcaption strong {
@@ -782,17 +791,18 @@ section[id] {
 
 .node-number {
   align-self: flex-end;
-  color: rgba(16, 32, 29, 0.35);
+  color: rgba(16, 32, 29, 0.55);
   font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .signal-node small {
   margin-top: auto;
-  color: rgba(16, 32, 29, 0.48);
-  font-size: 0.58rem;
+  color: rgba(16, 32, 29, 0.68);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .signal-node h3 {
@@ -803,9 +813,9 @@ section[id] {
 
 .signal-node p {
   margin-top: 10px;
-  color: rgba(16, 32, 29, 0.58);
-  font-size: 0.75rem;
-  line-height: 1.65;
+  color: rgba(16, 32, 29, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
 .flow-arrow {
@@ -839,13 +849,14 @@ section[id] {
 }
 
 .verify-callout strong {
-  font-size: 0.77rem;
+  font-size: 0.8125rem;
 }
 
 .verify-callout p {
   margin-top: 2px;
-  color: rgba(16, 32, 29, 0.62);
-  font-size: 0.78rem;
+  color: rgba(16, 32, 29, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .setup-section {
@@ -910,15 +921,16 @@ section[id] {
 }
 
 .step-index span {
-  color: rgba(16, 32, 29, 0.52);
-  font-size: 0.58rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.14em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .setup-step:nth-child(1) .step-index span,
 .setup-step:nth-child(1) p {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .setup-step h3 {
@@ -930,9 +942,9 @@ section[id] {
 
 .setup-step p {
   margin-top: 12px;
-  color: rgba(16, 32, 29, 0.62);
-  font-size: 0.78rem;
-  line-height: 1.7;
+  color: rgba(16, 32, 29, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.75;
   word-break: keep-all;
 }
 
@@ -966,13 +978,14 @@ section[id] {
 
 .safety-note strong {
   color: var(--lime);
-  font-size: 0.68rem;
-  letter-spacing: 0.17em;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .safety-note p {
   max-width: 920px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.9rem;
   word-break: keep-all;
 }
@@ -1005,8 +1018,8 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -1050,10 +1063,11 @@ section[id] {
 }
 
 .channel-group-title small {
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.54rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .channel-group-title h3 {
@@ -1062,11 +1076,11 @@ section[id] {
 }
 
 .channel-group-title > strong {
-  color: rgba(255, 255, 255, 0.36);
+  color: rgba(255, 255, 255, 0.62);
   font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
 }
 
 .channel-grid {
@@ -1117,10 +1131,10 @@ section[id] {
 }
 
 .channel-topline > span {
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 0.56rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
 }
 
 .channel-topline > strong {
@@ -1136,10 +1150,11 @@ section[id] {
   border: 1px solid currentColor;
   border-radius: 999px;
   color: var(--channel-accent);
-  font-size: 0.48rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 820;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .channel-card h4 {
@@ -1149,7 +1164,7 @@ section[id] {
 }
 
 .channel-tbd h4 {
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .gear-section {
@@ -1178,10 +1193,11 @@ section[id] {
 }
 
 .card-kicker {
-  color: rgba(16, 32, 29, 0.46);
-  font-size: 0.58rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 860;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .gear-card h3,
@@ -1198,8 +1214,9 @@ section[id] {
 .software-copy p,
 .output-copy p {
   margin-top: 12px;
-  color: rgba(16, 32, 29, 0.58);
-  font-size: 0.83rem;
+  color: rgba(16, 32, 29, 0.7);
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
 .interface-card {
@@ -1228,11 +1245,11 @@ section[id] {
   gap: 20px;
   padding: 8px 0;
   border-top: 1px solid rgba(16, 32, 29, 0.13);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
 }
 
 .spec-list li span {
-  color: rgba(16, 32, 29, 0.48);
+  color: rgba(16, 32, 29, 0.65);
 }
 
 .interface-images {
@@ -1280,9 +1297,10 @@ section[id] {
   border-radius: 999px;
   background: rgba(16, 32, 29, 0.82);
   color: var(--white);
-  font-size: 0.48rem;
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .expansion-card {
@@ -1325,15 +1343,16 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.48rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
   font-weight: 820;
-  letter-spacing: 0.1em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .ada8200-visual figcaption strong {
   color: var(--lime);
-  font-size: 0.52rem;
+  font-size: 0.75rem;
 }
 
 .status-badge {
@@ -1342,9 +1361,10 @@ section[id] {
   padding: 7px 10px;
   border: 1px solid rgba(16, 32, 29, 0.32);
   border-radius: 999px;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.1em;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
 }
 
 .software-card {
@@ -1360,7 +1380,7 @@ section[id] {
 
 .software-card .card-kicker {
   grid-column: 1 / -1;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .software-stack {
@@ -1405,10 +1425,11 @@ section[id] {
   padding: 4px 7px;
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.48rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .software-copy {
@@ -1427,9 +1448,10 @@ section[id] {
 
 .software-copy > span {
   color: var(--lime);
-  font-size: 0.52rem;
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.14em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .software-copy h3 {
@@ -1438,9 +1460,9 @@ section[id] {
 }
 
 .software-copy p {
-  color: rgba(255, 255, 255, 0.54);
-  font-size: 0.76rem;
-  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.75;
   word-break: keep-all;
 }
 
@@ -1453,10 +1475,11 @@ section[id] {
 .software-flow span {
   padding-top: 9px;
   border-top: 1px solid rgba(255, 255, 255, 0.13);
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 0.52rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.75rem;
   font-weight: 760;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .camera-card {
@@ -1480,10 +1503,11 @@ section[id] {
 }
 
 .camera-copy > div:first-of-type > small {
-  color: rgba(16, 32, 29, 0.44);
-  font-size: 0.5rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.13em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .camera-copy h3 {
@@ -1494,8 +1518,8 @@ section[id] {
 .camera-copy p {
   max-width: 290px;
   margin-top: 14px;
-  color: rgba(16, 32, 29, 0.58);
-  font-size: 0.8rem;
+  color: rgba(16, 32, 29, 0.7);
+  font-size: 0.875rem;
   line-height: 1.75;
   word-break: keep-all;
 }
@@ -1518,14 +1542,15 @@ section[id] {
 }
 
 .camera-role-list small {
-  color: rgba(16, 32, 29, 0.4);
-  font-size: 0.46rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .camera-role-list strong {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.03em;
 }
 
@@ -1561,15 +1586,16 @@ section[id] {
   gap: 12px;
   padding: 11px 13px;
   border-top: 1px solid rgba(16, 32, 29, 0.1);
-  color: rgba(16, 32, 29, 0.42);
-  font-size: 0.47rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 830;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .camera-images figcaption strong {
   color: var(--ink);
-  font-size: 0.5rem;
+  font-size: 0.75rem;
 }
 
 .gear-list-grid {
@@ -1601,12 +1627,12 @@ section[id] {
   gap: 16px;
   padding: 13px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
 }
 
 .compact-gear-card li strong {
-  color: rgba(16, 32, 29, 0.46);
-  font-size: 0.62rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.8125rem;
   font-weight: 720;
   text-align: right;
 }
@@ -1707,7 +1733,7 @@ section[id] {
 .qsc-connection-intro {
   max-width: 690px;
   margin-top: 24px;
-  color: rgba(255, 255, 255, 0.67);
+  color: rgba(255, 255, 255, 0.76);
   font-size: 0.92rem;
   line-height: 1.85;
   word-break: keep-all;
@@ -1755,15 +1781,16 @@ section[id] {
 }
 
 .qsc-route-list small {
-  color: rgba(255, 255, 255, 0.38);
-  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.14em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .qsc-route-list strong {
   margin-top: 5px;
-  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
   letter-spacing: -0.025em;
 }
 
@@ -1791,16 +1818,17 @@ section[id] {
 }
 
 .qsc-setting-grid small {
-  color: rgba(255, 255, 255, 0.38);
-  font-size: 0.49rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.13em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .qsc-setting-grid strong {
   color: var(--lime);
   font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 620;
 }
 
@@ -1817,14 +1845,15 @@ section[id] {
 .qsc-cable-note > strong,
 .qsc-safe-start > strong {
   color: var(--lime);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .qsc-cable-note p,
 .qsc-safe-start p {
-  color: rgba(255, 255, 255, 0.57);
-  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
   line-height: 1.75;
   word-break: keep-all;
 }
@@ -1865,8 +1894,8 @@ section[id] {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
   background: rgba(8, 17, 15, 0.84);
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8125rem;
   backdrop-filter: blur(12px);
 }
 
@@ -1875,9 +1904,9 @@ section[id] {
   border-radius: 7px;
   background: var(--lime);
   color: var(--ink);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 900;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
 }
 
 .qsc-panel-figure figcaption strong {
@@ -1925,9 +1954,9 @@ section[id] {
   place-items: center;
   border: 1px solid rgba(16, 32, 29, 0.16);
   border-radius: 50%;
-  color: rgba(16, 32, 29, 0.48);
+  color: rgba(16, 32, 29, 0.62);
   font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
 }
 
 .simple-soundcheck h3 {
@@ -1937,8 +1966,8 @@ section[id] {
 }
 
 .simple-soundcheck p {
-  color: rgba(16, 32, 29, 0.58);
-  font-size: 0.8rem;
+  color: rgba(16, 32, 29, 0.7);
+  font-size: 0.875rem;
   line-height: 1.75;
   word-break: keep-all;
 }
@@ -1957,9 +1986,10 @@ section[id] {
 
 .troubleshooting-heading span {
   color: var(--lime);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 870;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .troubleshooting-heading h3 {
@@ -1972,8 +2002,9 @@ section[id] {
 
 .troubleshooting-heading > p {
   max-width: 430px;
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.7;
   text-align: right;
   word-break: keep-all;
 }
@@ -2008,9 +2039,10 @@ section[id] {
 }
 
 .trouble-card-header span {
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 870;
-  letter-spacing: 0.15em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .trouble-card-header strong {
@@ -2048,20 +2080,20 @@ section[id] {
 }
 
 .troubleshooting-card li::before {
-  color: rgba(16, 32, 29, 0.4);
+  color: rgba(16, 32, 29, 0.55);
   content: counter(trouble-step, decimal-leading-zero);
   font-family: "SFMono-Regular", Consolas, monospace;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
 }
 
 .troubleshooting-card li > strong {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   word-break: keep-all;
 }
 
 .troubleshooting-card li p {
-  color: rgba(16, 32, 29, 0.65);
-  font-size: 0.72rem;
+  color: rgba(16, 32, 29, 0.72);
+  font-size: 0.875rem;
   line-height: 1.7;
   word-break: keep-all;
 }
@@ -2095,8 +2127,9 @@ section[id] {
 }
 
 .troubleshooting-safety p {
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.65;
   word-break: keep-all;
 }
 
@@ -2124,9 +2157,10 @@ section[id] {
 
 .teamwear-copy > span {
   color: var(--lime);
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   font-weight: 860;
-  letter-spacing: 0.16em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
 }
 
 .teamwear-copy h2 {
@@ -2139,8 +2173,8 @@ section[id] {
 
 .teamwear-copy > p {
   margin-top: 18px;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
   line-height: 1.75;
   word-break: keep-all;
 }
@@ -2162,15 +2196,16 @@ section[id] {
 }
 
 .teamwear-meta small {
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 0.47rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .teamwear-meta strong {
   color: var(--lime);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
 }
 
@@ -2209,9 +2244,9 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   font-weight: 850;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
 }
 
 .teamwear-color::before {
@@ -2227,10 +2262,11 @@ section[id] {
 .color-brown { --shirt-color: #4b382f; }
 
 .teamwear-design figcaption small {
-  color: rgba(16, 32, 29, 0.42);
-  font-size: 0.48rem;
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .team-photo {
@@ -2302,7 +2338,7 @@ section[id] {
   border-radius: 50%;
   background: #ff0033;
   color: var(--white);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1;
   text-indent: 0.08em;
 }
@@ -2313,15 +2349,15 @@ section[id] {
 }
 
 .footer-youtube small {
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 0.43rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.08em;
 }
 
 .footer-youtube strong {
   margin-top: 4px;
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
 }
 
@@ -2330,9 +2366,9 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.61rem;
+  font-size: 0.75rem;
   font-weight: 860;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 @media (max-width: 1180px) {
@@ -2345,7 +2381,7 @@ section[id] {
   }
 
   .top-nav a {
-    font-size: 0.68rem;
+    font-size: 0.78rem;
   }
 
   .hero {
@@ -2587,7 +2623,7 @@ section[id] {
   }
 
   body {
-    padding-bottom: 72px;
+    padding-bottom: 80px;
   }
 
   .site-header {
@@ -2651,7 +2687,7 @@ section[id] {
   }
 
   .hero-facts span {
-    font-size: 0.48rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
   }
 
@@ -2706,7 +2742,7 @@ section[id] {
   }
 
   .mission-card-copy p {
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
 
   .mission-statement {
@@ -2836,7 +2872,7 @@ section[id] {
 
   .channel-card h4 {
     margin-top: 14px;
-    font-size: 0.76rem;
+    font-size: 0.875rem;
   }
 
   .gear-feature-grid {
@@ -2961,7 +2997,7 @@ section[id] {
 
   .qsc-connection-intro {
     margin-top: 19px;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
 
   .qsc-route-list {
@@ -2981,7 +3017,7 @@ section[id] {
   }
 
   .qsc-route-list strong {
-    font-size: 0.73rem;
+    font-size: 0.8125rem;
   }
 
   .qsc-route-list strong span {
@@ -2993,7 +3029,7 @@ section[id] {
   }
 
   .qsc-setting-grid strong {
-    font-size: 0.67rem;
+    font-size: 0.8125rem;
   }
 
   .qsc-cable-note,
@@ -3023,7 +3059,7 @@ section[id] {
 
   .simple-soundcheck p {
     grid-column: 2;
-    font-size: 0.74rem;
+    font-size: 0.875rem;
   }
 
   .soundcheck-number {
@@ -3144,7 +3180,7 @@ section[id] {
     right: 10px;
     bottom: 10px;
     left: 10px;
-    height: 62px;
+    height: 68px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
@@ -3157,7 +3193,7 @@ section[id] {
   }
 
   .mobile-dock a {
-    min-height: 50px;
+    min-height: 56px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3165,7 +3201,7 @@ section[id] {
     gap: 1px;
     border-radius: 12px;
     color: rgba(16, 32, 29, 0.72);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     font-weight: 770;
   }
 
@@ -3174,9 +3210,34 @@ section[id] {
   }
 
   .mobile-dock span {
-    color: rgba(16, 32, 29, 0.38);
+    color: rgba(16, 32, 29, 0.58);
     font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 0.47rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .channel-topline {
+    grid-template-columns: auto 1fr;
+    gap: 5px;
+  }
+
+  .channel-topline > span {
+    display: none;
+  }
+
+  .channel-status {
+    padding-inline: 5px;
+  }
+
+  .footer-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .footer-youtube,
+  .footer-top {
+    justify-self: start;
   }
 }
 
