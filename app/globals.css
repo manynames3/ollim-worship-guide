@@ -789,11 +789,29 @@ section[id] {
 .signal-record { --node-accent: var(--blue); }
 .signal-output { --node-accent: #ef8d72; }
 
+.signal-workstation-app {
+  background: #e4e6ee;
+}
+
 .node-number {
   align-self: flex-end;
   color: rgba(16, 32, 29, 0.55);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 0.75rem;
+}
+
+.signal-device {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 7px 9px;
+  border: 1px solid rgba(16, 32, 29, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: rgba(16, 32, 29, 0.72);
+  font-size: 0.75rem;
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
 }
 
 .signal-node small {

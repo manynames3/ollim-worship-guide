@@ -375,8 +375,9 @@ export default function Home() {
               <h2>소리가 이동하는 경로</h2>
             </div>
             <p>
-              무대의 소스가 메인 스피커와 인이어에 닿기까지, 모든 팀원이
-              같은 흐름을 봅니다.
+              UAD Console과 REAPER는 모두 MacBook 14″에서 실행됩니다.
+              무대의 소스부터 메인 스피커와 인이어까지 모든 팀원이 같은
+              흐름을 봅니다.
             </p>
           </div>
 
@@ -395,18 +396,20 @@ export default function Home() {
               <p>CH 1–4 / CH 5–12</p>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
-            <article className="signal-node signal-mix">
+            <article className="signal-node signal-mix signal-workstation-app">
               <span className="node-number">03</span>
-              <small>ROUTING</small>
+              <span className="signal-device">RUNS ON · MACBOOK 14″</span>
+              <small>LIVE MIX SOFTWARE</small>
               <h3>UAD Console</h3>
               <p>Input · Gain · Cue Mix</p>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
-            <article className="signal-node signal-record">
+            <article className="signal-node signal-record signal-workstation-app">
               <span className="node-number">04</span>
-              <small>SESSION</small>
+              <span className="signal-device">RUNS ON · MACBOOK 14″</span>
+              <small>RECORDING SOFTWARE</small>
               <h3>REAPER</h3>
-              <p>MacBook 14″ · Record</p>
+              <p>Multitrack · Record</p>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
             <article className="signal-node signal-output">

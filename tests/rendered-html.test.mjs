@@ -60,6 +60,18 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.doesNotMatch(html, /Headphone out/);
   assert.match(html, /UA Apollo x4/);
   assert.match(html, /src=["']\/media\/behringer-ada8200\.webp["']/);
+  assert.match(html, /UAD Console과 REAPER는 모두 MacBook 14″에서 실행됩니다/);
+  const signalFlowStart = html.indexOf('aria-label="오디오 신호 흐름"');
+  const signalFlowEnd = html.indexOf('class="verify-callout"');
+  const signalFlow = html.slice(signalFlowStart, signalFlowEnd);
+  assert.equal(
+    (signalFlow.match(/RUNS ON · MACBOOK 14″/g) ?? []).length,
+    2,
+    "UAD Console and REAPER should both be shown on the MacBook 14-inch",
+  );
+  assert.match(signalFlow, /LIVE MIX SOFTWARE[\s\S]*UAD Console/);
+  assert.match(signalFlow, /RECORDING SOFTWARE[\s\S]*REAPER/);
+  assert.doesNotMatch(signalFlow, /MacBook 14″ · Record/);
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
