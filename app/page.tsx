@@ -209,10 +209,6 @@ export default function Home() {
                 <strong>04</strong>
                 <span>WIRELESS IEM</span>
               </div>
-              <div>
-                <strong>02</strong>
-                <span>MISSION TEAMS</span>
-              </div>
             </div>
           </div>
         </div>
@@ -432,8 +428,6 @@ export default function Home() {
             </div>
             <p>
               UAD Console과 REAPER는 모두 MacBook 14″에서 실행됩니다.
-              무대의 소스부터 메인 스피커와 인이어까지 모든 팀원이 같은
-              흐름을 봅니다.
             </p>
           </div>
 
@@ -514,6 +508,13 @@ export default function Home() {
             <div>
               <p className="eyebrow eyebrow-light">04 · CHANNEL MAP</p>
               <h2>12채널 입력표</h2>
+              <p className="channel-performer-note">
+                <strong>채널 확인</strong>
+                <span>
+                  싱어와 연주자는 본인이 몇 번 채널인지 알고 있어야 합니다.
+                  사운드체크 전에 아래 입력표에서 확인하세요.
+                </span>
+              </p>
             </div>
             <div className="channel-legend" aria-label="채널 상태 범례">
               <span><i className="legend-ready" />확정 10</span>

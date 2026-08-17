@@ -57,6 +57,21 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const channelsIndex = html.indexOf('id="channels"');
   const workstationIndex = html.indexOf('class="workstation-section"');
   const gearIndex = html.indexOf('id="gear"');
+  const heroBriefStart = html.indexOf('class="hero-brief page-shell"');
+  const heroBriefEnd = html.indexOf('class="hero-ticker"', heroBriefStart);
+  const heroBrief = html.slice(heroBriefStart, heroBriefEnd);
+  const flowSection = html.slice(flowIndex, channelsIndex);
+  const channelsSection = html.slice(channelsIndex, workstationIndex);
+  assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
+  assert.doesNotMatch(
+    flowSection,
+    /무대의 소스부터 메인 스피커와 인이어까지 모든 팀원이 같은\s*흐름을 봅니다/,
+  );
+  assert.match(
+    channelsSection,
+    /class="channel-performer-note"[\s\S]*싱어와 연주자는 본인이 몇 번 채널인지 알고 있어야 합니다/,
+  );
+  assert.match(channelsSection, /사운드체크 전에 아래 입력표에서 확인하세요/);
   assert.ok(
     missionIndex < setupIndex &&
       setupIndex < flowIndex &&
