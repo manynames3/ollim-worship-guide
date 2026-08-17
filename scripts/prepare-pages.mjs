@@ -14,7 +14,22 @@ await cp(clientDir, pagesDir, { recursive: true });
 
 await writeFile(
   `${pagesDir}/_worker.js`,
-  'export { default } from "../server/index.js";\n',
+  `import app from "../server/index.js";
+
+export default {
+  async fetch(request, env, context) {
+    if (request.method === "GET" || request.method === "HEAD") {
+      const assetResponse = await env.ASSETS.fetch(request);
+
+      if (assetResponse.status !== 404) {
+        return assetResponse;
+      }
+    }
+
+    return app.fetch(request, env, context);
+  },
+};
+`,
   "utf8",
 );
 
