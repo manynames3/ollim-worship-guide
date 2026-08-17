@@ -276,3 +276,18 @@ test("keeps interface text at a readable minimum", async () => {
   assert.match(apolloImageRule, /max-height\s*:\s*none/);
   assert.match(apolloImageRule, /object-fit\s*:\s*cover/);
 });
+
+test("keeps the microphone gallery compact", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const galleryRule = css.match(/\.microphone-gallery\s*\{([^}]*)\}/)?.[1] ?? "";
+  const imageRule = css.match(/\.microphone-gallery img\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(galleryRule, /align-items\s*:\s*start/);
+  assert.match(imageRule, /width\s*:\s*100%/);
+  assert.match(imageRule, /height\s*:\s*auto/);
+  assert.match(imageRule, /aspect-ratio\s*:\s*1/);
+  assert.match(imageRule, /object-fit\s*:\s*contain/);
+});
