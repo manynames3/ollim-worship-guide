@@ -393,14 +393,32 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="safety-note">
-            <strong>SAFE START</strong>
-            <p>
-              모든 케이블은 QSC 스피커 전원을 켜기 전에 먼저 연결하세요.
-              스피커가 이미 켜져 있다면 Apollo 또는 UAD Console의 메인 출력을
-              MUTE한 뒤 연결합니다. 연결과 전원 순서를 확인한 후 MUTE를
-              해제하고 메인 스피커 볼륨을 천천히 올리세요.
-            </p>
+          <div className="setup-notes">
+            <div className="safety-note">
+              <strong>SAFE START</strong>
+              <p>
+                모든 케이블은 QSC 스피커 전원을 켜기 전에 먼저 연결하세요.
+                스피커가 이미 켜져 있다면 Apollo 또는 UAD Console의 메인 출력을
+                MUTE한 뒤 연결합니다. 연결과 전원 순서를 확인한 후 MUTE를
+                해제하고 메인 스피커 볼륨을 천천히 올리세요.
+              </p>
+            </div>
+
+            <aside className="equipment-care-note" aria-label="장비 관리 안내">
+              <strong>EQUIPMENT CARE</strong>
+              <div>
+                <h3>케이블 커넥터를 바닥에 끌지 마세요.</h3>
+                <p>
+                  장비를 깨끗하고 안정적으로 오래 사용할 수 있도록, 케이블의
+                  금속 커넥터가 거친 콘크리트 바닥에 닿거나 끌리지 않게 들어서
+                  옮겨 주세요.
+                </p>
+                <small lang="en">
+                  Please help us keep the equipment clean and reliable. Keep metal
+                  cable connectors off rough concrete.
+                </small>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
