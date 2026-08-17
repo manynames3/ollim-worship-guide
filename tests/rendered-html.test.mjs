@@ -138,7 +138,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(qscGuide, /메인 스피커 연결에는 XLR 케이블 2개만 사용합니다/);
   assert.match(qscGuide, /1\/4″[\s\S]*케이블은 메인 출력에 사용하지 않습니다/);
   assert.doesNotMatch(qscGuide, /TRS → XLR|TRS → TRS|Balanced ×2/);
-  assert.match(html, /XLR Main Cables/);
+  assert.doesNotMatch(html, /Balanced TRS Main Cables|XLR Main Cables|×2 · L\/R/);
+  assert.match(html, /src=["']\/media\/shure-sm7b\.webp["']/);
+  assert.match(html, /src=["']\/media\/sennheiser-e945\.webp["']/);
+  assert.match(html, /alt=["'][^"']*Shure SM7B[^"']*["']/);
+  assert.match(html, /alt=["'][^"']*Sennheiser E945[^"']*["']/);
   assert.match(html, /QSC 스피커 전원을 켜기 전에 먼저 연결하세요/);
   assert.match(html, /Apollo 또는 UAD Console의 메인 출력을/);
   assert.match(html, /MUTE한 뒤 연결합니다/);
@@ -204,6 +208,8 @@ test("removes the disposable starter preview", async () => {
     access(new URL("../public/favicon-512.png", import.meta.url)),
     access(new URL("../public/apple-touch-icon.png", import.meta.url)),
     access(new URL("../public/favicon.ico", import.meta.url)),
+    access(new URL("../public/media/shure-sm7b.webp", import.meta.url)),
+    access(new URL("../public/media/sennheiser-e945.webp", import.meta.url)),
   ]);
   await assert.rejects(access(new URL("../public/favicon.svg", import.meta.url)));
 });

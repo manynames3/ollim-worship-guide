@@ -1683,6 +1683,56 @@ section[id] {
   font-size: 1.5rem;
 }
 
+.microphone-card {
+  background: #e4e7e3;
+}
+
+.microphone-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.microphone-gallery figure {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.microphone-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  background: var(--white);
+}
+
+.microphone-gallery figcaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 7px;
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.microphone-gallery figcaption span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.microphone-gallery figcaption strong {
+  color: rgba(16, 32, 29, 0.65);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
 .compact-gear-card ul {
   margin-top: 30px;
   border-top: 1px solid var(--line);

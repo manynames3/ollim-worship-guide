@@ -675,13 +675,39 @@ export default function Home() {
           </div>
 
           <div className="gear-list-grid">
-            <article className="compact-gear-card">
+            <article className="compact-gear-card microphone-card">
               <span className="card-kicker">MICROPHONES</span>
               <h3>보컬 마이크</h3>
-              <ul>
-                <li><span>Shure SM7B</span><strong>×2</strong></li>
-                <li><span>Sennheiser E945</span><strong>×2</strong></li>
-              </ul>
+              <div className="microphone-gallery">
+                <figure>
+                  <img
+                    src="/media/shure-sm7b.webp"
+                    alt="스탠드 마운트에 장착된 Shure SM7B 보컬 마이크"
+                    width="1200"
+                    height="1353"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <span>Shure SM7B</span>
+                    <strong>×2</strong>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="/media/sennheiser-e945.webp"
+                    alt="Sennheiser E945 핸드헬드 보컬 마이크"
+                    width="1200"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <span>Sennheiser E945</span>
+                    <strong>×2</strong>
+                  </figcaption>
+                </figure>
+              </div>
             </article>
             <article className="compact-gear-card instrument-card">
               <span className="card-kicker">INSTRUMENTS</span>
@@ -700,7 +726,6 @@ export default function Home() {
                 <li><span>Mic Stands</span><strong>수량 확인</strong></li>
                 <li><span>XLR Mic Cables</span><strong>수량 확인</strong></li>
                 <li><span>1/4″ Instrument Cables</span><strong>수량 확인</strong></li>
-                <li><span>XLR Main Cables</span><strong>×2 · L/R</strong></li>
                 <li><span>Power Station</span><strong>모델 확인</strong></li>
               </ul>
             </article>
