@@ -38,6 +38,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /말씀과 기도로 함께합니다/);
   assert.match(html, /12채널 입력표/);
   assert.match(html, /UA Apollo x4/);
+  assert.match(html, /src=["']\/media\/behringer-ada8200\.webp["']/);
   assert.match(html, /MONITOR L/);
   assert.match(html, /Left QSC · A IN/);
   assert.match(html, /INPUT A/);

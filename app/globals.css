@@ -1266,51 +1266,49 @@ section[id] {
   background: var(--lime);
 }
 
-.rack-visual {
-  min-height: 136px;
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  align-items: end;
-  gap: 5px;
+.ada8200-visual {
+  position: relative;
+  overflow: hidden;
   margin-top: 38px;
-  padding: 26px 15px 14px;
-  border-radius: 10px;
+  border: 1px solid rgba(16, 32, 29, 0.22);
+  border-radius: 13px;
   background: var(--ink);
   box-shadow: 0 22px 44px rgba(16, 32, 29, 0.22);
 }
 
-.rack-brand {
+.ada8200-visual::after {
   position: absolute;
-  margin-top: -17px;
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 0.48rem;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-}
-
-.rack-visual i {
-  position: relative;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50%;
-}
-
-.rack-visual i::after {
-  width: 38%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 13, 11, 0.62), transparent 45%);
   content: "";
+  pointer-events: none;
 }
 
-.rack-visual b {
+.ada8200-visual img {
+  width: 100%;
+  aspect-ratio: 1000 / 528;
+  object-fit: cover;
+}
+
+.ada8200-visual figcaption {
   position: absolute;
-  top: -18px;
+  z-index: 2;
+  right: 11px;
+  bottom: 10px;
+  left: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.48rem;
+  font-weight: 820;
+  letter-spacing: 0.1em;
+}
+
+.ada8200-visual figcaption strong {
   color: var(--lime);
-  font-size: 0.45rem;
-  font-style: normal;
+  font-size: 0.52rem;
 }
 
 .status-badge {

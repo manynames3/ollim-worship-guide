@@ -475,12 +475,19 @@ export default function Home() {
 
             <article className="gear-card expansion-card">
               <span className="card-kicker">INPUT EXPANSION · 02</span>
-              <div className="rack-visual" aria-hidden="true">
-                <span className="rack-brand">ADA8200</span>
-                {Array.from({ length: 8 }, (_, index) => (
-                  <i key={index}><b>{index + 5}</b></i>
-                ))}
-              </div>
+              <figure className="ada8200-visual">
+                <img
+                  src="/media/behringer-ada8200.webp"
+                  alt="Behringer ADA8200 전면의 8채널 마이크 및 라인 입력"
+                  width="1000"
+                  height="528"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>8 × MIC / LINE</span>
+                  <strong>CH 5–12</strong>
+                </figcaption>
+              </figure>
               <h3>Behringer ADA8200</h3>
               <p>추가 8채널 입력 · CH 5–12</p>
               <span className="status-badge status-open">8 INPUTS TBD</span>
