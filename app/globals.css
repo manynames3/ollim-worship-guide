@@ -2133,8 +2133,13 @@ section[id] {
   word-break: keep-all;
 }
 
+.camera-showcase-section {
+  padding: 76px 0 18px;
+  background: #e7dfd6;
+}
+
 .teamwear-section {
-  padding: 76px 0;
+  padding: 0 0 76px;
   background: #e7dfd6;
 }
 
@@ -3116,7 +3121,11 @@ section[id] {
   }
 
   .teamwear-section {
-    padding: 54px 0;
+    padding: 0 0 54px;
+  }
+
+  .camera-showcase-section {
+    padding: 54px 0 14px;
   }
 
   .teamwear-layout {

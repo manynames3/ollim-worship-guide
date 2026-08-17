@@ -640,47 +640,6 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="gear-card camera-card" aria-labelledby="camera-title">
-              <div className="camera-copy">
-                <span className="card-kicker">PHOTO & VIDEO · 04</span>
-                <div>
-                  <small>FULL-FRAME HYBRID CAMERA</small>
-                  <h3 id="camera-title">Sony α7 IV</h3>
-                  <p>
-                    버스킹 현장과 사역의 순간을 사진과 영상으로 기록합니다.
-                  </p>
-                </div>
-                <div className="camera-role-list" aria-label="카메라 활용 범위">
-                  <span><small>FIELD ROLE</small><strong>PHOTO</strong></span>
-                  <span><small>FIELD ROLE</small><strong>VIDEO</strong></span>
-                </div>
-              </div>
-
-              <div className="camera-images" aria-label="Sony α7 IV 제품 이미지">
-                <figure>
-                  <img
-                    src="/media/sony-a7-iv-ports.webp"
-                    alt="Sony α7 IV 카메라 측면의 HDMI, 마이크, 헤드폰과 USB 연결 단자"
-                    width="1200"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption><span>VIEW 01</span><strong>SIDE I/O</strong></figcaption>
-                </figure>
-                <figure>
-                  <img
-                    src="/media/sony-a7-iv-rear.webp"
-                    alt="회전형 LCD 화면을 펼친 Sony α7 IV 카메라의 후면"
-                    width="1200"
-                    height="1200"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption><span>VIEW 02</span><strong>REAR · FLIP SCREEN</strong></figcaption>
-                </figure>
-              </div>
-            </article>
           </div>
 
           <div className="gear-list-grid">
@@ -911,6 +870,52 @@ export default function Home() {
               인이어 수신기 볼륨을 먼저 낮추세요.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="camera-showcase-section" aria-labelledby="camera-title">
+        <div className="page-shell">
+          <article className="gear-card camera-card">
+            <div className="camera-copy">
+              <span className="card-kicker">PHOTO & VIDEO · 04</span>
+              <div>
+                <small>FULL-FRAME HYBRID CAMERA</small>
+                <h3 id="camera-title">Sony α7 IV</h3>
+                <p>
+                  버스킹 현장과 사역의 순간을 사진과 영상으로 기록합니다.
+                </p>
+              </div>
+              <div className="camera-role-list" aria-label="카메라 활용 범위">
+                <span><small>FIELD ROLE</small><strong>PHOTO</strong></span>
+                <span><small>FIELD ROLE</small><strong>VIDEO</strong></span>
+              </div>
+            </div>
+
+            <div className="camera-images" aria-label="Sony α7 IV 제품 이미지">
+              <figure>
+                <img
+                  src="/media/sony-a7-iv-ports.webp"
+                  alt="Sony α7 IV 카메라 측면의 HDMI, 마이크, 헤드폰과 USB 연결 단자"
+                  width="1200"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption><span>VIEW 01</span><strong>SIDE I/O</strong></figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/media/sony-a7-iv-rear.webp"
+                  alt="회전형 LCD 화면을 펼친 Sony α7 IV 카메라의 후면"
+                  width="1200"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption><span>VIEW 02</span><strong>REAR · FLIP SCREEN</strong></figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
       </section>
 

@@ -63,6 +63,13 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
+  const soundcheckIndex = html.indexOf('id="soundcheck"');
+  const cameraIndex = html.indexOf("Sony α7 IV");
+  const teamwearIndex = html.indexOf("TEAM WEAR · OLLIM WORSHIP");
+  assert.ok(
+    soundcheckIndex < cameraIndex && cameraIndex < teamwearIndex,
+    "Sony α7 IV section should sit between soundcheck and team T-shirt sections",
+  );
   assert.match(html, /MONITOR L/);
   assert.match(html, /Left QSC · A IN/);
   assert.match(html, /INPUT A/);
