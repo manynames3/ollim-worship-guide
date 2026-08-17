@@ -42,6 +42,12 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /href=["']\/apple-touch-icon\.png["']/);
   assert.match(html, /음악으로 연결하고/);
   assert.match(html, /말씀과 기도로 함께합니다/);
+  const tickerStart = html.indexOf('class="hero-ticker"');
+  const tickerEnd = html.indexOf("</section>", tickerStart);
+  const ticker = html.slice(tickerStart, tickerEnd);
+  assert.equal((ticker.match(/<span>/g) ?? []).length, 4);
+  assert.equal((ticker.match(/<i>/g) ?? []).length, 3);
+  assert.match(ticker, /CONNECT[\s\S]*SHARE[\s\S]*PRAY[\s\S]*WORSHIP/);
   assert.match(html, /02 · SETUP/);
   assert.match(html, /03 · SIGNAL FLOW/);
   assert.doesNotMatch(html, /02 · SIGNAL FLOW|03 · SETUP/);

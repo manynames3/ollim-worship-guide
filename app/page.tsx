@@ -217,9 +217,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-ticker" aria-hidden="true">
-          <div>
-            <span>CONNECT</span><i>•</i><span>SHARE</span><i>•</i>
-            <span>PRAY</span><i>•</i><span>WORSHIP</span><i>•</i>
+          <div className="hero-ticker-track">
             <span>CONNECT</span><i>•</i><span>SHARE</span><i>•</i>
             <span>PRAY</span><i>•</i><span>WORSHIP</span>
           </div>

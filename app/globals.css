@@ -404,18 +404,21 @@ section[id] {
   color: var(--ink);
 }
 
-.hero-ticker div {
-  min-width: max-content;
+.hero-ticker-track {
+  width: var(--shell);
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 34px;
-  padding-inline: 34px;
-  font-size: 0.75rem;
+  justify-content: space-between;
+  gap: clamp(4px, 1.2vw, 18px);
+  margin-inline: auto;
+  font-size: clamp(0.75rem, 0.7vw, 0.85rem);
   font-weight: 900;
   letter-spacing: 0.12em;
 }
 
 .hero-ticker i {
+  color: rgba(16, 32, 29, 0.42);
   font-size: 1rem;
   font-style: normal;
 }
@@ -2813,6 +2816,10 @@ section[id] {
 
   .hero-ticker {
     height: 58px;
+  }
+
+  .hero-ticker-track {
+    letter-spacing: 0.07em;
   }
 
   .mission-heading h2 {
