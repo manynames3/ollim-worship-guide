@@ -66,7 +66,7 @@ const setupSteps = [
     number: "04",
     label: "OUTPUTS",
     title: "메인과 인이어를 확인합니다",
-    body: "QSC 메인 스피커 좌·우와 Voxfull 무선 인이어 4대의 출력 및 모니터링 라우팅을 확인합니다.",
+    body: "Apollo MONITOR OUT L/R을 QSC 두 대의 A IN에 각각 연결하고, 두 스피커 모두 INPUT A를 LINE으로 설정합니다. Voxfull 인이어 4대의 라우팅도 확인합니다.",
   },
   {
     number: "05",
@@ -281,7 +281,7 @@ export default function Home() {
               <span className="node-number">05</span>
               <small>OUTPUTS</small>
               <h3>Main + IEM</h3>
-              <p>QSC K10.2 · Voxfull ×4</p>
+              <p>MONITOR OUT L/R → QSC A IN · LINE</p>
             </article>
           </div>
 
@@ -531,6 +531,7 @@ export default function Home() {
                 <li><span>Mic Stands</span><strong>수량 확인</strong></li>
                 <li><span>XLR Mic Cables</span><strong>수량 확인</strong></li>
                 <li><span>1/4″ Instrument Cables</span><strong>수량 확인</strong></li>
+                <li><span>Balanced TRS Main Cables</span><strong>×2 · L/R</strong></li>
                 <li><span>Power Station</span><strong>모델 확인</strong></li>
               </ul>
             </article>
@@ -568,6 +569,73 @@ export default function Home() {
               />
             </article>
           </div>
+
+          <article className="qsc-connection-guide" aria-labelledby="qsc-connection-title">
+            <div className="qsc-connection-copy">
+              <span className="card-kicker">QSC MAIN SPEAKER CONNECTION</span>
+              <h3 id="qsc-connection-title">Apollo x4 → QSC K10.2</h3>
+              <p className="qsc-connection-intro">
+                Apollo x4 후면의 MONITOR L/R 출력을 각각 왼쪽·오른쪽 QSC
+                K10.2의 A IN에 연결합니다. 두 스피커 모두 INPUT A를 MIC가
+                아닌 <strong>LINE</strong>으로 설정하세요.
+              </p>
+
+              <ol className="qsc-route-list" aria-label="메인 스피커 좌우 연결 경로">
+                <li>
+                  <span className="route-channel">L</span>
+                  <div>
+                    <small>LEFT MAIN</small>
+                    <strong>MONITOR L <span aria-hidden="true">→</span> Left QSC · A IN</strong>
+                  </div>
+                </li>
+                <li>
+                  <span className="route-channel">R</span>
+                  <div>
+                    <small>RIGHT MAIN</small>
+                    <strong>MONITOR R <span aria-hidden="true">→</span> Right QSC · A IN</strong>
+                  </div>
+                </li>
+              </ol>
+
+              <div className="qsc-setting-grid" aria-label="QSC 입력 설정">
+                <div><small>INPUT A</small><strong>LINE</strong></div>
+                <div><small>GAIN A</small><strong>0 dB</strong></div>
+                <div><small>CABLES</small><strong>Balanced ×2</strong></div>
+              </div>
+
+              <div className="qsc-cable-note">
+                <strong>케이블</strong>
+                <p>
+                  밸런스 1/4″ TRS → XLR(M), 또는 TRS → TRS 케이블 2개를
+                  사용합니다. 일반 TS 악기 케이블은 메인 출력에 사용하지
+                  않습니다.
+                </p>
+              </div>
+
+              <div className="qsc-safe-start">
+                <strong>SAFE START</strong>
+                <p>
+                  연결 전 Apollo MONITOR와 QSC GAIN A를 최소로 내립니다.
+                  QSC는 마지막에 켜고 가장 먼저 끄세요. 전원을 켠 뒤 GAIN
+                  A를 0 dB로 맞추고 Apollo MONITOR를 천천히 올립니다.
+                </p>
+              </div>
+            </div>
+
+            <figure className="qsc-panel-figure">
+              <img
+                src="/media/qsc-k10-2-input-a.webp"
+                alt="QSC K10.2 후면 패널에서 표시된 Gain A와 A IN 콤보 입력"
+                width="993"
+                height="1419"
+                loading="lazy"
+              />
+              <figcaption>
+                <span>A IN</span>
+                화면에 <strong>A · LINE</strong>이 표시되는지 확인
+              </figcaption>
+            </figure>
+          </article>
         </div>
       </section>
 

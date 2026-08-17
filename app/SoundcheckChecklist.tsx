@@ -16,7 +16,7 @@ const checklist = [
   "Yamaha P-45 headphone out 입력 확인",
   "Electric Guitar · Bass 입력 확인",
   "Electronic Drum 모델, 출력 및 채널 확인",
-  "QSC 메인 스피커 좌·우 출력 확인",
+  "QSC 좌·우 A IN 연결 · LINE 모드 · GAIN A 0 dB 확인",
   "Voxfull 인이어 4대 각각의 신호 확인",
   "XLR 및 1/4″ 케이블 연결 상태 확인",
   "UAD Console 및 REAPER 설정 저장",

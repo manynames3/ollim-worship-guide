@@ -38,6 +38,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /말씀과 기도로 함께합니다/);
   assert.match(html, /12채널 입력표/);
   assert.match(html, /UA Apollo x4/);
+  assert.match(html, /MONITOR L/);
+  assert.match(html, /Left QSC · A IN/);
+  assert.match(html, /INPUT A/);
+  assert.match(html, /GAIN A/);
   assert.match(html, /진선희/);
   assert.match(html, /박한별/);
   assert.match(html, /FLOWER \+ BIBLE VERSE SHARE TEAM/);
