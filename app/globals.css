@@ -2450,12 +2450,13 @@ section[id] {
 }
 
 .camera-showcase-section {
-  padding: 76px 0 18px;
+  padding: 76px 0 30px;
   background: #e7dfd6;
 }
 
 .teamwear-section {
-  padding: 0 0 76px;
+  padding: 30px 0 76px;
+  border-top: 1px solid rgba(16, 32, 29, 0.12);
   background: #e7dfd6;
 }
 
@@ -3474,11 +3475,11 @@ section[id] {
   }
 
   .teamwear-section {
-    padding: 0 0 54px;
+    padding: 22px 0 54px;
   }
 
   .camera-showcase-section {
-    padding: 54px 0 14px;
+    padding: 54px 0 22px;
   }
 
   .teamwear-layout {

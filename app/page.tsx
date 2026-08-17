@@ -578,11 +578,12 @@ export default function Home() {
 
       <section
         className="workstation-section"
+        id="workstation"
         aria-labelledby="workstation-title"
       >
         <div className="page-shell">
           <article className="gear-card software-card">
-            <span className="card-kicker">CONTROL & RECORD · 03</span>
+            <span className="card-kicker">05 · CONTROL & RECORD</span>
             <div className="software-copy">
               <span>WORKSTATION</span>
               <h3 id="workstation-title">MacBook 14″</h3>
@@ -625,7 +626,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading">
             <div>
-              <p className="eyebrow">05 · GEAR</p>
+              <p className="eyebrow">06 · GEAR</p>
               <h2>장비 한눈에 보기</h2>
             </div>
             <p>
@@ -637,7 +638,7 @@ export default function Home() {
           <div className="gear-feature-grid">
             <article className="gear-card interface-card">
               <div className="gear-card-copy">
-                <span className="card-kicker">AUDIO INTERFACE · 01</span>
+                <span className="card-kicker">AUDIO INTERFACE</span>
                 <h3>UA Apollo x4</h3>
                 <p>보컬 마이크가 시작되는 메인 인터페이스 · CH 1–4</p>
                 <ul className="spec-list">
@@ -670,7 +671,7 @@ export default function Home() {
             </article>
 
             <article className="gear-card expansion-card">
-              <span className="card-kicker">INPUT EXPANSION · 02</span>
+              <span className="card-kicker">INPUT EXPANSION</span>
               <figure className="ada8200-visual">
                 <img
                   src="/media/behringer-ada8200.webp"
@@ -900,7 +901,7 @@ export default function Home() {
         <div className="page-shell">
           <div className="section-heading split-heading heading-on-dark">
             <div>
-              <p className="eyebrow eyebrow-light">06 · SOUNDCHECK</p>
+              <p className="eyebrow eyebrow-light">07 · SOUNDCHECK</p>
               <h2>짧고 확실하게 확인합니다</h2>
             </div>
             <p>
@@ -993,11 +994,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="camera-showcase-section" aria-labelledby="camera-title">
+      <section
+        className="camera-showcase-section"
+        id="camera"
+        aria-labelledby="camera-title"
+      >
         <div className="page-shell">
           <article className="gear-card camera-card">
             <div className="camera-copy">
-              <span className="card-kicker">PHOTO & VIDEO · 04</span>
+              <span className="card-kicker">08 · PHOTO & VIDEO</span>
               <div>
                 <small>FULL-FRAME HYBRID CAMERA</small>
                 <h3 id="camera-title">Sony α7 IV</h3>
@@ -1042,7 +1047,7 @@ export default function Home() {
       <section className="section teamwear-section" id="teamwear">
         <div className="page-shell teamwear-layout">
           <div className="teamwear-copy">
-            <span>TEAM WEAR · OLLIM WORSHIP</span>
+            <span>09 · TEAM WEAR · OLLIM WORSHIP</span>
             <h2>Ollim Worship<br />팀 티셔츠</h2>
             <p>
               블랙과 브라운 두 가지 컬러로 준비되며, 주문 시 제작 원가
@@ -1143,9 +1148,9 @@ export default function Home() {
       <nav className="mobile-dock" aria-label="모바일 빠른 메뉴">
         <a href="#mission"><span>01</span>미션</a>
         <a href="#setup"><span>02</span>셋업</a>
-        <a href="#channels"><span>03</span>채널</a>
-        <a href="#gear"><span>04</span>장비</a>
-        <a href="#soundcheck"><span>05</span>체크</a>
+        <a href="#channels"><span>04</span>채널</a>
+        <a href="#gear"><span>06</span>장비</a>
+        <a href="#soundcheck"><span>07</span>체크</a>
       </nav>
     </main>
   );

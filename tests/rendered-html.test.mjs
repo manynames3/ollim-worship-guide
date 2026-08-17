@@ -62,6 +62,32 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const heroBrief = html.slice(heroBriefStart, heroBriefEnd);
   const flowSection = html.slice(flowIndex, channelsIndex);
   const channelsSection = html.slice(channelsIndex, workstationIndex);
+  const sectionLabels = [
+    "01 · BUSKING MISSION",
+    "02 · SETUP",
+    "03 · SIGNAL FLOW",
+    "04 · CHANNEL MAP",
+    "05 · CONTROL &amp; RECORD",
+    "06 · GEAR",
+    "07 · SOUNDCHECK",
+    "08 · PHOTO &amp; VIDEO",
+    "09 · TEAM WEAR",
+  ];
+  let previousSectionIndex = -1;
+
+  for (const label of sectionLabels) {
+    const sectionIndex = html.indexOf(label);
+    assert.ok(
+      sectionIndex > previousSectionIndex,
+      `${label} should appear in page order`,
+    );
+    previousSectionIndex = sectionIndex;
+  }
+
+  assert.doesNotMatch(
+    html,
+    /CONTROL & RECORD · 03|PHOTO & VIDEO · 04|AUDIO INTERFACE · 01|INPUT EXPANSION · 02/,
+  );
   assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
   assert.doesNotMatch(
     flowSection,
@@ -79,6 +105,15 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
       channelsIndex < workstationIndex &&
       workstationIndex < gearIndex,
     "Setup, Signal Flow, Channel Map, workstation, and Gear should appear in order",
+  );
+  const mobileDockStart = html.indexOf('class="mobile-dock"');
+  const mobileDock = html.slice(
+    mobileDockStart,
+    html.indexOf("</nav>", mobileDockStart),
+  );
+  assert.match(
+    mobileDock,
+    /<span>01<\/span>미션[\s\S]*<span>02<\/span>셋업[\s\S]*<span>04<\/span>채널[\s\S]*<span>06<\/span>장비[\s\S]*<span>07<\/span>체크/,
   );
   assert.equal(
     (html.match(/class="gear-card software-card"/g) ?? []).length,
@@ -241,6 +276,23 @@ test("removes the disposable starter preview", async () => {
   ]);
 
   assert.match(page, /soundcheckItems/);
+  for (const label of [
+    "01 · BUSKING MISSION",
+    "02 · SETUP",
+    "03 · SIGNAL FLOW",
+    "04 · CHANNEL MAP",
+    "05 · CONTROL & RECORD",
+    "06 · GEAR",
+    "07 · SOUNDCHECK",
+    "08 · PHOTO & VIDEO",
+    "09 · TEAM WEAR",
+  ]) {
+    assert.equal(
+      page.split(label).length - 1,
+      1,
+      `${label} should be declared once in the page source`,
+    );
+  }
   assert.doesNotMatch(page, /SoundcheckChecklist|openItems|open-decisions/);
   assert.doesNotMatch(page, /brand-mark|brand-copy/);
   assert.match(layout, /Ollim Worship · Busking Mission/);
@@ -305,4 +357,19 @@ test("keeps the microphone gallery compact", async () => {
   assert.match(imageRule, /height\s*:\s*auto/);
   assert.match(imageRule, /aspect-ratio\s*:\s*1/);
   assert.match(imageRule, /object-fit\s*:\s*contain/);
+});
+
+test("visually separates the camera and teamwear sections", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const cameraRule =
+    css.match(/\.camera-showcase-section\s*\{([^}]*)\}/)?.[1] ?? "";
+  const teamwearRule =
+    css.match(/\.teamwear-section\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(cameraRule, /padding\s*:\s*76px 0 30px/);
+  assert.match(teamwearRule, /padding\s*:\s*30px 0 76px/);
+  assert.match(teamwearRule, /border-top\s*:\s*1px solid/);
 });
