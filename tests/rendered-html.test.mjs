@@ -134,6 +134,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /src="\/media\/uad-console\.jpg"[\s\S]*src="\/media\/reaper-daw\.jpg"/,
   );
   const setupSection = html.slice(setupIndex, flowIndex);
+  assert.match(
+    setupSection,
+    /Power station에 MacBook, Apollo x4, ADA8200와 QSC 메인 스피커 전원을 연결합니다\./,
+  );
+  assert.doesNotMatch(setupSection, /ADA8200와 인이어 장비를 연결합니다/);
   assert.match(setupSection, /장비 관리/);
   assert.match(setupSection, /소중한 장비를 함께 아껴 주세요/);
   assert.match(setupSection, /금속 커넥터가 거친 콘크리트 바닥에 닿거나[\s\S]*살짝 들어 주세요/);

@@ -78,7 +78,7 @@ const setupSteps = [
     number: "01",
     label: "POWER",
     title: "전원과 장비를 준비합니다",
-    body: "Power station에 MacBook, Apollo x4, ADA8200와 인이어 장비를 연결합니다. QSC 메인 스피커 전원은 아직 켜지 않습니다.",
+    body: "Power station에 MacBook, Apollo x4, ADA8200와 QSC 메인 스피커 전원을 연결합니다. QSC 메인 스피커 전원은 아직 켜지 않습니다.",
   },
   {
     number: "02",
