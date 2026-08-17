@@ -740,6 +740,17 @@ export default function Home() {
         </div>
       </section>
 
+      <figure className="team-photo">
+        <img
+          src="/media/ollim-worship-team.webp"
+          alt="분수 앞에서 손하트 포즈를 취한 Ollim Worship 공동체 단체 사진"
+          width="2047"
+          height="1369"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
       <footer className="site-footer">
         <div className="page-shell footer-grid">
           <div className="footer-brand">

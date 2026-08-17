@@ -53,6 +53,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /인이어에서/);
   assert.match(html, /MIC\/LINE/);
   assert.match(html, /UAD Console CUE MIX/);
+  assert.match(html, /src=["']\/media\/ollim-worship-team\.webp["']/);
   assert.doesNotMatch(html, /OPEN DECISIONS|아직 결정이 필요합니다|LIVE PROGRESS|type=["']checkbox["']/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });

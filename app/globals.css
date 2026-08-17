@@ -1939,6 +1939,19 @@ section[id] {
   word-break: keep-all;
 }
 
+.team-photo {
+  overflow: hidden;
+  margin: 0;
+  background: #071713;
+  line-height: 0;
+}
+
+.team-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .site-footer {
   padding: 38px 0;
   background: var(--lime);
