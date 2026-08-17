@@ -43,8 +43,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Left QSC · A IN/);
   assert.match(html, /INPUT A/);
   assert.match(html, /GAIN A/);
-  assert.match(html, /진선희/);
-  assert.match(html, /박한별/);
+  assert.doesNotMatch(html, /진선희|박한별|담당자/);
   assert.match(html, /FLOWER \+ BIBLE VERSE SHARE TEAM/);
   assert.match(html, /꽃과 말씀 나눔팀/);
   assert.match(html, /기도팀/);

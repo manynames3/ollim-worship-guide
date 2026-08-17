@@ -1,41 +1,31 @@
 const channels = [
   {
     number: 1,
-    device: "UA Apollo x4",
     source: "Shure SM7B",
-    person: "진선희",
     status: "ready",
     label: "확정",
   },
   {
     number: 2,
-    device: "UA Apollo x4",
     source: "Shure SM7B",
-    person: "박한별",
     status: "ready",
     label: "확정",
   },
   {
     number: 3,
-    device: "UA Apollo x4",
     source: "Sennheiser E945",
-    person: "담당자 미정",
     status: "assign",
-    label: "배정 필요",
+    label: "마이크 확정",
   },
   {
     number: 4,
-    device: "UA Apollo x4",
     source: "Sennheiser E945",
-    person: "담당자 미정",
     status: "assign",
-    label: "배정 필요",
+    label: "마이크 확정",
   },
   ...Array.from({ length: 8 }, (_, index) => ({
     number: index + 5,
-    device: "Behringer ADA8200",
-    source: "입력 소스 미정",
-    person: "담당자 미정",
+    source: "입력 미정",
     status: "tbd",
     label: "TBD",
   })),
@@ -356,8 +346,8 @@ export default function Home() {
             </div>
             <div className="channel-legend" aria-label="채널 상태 범례">
               <span><i className="legend-ready" />확정 2</span>
-              <span><i className="legend-assign" />부분 확정 2</span>
-              <span><i className="legend-tbd" />미정 8</span>
+              <span><i className="legend-assign" />마이크 확정 2</span>
+              <span><i className="legend-tbd" />입력 미정 8</span>
             </div>
           </div>
 
@@ -381,12 +371,7 @@ export default function Home() {
                     <strong>{String(channel.number).padStart(2, "0")}</strong>
                     <i className="channel-status">{channel.label}</i>
                   </div>
-                  <div className="channel-meter" aria-hidden="true">
-                    <span /><span /><span /><span /><span />
-                  </div>
-                  <small>{channel.device}</small>
                   <h4>{channel.source}</h4>
-                  <p>{channel.person}</p>
                 </article>
               ))}
             </div>
@@ -412,12 +397,7 @@ export default function Home() {
                     <strong>{String(channel.number).padStart(2, "0")}</strong>
                     <i className="channel-status">{channel.label}</i>
                   </div>
-                  <div className="channel-meter" aria-hidden="true">
-                    <span /><span /><span /><span /><span />
-                  </div>
-                  <small>{channel.device}</small>
                   <h4>{channel.source}</h4>
-                  <p>{channel.person}</p>
                 </article>
               ))}
             </div>
