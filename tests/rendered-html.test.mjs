@@ -33,7 +33,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const html = await response.text();
   assert.match(html, /<html[^>]+lang=["']ko["']/i);
   assert.match(html, /<title>Ollim Worship · Busking Mission<\/title>/i);
-  assert.match(html, /연결부터/);
+  assert.match(html, /src=["']\/og\.png["']/);
+  assert.match(html, /음악으로 연결하고/);
+  assert.match(html, /말씀과 기도로 함께합니다/);
   assert.match(html, /12채널 입력표/);
   assert.match(html, /UA Apollo x4/);
   assert.match(html, /진선희/);

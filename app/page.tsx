@@ -88,7 +88,7 @@ const openItems = [
 export default function Home() {
   return (
     <main>
-      <a className="skip-link" href="#flow">본문으로 바로가기</a>
+      <a className="skip-link" href="#mission">본문으로 바로가기</a>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Ollim Worship 홈">
           <span className="brand-mark" aria-hidden="true">
@@ -112,21 +112,34 @@ export default function Home() {
         </a>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-grid page-shell">
-          <div className="hero-copy">
+      <section className="hero" id="top" aria-labelledby="hero-title">
+        <figure className="hero-poster-shell">
+          <img
+            className="hero-poster"
+            src="/og.png"
+            alt="Ollim Worship Busking Mission — Connect, Share, Pray"
+            width="1200"
+            height="630"
+            fetchPriority="high"
+          />
+        </figure>
+
+        <div className="hero-brief page-shell">
+          <div className="hero-brief-title">
             <p className="eyebrow eyebrow-light">
-              <span>OLLIM WORSHIP</span> AUDIO ONBOARDING
+              <span>CONNECT · SHARE · PRAY</span> BUSKING MISSION
             </p>
-            <h1>
-              <span>연결부터</span>
-              <em>사운드체크</em>
-              <span>까지.</span>
+            <h1 id="hero-title">
+              음악으로 연결하고,
+              <span>말씀과 기도로 함께합니다.</span>
             </h1>
+          </div>
+
+          <div className="hero-brief-copy">
             <p className="hero-lede">
-              12개의 입력과 하나의 명확한 흐름. 처음 합류한 팀원도 이
-              페이지를 따라 오디오를 준비하고, 꽃과 말씀, 기도로 사람들을
-              섬길 수 있습니다.
+              오디오 셋업부터 꽃과 말씀 나눔팀, 기도팀의 역할까지. 처음
+              합류한 팀원도 바로 함께할 수 있는 Ollim Worship 현장
+              가이드입니다.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#mission">
@@ -149,46 +162,6 @@ export default function Home() {
                 <strong>02</strong>
                 <span>MISSION TEAMS</span>
               </div>
-            </div>
-          </div>
-
-          <div className="hero-visual" aria-label="Apollo x4와 UAD Console 시스템">
-            <div className="console-window">
-              <div className="window-bar">
-                <span />
-                <span />
-                <span />
-                <small>UAD CONSOLE · LIVE INPUT</small>
-              </div>
-              <img
-                src="/media/uad-console.jpg"
-                alt="UAD Console 믹서 화면"
-                width="1366"
-                height="965"
-                fetchPriority="high"
-              />
-            </div>
-            <div className="apollo-card">
-              <div className="device-label">
-                <span>CORE INTERFACE</span>
-                <strong>UA APOLLO X4</strong>
-              </div>
-              <img
-                src="/media/apollo-x4-front.png"
-                alt="UA Apollo x4 오디오 인터페이스 전면"
-                width="1248"
-                height="980"
-                fetchPriority="high"
-              />
-            </div>
-            <div className="floating-note note-one">
-              <span className="status-dot" />
-              <strong>CH 1–4</strong>
-              <small>APOLLO ANALOG</small>
-            </div>
-            <div className="floating-note note-two">
-              <strong>MacBook 14″</strong>
-              <small>UAD CONSOLE + REAPER</small>
             </div>
           </div>
         </div>
