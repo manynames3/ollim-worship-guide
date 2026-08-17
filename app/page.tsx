@@ -198,7 +198,7 @@ export default function Home() {
                 <strong>SHARE</strong>
               </div>
 
-              <div className="flower-team-gallery">
+              <div className="mission-team-gallery flower-team-gallery">
                 <figure>
                   <img
                     src="/media/flower-share-1.webp"
@@ -236,9 +236,30 @@ export default function Home() {
                 <span>TEAM 02</span>
                 <strong>PRAY</strong>
               </div>
-              <div className="mission-symbol prayer-symbol" aria-hidden="true">
-                <span>PRAY</span>
+
+              <div className="mission-team-gallery prayer-team-gallery">
+                <figure>
+                  <img
+                    src="/media/prayer-team-1.webp"
+                    alt="버스킹 현장에서 참가자와 함께 기도하는 기도팀"
+                    width="881"
+                    height="1175"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure>
+                  <img
+                    src="/media/prayer-team-2.webp"
+                    alt="꽃을 건넨 뒤 손을 맞잡고 함께 기도하는 기도팀원과 참가자"
+                    width="1050"
+                    height="1400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
               </div>
+
               <div className="mission-card-copy">
                 <small>PRAYER TEAM</small>
                 <h3>기도팀</h3>
