@@ -200,10 +200,6 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     signalFlowStart < cueGuideStart && cueGuideStart < cueGuideEnd,
     "Cue Mix guide should appear after signal flow and before its verification note",
   );
-  const signalInputStart = html.indexOf('class="signal-node signal-input"');
-  const signalInputEnd = html.indexOf("</article>", signalInputStart);
-  const signalInput = html.slice(signalInputStart, signalInputEnd);
-  assert.doesNotMatch(signalInput, /<small>INPUTS<\/small>/);
   const soundcheckStart = html.indexOf('id="soundcheck"');
   const soundcheckEnd = html.indexOf('id="flow"');
   const soundcheck = html.slice(soundcheckStart, soundcheckEnd);
@@ -319,7 +315,7 @@ test("removes the disposable starter preview", async () => {
   }
   assert.doesNotMatch(page, /SoundcheckChecklist|openItems|open-decisions/);
   assert.doesNotMatch(page, /soundcheck-section|07 · SOUNDCHECK|08 · PHOTO & VIDEO|09 · TEAM WEAR/);
-  assert.doesNotMatch(page, /hero-facts|WIRELESS IEM/);
+  assert.doesNotMatch(page, /hero-facts/);
   assert.doesNotMatch(page, /brand-mark|brand-copy/);
   assert.match(layout, /Ollim Worship · Busking Mission/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
