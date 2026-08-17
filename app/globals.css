@@ -1108,15 +1108,11 @@ section[id] {
   color: var(--ink);
 }
 
-.equipment-care-note > strong,
-.equipment-care-note small {
+.equipment-care-note > strong {
   font-size: 0.75rem;
   font-weight: 860;
   line-height: 1.35;
   letter-spacing: 0.08em;
-}
-
-.equipment-care-note > strong {
   color: rgba(16, 32, 29, 0.7);
 }
 
@@ -1133,12 +1129,6 @@ section[id] {
   font-size: 0.875rem;
   line-height: 1.75;
   word-break: keep-all;
-}
-
-.equipment-care-note small {
-  display: block;
-  margin-top: 14px;
-  color: rgba(16, 32, 29, 0.58);
 }
 
 .channels-section {

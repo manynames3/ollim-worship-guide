@@ -127,11 +127,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     "The MacBook workstation panel should render once",
   );
   const setupSection = html.slice(setupIndex, flowIndex);
-  assert.match(setupSection, /EQUIPMENT CARE/);
-  assert.match(setupSection, /케이블 커넥터를 바닥에 끌지 마세요/);
-  assert.match(setupSection, /금속 커넥터가 거친 콘크리트 바닥에 닿거나 끌리지 않게/);
-  assert.match(setupSection, /Please help us keep the equipment clean and reliable/);
-  assert.match(setupSection, /Keep metal[\s\S]*cable connectors off rough concrete/);
+  assert.match(setupSection, /장비 관리/);
+  assert.match(setupSection, /소중한 장비를 함께 아껴 주세요/);
+  assert.match(setupSection, /금속 커넥터가 거친 콘크리트 바닥에 닿거나[\s\S]*살짝 들어 주세요/);
+  assert.doesNotMatch(setupSection, /Please help us keep|Keep metal[\s\S]*cable connectors/);
   assert.match(html, /12채널 입력표/);
   assert.match(html, /Acoustic Guitar \(Taylor\)/);
   assert.match(html, /Acoustic Guitar \(Martin\)/);

@@ -411,18 +411,14 @@ export default function Home() {
             </div>
 
             <aside className="equipment-care-note" aria-label="장비 관리 안내">
-              <strong>EQUIPMENT CARE</strong>
+              <strong>장비 관리</strong>
               <div>
-                <h3>케이블 커넥터를 바닥에 끌지 마세요.</h3>
+                <h3>소중한 장비를 함께 아껴 주세요.</h3>
                 <p>
-                  장비를 깨끗하고 안정적으로 오래 사용할 수 있도록, 케이블의
-                  금속 커넥터가 거친 콘크리트 바닥에 닿거나 끌리지 않게 들어서
-                  옮겨 주세요.
+                  케이블을 옮길 때 금속 커넥터가 거친 콘크리트 바닥에 닿거나
+                  끌리지 않도록 살짝 들어 주세요. 작은 배려가 장비를 깨끗하고
+                  안정적으로 오래 사용하는 데 큰 도움이 됩니다.
                 </p>
-                <small lang="en">
-                  Please help us keep the equipment clean and reliable. Keep metal
-                  cable connectors off rough concrete.
-                </small>
               </div>
             </aside>
           </div>
