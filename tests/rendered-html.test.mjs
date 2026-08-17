@@ -150,7 +150,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /기도팀/);
   assert.match(html, /src=["']\/media\/prayer-team-1\.webp["']/);
   assert.match(html, /src=["']\/media\/prayer-team-2\.webp["']/);
-  assert.match(html, /두 팀 모두 이 버스킹 미션의 중요한 사역입니다/);
+  const missionSection = html.slice(missionIndex, setupIndex);
+  assert.doesNotMatch(
+    missionSection,
+    /mission-statement|ONE MISSION · TWO TEAMS|두 팀 모두 이 버스킹 미션의 중요한 사역입니다|음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다/,
+  );
   assert.match(html, /우리는 기도로 시작하고/);
   assert.match(html, /기도로 마칩니다/);
   assert.match(html, /src=["']\/media\/prayer-start\.webp["']/);

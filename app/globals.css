@@ -625,40 +625,6 @@ section[id] {
   word-break: keep-all;
 }
 
-.mission-statement {
-  display: grid;
-  grid-template-columns: auto minmax(320px, 1fr) minmax(260px, 0.75fr);
-  align-items: center;
-  gap: 34px;
-  margin-top: 18px;
-  padding: 27px 30px;
-  border-radius: 20px;
-  background: var(--ink);
-  color: var(--white);
-}
-
-.mission-statement span {
-  color: var(--lime);
-  font-size: 0.75rem;
-  font-weight: 870;
-  line-height: 1.35;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-
-.mission-statement strong {
-  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
-  letter-spacing: -0.035em;
-  word-break: keep-all;
-}
-
-.mission-statement p {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.875rem;
-  line-height: 1.75;
-  word-break: keep-all;
-}
-
 .prayer-rhythm {
   display: grid;
   grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.5fr);
@@ -2523,14 +2489,6 @@ section[id] {
     min-height: 510px;
   }
 
-  .mission-statement {
-    grid-template-columns: auto 1fr;
-  }
-
-  .mission-statement p {
-    grid-column: 2;
-  }
-
   .setup-step {
     min-height: 232px;
   }
@@ -2851,17 +2809,6 @@ section[id] {
 
   .mission-card-copy p {
     font-size: 0.875rem;
-  }
-
-  .mission-statement {
-    grid-template-columns: 1fr;
-    gap: 9px;
-    padding: 23px;
-  }
-
-  .mission-statement p {
-    grid-column: auto;
-    margin-top: 3px;
   }
 
   .prayer-rhythm {

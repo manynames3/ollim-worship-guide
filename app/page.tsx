@@ -320,12 +320,6 @@ export default function Home() {
             </article>
           </div>
 
-          <div className="mission-statement">
-            <span>ONE MISSION · TWO TEAMS</span>
-            <strong>두 팀 모두 이 버스킹 미션의 중요한 사역입니다.</strong>
-            <p>음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다.</p>
-          </div>
-
           <section className="prayer-rhythm" aria-labelledby="prayer-rhythm-title">
             <div className="prayer-rhythm-copy">
               <span>WE START WITH PRAYER · WE END WITH PRAYER</span>
