@@ -1,0 +1,594 @@
+import { SoundcheckChecklist } from "./SoundcheckChecklist";
+
+const channels = [
+  {
+    number: 1,
+    device: "UA Apollo x4",
+    source: "Shure SM7B",
+    person: "진선희",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 2,
+    device: "UA Apollo x4",
+    source: "Shure SM7B",
+    person: "박한별",
+    status: "ready",
+    label: "확정",
+  },
+  {
+    number: 3,
+    device: "UA Apollo x4",
+    source: "Sennheiser E945",
+    person: "담당자 미정",
+    status: "assign",
+    label: "배정 필요",
+  },
+  {
+    number: 4,
+    device: "UA Apollo x4",
+    source: "Sennheiser E945",
+    person: "담당자 미정",
+    status: "assign",
+    label: "배정 필요",
+  },
+  ...Array.from({ length: 8 }, (_, index) => ({
+    number: index + 5,
+    device: "Behringer ADA8200",
+    source: "입력 소스 미정",
+    person: "담당자 미정",
+    status: "tbd",
+    label: "TBD",
+  })),
+];
+
+const setupSteps = [
+  {
+    number: "01",
+    label: "POWER",
+    title: "전원을 먼저 준비합니다",
+    body: "Power station에 MacBook, Apollo x4, ADA8200, 메인 스피커와 인이어 장비의 전원을 연결합니다.",
+  },
+  {
+    number: "02",
+    label: "INPUTS",
+    title: "입력 케이블을 연결합니다",
+    body: "CH 1–4는 Apollo x4, CH 5–12는 ADA8200입니다. 마이크는 XLR, 악기는 1/4″ 케이블을 확인합니다.",
+  },
+  {
+    number: "03",
+    label: "SOFTWARE",
+    title: "Console과 REAPER를 엽니다",
+    body: "MacBook에서 UAD Console을 먼저 확인한 뒤 REAPER 세션을 열고 12개 입력이 보이는지 확인합니다.",
+  },
+  {
+    number: "04",
+    label: "OUTPUTS",
+    title: "메인과 인이어를 확인합니다",
+    body: "QSC 메인 스피커 좌·우와 Voxfull 무선 인이어 4대의 출력 및 모니터링 라우팅을 확인합니다.",
+  },
+  {
+    number: "05",
+    label: "CHECK",
+    title: "채널별로 사운드체크합니다",
+    body: "입력 신호, 게인, 메인 출력, 각 인이어 출력을 한 채널씩 확인하고 세션을 저장합니다.",
+  },
+];
+
+const openItems = [
+  "CH 3 · CH 4 보컬 담당자",
+  "CH 5–12 입력 소스와 담당자",
+  "Electronic Drum 모델·출력·채널",
+  "악기별 최종 입력 채널",
+  "Apollo–ADA8200 연결과 라우팅",
+  "마이크 스탠드와 케이블 수량",
+];
+
+export default function Home() {
+  return (
+    <main>
+      <a className="skip-link" href="#flow">본문으로 바로가기</a>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Ollim Worship 홈">
+          <span className="brand-mark" aria-hidden="true">
+            O<span>/</span>W
+          </span>
+          <span className="brand-copy">
+            <strong>OLLIM</strong>
+            <small>WORSHIP</small>
+          </span>
+        </a>
+        <nav className="top-nav" aria-label="주요 메뉴">
+          <a href="#flow">신호 흐름</a>
+          <a href="#setup">연결 순서</a>
+          <a href="#channels">채널표</a>
+          <a href="#gear">장비</a>
+          <a href="#soundcheck">사운드체크</a>
+        </nav>
+        <a className="header-cta" href="#setup">
+          시작하기 <span aria-hidden="true">↘</span>
+        </a>
+      </header>
+
+      <section className="hero" id="top">
+        <div className="hero-grid page-shell">
+          <div className="hero-copy">
+            <p className="eyebrow eyebrow-light">
+              <span>OLLIM WORSHIP</span> AUDIO ONBOARDING
+            </p>
+            <h1>
+              <span>연결부터</span>
+              <em>사운드체크</em>
+              <span>까지.</span>
+            </h1>
+            <p className="hero-lede">
+              12개의 입력과 하나의 명확한 흐름. 처음 합류한 팀원도 이
+              페이지를 따라 예배 오디오를 준비할 수 있습니다.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#setup">
+                셋업 시작하기 <span aria-hidden="true">→</span>
+              </a>
+              <a className="button button-ghost" href="#channels">
+                채널표 보기
+              </a>
+            </div>
+            <div className="hero-facts" aria-label="시스템 요약">
+              <div>
+                <strong>12</strong>
+                <span>INPUTS</span>
+              </div>
+              <div>
+                <strong>04</strong>
+                <span>WIRELESS IEM</span>
+              </div>
+              <div>
+                <strong>02</strong>
+                <span>MAIN SPEAKERS</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-visual" aria-label="Apollo x4와 UAD Console 시스템">
+            <div className="console-window">
+              <div className="window-bar">
+                <span />
+                <span />
+                <span />
+                <small>UAD CONSOLE · LIVE INPUT</small>
+              </div>
+              <img
+                src="/media/uad-console.jpg"
+                alt="UAD Console 믹서 화면"
+                width="1366"
+                height="965"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="apollo-card">
+              <div className="device-label">
+                <span>CORE INTERFACE</span>
+                <strong>UA APOLLO X4</strong>
+              </div>
+              <img
+                src="/media/apollo-x4-front.png"
+                alt="UA Apollo x4 오디오 인터페이스 전면"
+                width="1248"
+                height="980"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="floating-note note-one">
+              <span className="status-dot" />
+              <strong>CH 1–4</strong>
+              <small>APOLLO ANALOG</small>
+            </div>
+            <div className="floating-note note-two">
+              <strong>MacBook 14″</strong>
+              <small>UAD CONSOLE + REAPER</small>
+            </div>
+          </div>
+        </div>
+        <div className="hero-ticker" aria-hidden="true">
+          <div>
+            <span>CONNECT</span><i>•</i><span>ROUTE</span><i>•</i>
+            <span>CHECK</span><i>•</i><span>WORSHIP</span><i>•</i>
+            <span>CONNECT</span><i>•</i><span>ROUTE</span><i>•</i>
+            <span>CHECK</span><i>•</i><span>WORSHIP</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section flow-section" id="flow">
+        <div className="page-shell">
+          <div className="section-heading split-heading">
+            <div>
+              <p className="eyebrow">01 · SIGNAL FLOW</p>
+              <h2>소리가 이동하는 경로</h2>
+            </div>
+            <p>
+              무대의 소스가 메인 스피커와 인이어에 닿기까지, 모든 팀원이
+              같은 흐름을 봅니다.
+            </p>
+          </div>
+
+          <div className="signal-path" aria-label="오디오 신호 흐름">
+            <article className="signal-node signal-source">
+              <span className="node-number">01</span>
+              <small>SOURCES</small>
+              <h3>보컬 · 악기</h3>
+              <p>SM7B · E945 · Piano · Guitar · Bass · E-Drum</p>
+            </article>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <article className="signal-node signal-input">
+              <span className="node-number">02</span>
+              <small>INPUTS</small>
+              <h3>Apollo + ADA8200</h3>
+              <p>CH 1–4 / CH 5–12</p>
+            </article>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <article className="signal-node signal-mix">
+              <span className="node-number">03</span>
+              <small>ROUTING</small>
+              <h3>UAD Console</h3>
+              <p>Input · Gain · Cue Mix</p>
+            </article>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <article className="signal-node signal-record">
+              <span className="node-number">04</span>
+              <small>SESSION</small>
+              <h3>REAPER</h3>
+              <p>MacBook 14″ · Record</p>
+            </article>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <article className="signal-node signal-output">
+              <span className="node-number">05</span>
+              <small>OUTPUTS</small>
+              <h3>Main + IEM</h3>
+              <p>QSC K10.2 · Voxfull ×4</p>
+            </article>
+          </div>
+
+          <div className="verify-callout">
+            <span className="callout-mark">!</span>
+            <div>
+              <strong>현장 확인 포인트</strong>
+              <p>
+                Apollo–ADA8200 연결 방식, 샘플레이트·클록 상태와 최종 출력
+                라우팅은 전원을 올리기 전에 확인하세요.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section setup-section" id="setup">
+        <div className="page-shell">
+          <div className="section-heading split-heading">
+            <div>
+              <p className="eyebrow">02 · SETUP</p>
+              <h2>다섯 단계로 준비합니다</h2>
+            </div>
+            <p>
+              위에서 아래 순서대로 진행하세요. 출력은 항상 낮춘 상태에서
+              시작합니다.
+            </p>
+          </div>
+
+          <div className="setup-list">
+            {setupSteps.map((step) => (
+              <article className="setup-step" key={step.number}>
+                <div className="step-index">
+                  <strong>{step.number}</strong>
+                  <span>{step.label}</span>
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <span className="step-arrow" aria-hidden="true">↘</span>
+              </article>
+            ))}
+          </div>
+
+          <div className="safety-note">
+            <strong>SAFE START</strong>
+            <p>
+              케이블을 연결할 때는 출력 레벨을 내리고, 모든 연결과 전원
+              순서를 확인한 뒤 메인 스피커 볼륨을 천천히 올리세요.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section channels-section" id="channels">
+        <div className="page-shell">
+          <div className="section-heading split-heading heading-on-dark">
+            <div>
+              <p className="eyebrow eyebrow-light">03 · CHANNEL MAP</p>
+              <h2>12채널 입력표</h2>
+            </div>
+            <div className="channel-legend" aria-label="채널 상태 범례">
+              <span><i className="legend-ready" />확정 2</span>
+              <span><i className="legend-assign" />부분 확정 2</span>
+              <span><i className="legend-tbd" />미정 8</span>
+            </div>
+          </div>
+
+          <div className="channel-group">
+            <div className="channel-group-title">
+              <span>A</span>
+              <div>
+                <small>ANALOG INPUTS</small>
+                <h3>UA Apollo x4</h3>
+              </div>
+              <strong>CH 1–4</strong>
+            </div>
+            <div className="channel-grid channel-grid-four">
+              {channels.slice(0, 4).map((channel) => (
+                <article
+                  className={`channel-card channel-${channel.status}`}
+                  key={channel.number}
+                >
+                  <div className="channel-topline">
+                    <span>CH</span>
+                    <strong>{String(channel.number).padStart(2, "0")}</strong>
+                    <i className="channel-status">{channel.label}</i>
+                  </div>
+                  <div className="channel-meter" aria-hidden="true">
+                    <span /><span /><span /><span /><span />
+                  </div>
+                  <small>{channel.device}</small>
+                  <h4>{channel.source}</h4>
+                  <p>{channel.person}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="channel-group channel-group-adat">
+            <div className="channel-group-title">
+              <span>B</span>
+              <div>
+                <small>EXPANDED INPUTS</small>
+                <h3>Behringer ADA8200</h3>
+              </div>
+              <strong>CH 5–12</strong>
+            </div>
+            <div className="channel-grid channel-grid-eight">
+              {channels.slice(4).map((channel) => (
+                <article
+                  className={`channel-card channel-${channel.status}`}
+                  key={channel.number}
+                >
+                  <div className="channel-topline">
+                    <span>CH</span>
+                    <strong>{String(channel.number).padStart(2, "0")}</strong>
+                    <i className="channel-status">{channel.label}</i>
+                  </div>
+                  <div className="channel-meter" aria-hidden="true">
+                    <span /><span /><span /><span /><span />
+                  </div>
+                  <small>{channel.device}</small>
+                  <h4>{channel.source}</h4>
+                  <p>{channel.person}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section gear-section" id="gear">
+        <div className="page-shell">
+          <div className="section-heading split-heading">
+            <div>
+              <p className="eyebrow">04 · GEAR</p>
+              <h2>장비 한눈에 보기</h2>
+            </div>
+            <p>
+              장비 이름뿐 아니라 어디에서 어떤 역할을 하는지 함께
+              기억합니다.
+            </p>
+          </div>
+
+          <div className="gear-feature-grid">
+            <article className="gear-card interface-card">
+              <div className="gear-card-copy">
+                <span className="card-kicker">AUDIO INTERFACE · 01</span>
+                <h3>UA Apollo x4</h3>
+                <p>보컬 마이크가 시작되는 메인 인터페이스 · CH 1–4</p>
+                <ul className="spec-list">
+                  <li><span>Inputs</span><strong>4 Analog</strong></li>
+                  <li><span>Software</span><strong>UAD Console</strong></li>
+                </ul>
+              </div>
+              <div className="interface-images">
+                <figure>
+                  <img
+                    src="/media/apollo-x4-front.png"
+                    alt="UA Apollo x4 전면"
+                    width="1248"
+                    height="980"
+                    loading="lazy"
+                  />
+                  <figcaption>FRONT</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="/media/apollo-x4-rear.png"
+                    alt="UA Apollo x4 후면 입력과 출력 단자"
+                    width="1248"
+                    height="980"
+                    loading="lazy"
+                  />
+                  <figcaption>REAR I/O</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article className="gear-card expansion-card">
+              <span className="card-kicker">INPUT EXPANSION · 02</span>
+              <div className="rack-visual" aria-hidden="true">
+                <span className="rack-brand">ADA8200</span>
+                {Array.from({ length: 8 }, (_, index) => (
+                  <i key={index}><b>{index + 5}</b></i>
+                ))}
+              </div>
+              <h3>Behringer ADA8200</h3>
+              <p>추가 8채널 입력 · CH 5–12</p>
+              <span className="status-badge status-open">8 INPUTS TBD</span>
+            </article>
+
+            <article className="gear-card software-card">
+              <span className="card-kicker">CONTROL & RECORD · 03</span>
+              <div className="software-stack">
+                <figure>
+                  <img
+                    src="/media/uad-console.jpg"
+                    alt="UAD Console 라이브 믹서 화면"
+                    width="1366"
+                    height="965"
+                    loading="lazy"
+                  />
+                  <figcaption>UAD CONSOLE</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="/media/reaper-daw.jpg"
+                    alt="REAPER 녹음 세션과 믹서 화면"
+                    width="1280"
+                    height="983"
+                    loading="lazy"
+                  />
+                  <figcaption>REAPER DAW</figcaption>
+                </figure>
+              </div>
+              <div className="software-copy">
+                <h3>MacBook 14″</h3>
+                <p>입력 제어부터 멀티트랙 녹음까지</p>
+              </div>
+            </article>
+          </div>
+
+          <div className="gear-list-grid">
+            <article className="compact-gear-card">
+              <span className="card-kicker">MICROPHONES</span>
+              <h3>보컬 마이크</h3>
+              <ul>
+                <li><span>Shure SM7B</span><strong>×2</strong></li>
+                <li><span>Sennheiser E945</span><strong>×2</strong></li>
+              </ul>
+            </article>
+            <article className="compact-gear-card instrument-card">
+              <span className="card-kicker">INSTRUMENTS</span>
+              <h3>악기</h3>
+              <ul>
+                <li><span>Yamaha P-45</span><strong>Headphone out</strong></li>
+                <li><span>Telecaster Type</span><strong>Elec Guitar</strong></li>
+                <li><span>Ibanez Soundgear</span><strong>Bass</strong></li>
+                <li><span>Electronic Drum</span><strong>TBD</strong></li>
+              </ul>
+            </article>
+            <article className="compact-gear-card stage-card">
+              <span className="card-kicker">STAGE ESSENTIALS</span>
+              <h3>스테이지 필수품</h3>
+              <ul>
+                <li><span>Mic Stands</span><strong>수량 확인</strong></li>
+                <li><span>XLR Mic Cables</span><strong>수량 확인</strong></li>
+                <li><span>1/4″ Instrument Cables</span><strong>수량 확인</strong></li>
+                <li><span>Power Station</span><strong>모델 확인</strong></li>
+              </ul>
+            </article>
+          </div>
+
+          <div className="output-grid">
+            <article className="output-card speaker-card">
+              <div className="output-copy">
+                <span className="card-kicker">MAIN OUTPUT</span>
+                <h3>QSC K10.2</h3>
+                <p>K.2 Series · 메인 스피커 좌·우</p>
+                <strong className="quantity">× 2</strong>
+              </div>
+              <img
+                src="/media/qsc-k10-pair.png"
+                alt="QSC K10.2 스피커 2대와 스탠드, 케이블 세트"
+                width="500"
+                height="500"
+                loading="lazy"
+              />
+            </article>
+            <article className="output-card iem-card">
+              <div className="output-copy">
+                <span className="card-kicker">PERSONAL MONITORING</span>
+                <h3>Voxfull Wireless IEM</h3>
+                <p>각 팀원의 무선 인이어 모니터링</p>
+                <strong className="quantity">× 4</strong>
+              </div>
+              <img
+                src="/media/voxfull-wireless-iem.png"
+                alt="Voxfull 무선 인이어 송신기와 수신기"
+                width="774"
+                height="950"
+                loading="lazy"
+              />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section soundcheck-section" id="soundcheck">
+        <div className="page-shell">
+          <div className="section-heading split-heading heading-on-dark">
+            <div>
+              <p className="eyebrow eyebrow-light">05 · SOUNDCHECK</p>
+              <h2>예배 전 최종 확인</h2>
+            </div>
+            <p>
+              체크한 항목은 이 기기에 저장됩니다. 다음 셋업 때 다시 이어서
+              확인할 수 있습니다.
+            </p>
+          </div>
+
+          <div className="soundcheck-layout">
+            <SoundcheckChecklist />
+
+            <aside className="open-decisions" aria-labelledby="open-title">
+              <span className="decision-label">OPEN DECISIONS · 06</span>
+              <h3 id="open-title">아직 결정이 필요합니다</h3>
+              <p>
+                빈칸은 실수가 아니라 다음 리허설에서 함께 정할 항목입니다.
+              </p>
+              <ul>
+                {openItems.map((item, index) => (
+                  <li key={item}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a href="#channels">채널표로 돌아가기 <span aria-hidden="true">↑</span></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="page-shell footer-grid">
+          <div className="footer-brand">
+            <span className="brand-mark" aria-hidden="true">O<span>/</span>W</span>
+            <div><strong>OLLIM WORSHIP</strong><small>AUDIO ONBOARDING</small></div>
+          </div>
+          <p>Connect with clarity. Worship with confidence.</p>
+          <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+
+      <nav className="mobile-dock" aria-label="모바일 빠른 메뉴">
+        <a href="#setup"><span>01</span>셋업</a>
+        <a href="#channels"><span>02</span>채널</a>
+        <a href="#gear"><span>03</span>장비</a>
+        <a href="#soundcheck"><span>04</span>체크</a>
+      </nav>
+    </main>
+  );
+}
