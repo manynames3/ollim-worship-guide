@@ -198,6 +198,17 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   );
   assert.match(signalFlow, /LIVE MIX SOFTWARE[\s\S]*UAD Console/);
   assert.match(signalFlow, /RECORDING SOFTWARE[\s\S]*REAPER/);
+  assert.equal(
+    (signalFlow.match(/class="signal-node /g) ?? []).length,
+    5,
+    "Signal Flow should render five compact nodes",
+  );
+  assert.equal(
+    (signalFlow.match(/<small>/g) ?? []).length,
+    5,
+    "Every Signal Flow node should use the same label hierarchy",
+  );
+  assert.match(signalFlow, /<small>INPUTS<\/small>/);
   assert.doesNotMatch(signalFlow, /MacBook 14″ · Record/);
   const cueGuideStart = html.indexOf('class="cue-mix-guide"');
   const cueGuideEnd = channelsIndex;
@@ -439,4 +450,33 @@ test("stacks workstation screenshots and keeps mobile navigation coherent", asyn
     mobileDockRule,
     /grid-template-columns\s*:\s*repeat\(6, minmax\(0, 1fr\)\)/,
   );
+});
+
+test("keeps setup and signal-flow cards compact and consistently aligned", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const setupRule = css.match(/\.setup-step\s*\{([^}]*)\}/)?.[1] ?? "";
+  const setupTitleRule =
+    css.match(/\.setup-step h3\s*\{([^}]*)\}/)?.[1] ?? "";
+  const signalRule = css.match(/\.signal-node\s*\{([^}]*)\}/)?.[1] ?? "";
+  const signalLabelRule =
+    css.match(/\.signal-node small\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobileStart = css.indexOf("@media (max-width: 680px)");
+  const mobileEnd = css.indexOf("@media (max-width: 360px)", mobileStart);
+  const mobileCss = css.slice(mobileStart, mobileEnd);
+  const mobileSetupRule =
+    mobileCss.match(/\.setup-step\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobileSignalRule =
+    mobileCss.match(/\.signal-node\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(setupRule, /min-height\s*:\s*0/);
+  assert.match(signalRule, /min-height\s*:\s*208px/);
+  assert.doesNotMatch(setupTitleRule, /margin-top\s*:\s*auto/);
+  assert.doesNotMatch(signalLabelRule, /margin-top\s*:\s*auto/);
+  assert.match(mobileSetupRule, /min-height\s*:\s*0/);
+  assert.match(mobileSignalRule, /min-height\s*:\s*0/);
+  assert.match(mobileCss, /\.setup-section\s*\{[\s\S]*?padding\s*:\s*52px 0 56px/);
+  assert.match(mobileCss, /\.flow-section\s*\{[\s\S]*?padding\s*:\s*54px 0 58px/);
 });

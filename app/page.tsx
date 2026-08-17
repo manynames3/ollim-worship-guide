@@ -392,9 +392,10 @@ export default function Home() {
                   <strong>{step.number}</strong>
                   <span>{step.label}</span>
                 </div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <span className="step-arrow" aria-hidden="true">↘</span>
+                <div className="step-copy">
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -536,37 +537,48 @@ export default function Home() {
 
           <div className="signal-path" aria-label="오디오 신호 흐름">
             <article className="signal-node signal-source">
-              <span className="node-number">01</span>
-              <small>SOURCES</small>
+              <div className="signal-node-top">
+                <small>SOURCES</small>
+                <span className="node-number">01</span>
+              </div>
               <h3>보컬 · 악기</h3>
               <p>SM7B · E945 · Piano · Guitar · Bass · E-Drum</p>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
             <article className="signal-node signal-input">
-              <span className="node-number">02</span>
+              <div className="signal-node-top">
+                <small>INPUTS</small>
+                <span className="node-number">02</span>
+              </div>
               <h3>Apollo + ADA8200</h3>
               <p>CH 1–4 / CH 5–12</p>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
             <article className="signal-node signal-mix signal-workstation-app">
-              <span className="node-number">03</span>
-              <span className="signal-device">RUNS ON · MACBOOK 14″</span>
-              <small>LIVE MIX SOFTWARE</small>
+              <div className="signal-node-top">
+                <small>LIVE MIX SOFTWARE</small>
+                <span className="node-number">03</span>
+              </div>
               <h3>UAD Console</h3>
               <p>Input · Gain · Cue Mix</p>
+              <span className="signal-device">RUNS ON · MACBOOK 14″</span>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
             <article className="signal-node signal-record signal-workstation-app">
-              <span className="node-number">04</span>
-              <span className="signal-device">RUNS ON · MACBOOK 14″</span>
-              <small>RECORDING SOFTWARE</small>
+              <div className="signal-node-top">
+                <small>RECORDING SOFTWARE</small>
+                <span className="node-number">04</span>
+              </div>
               <h3>REAPER</h3>
               <p>Multitrack · Record</p>
+              <span className="signal-device">RUNS ON · MACBOOK 14″</span>
             </article>
             <span className="flow-arrow" aria-hidden="true">→</span>
             <article className="signal-node signal-output">
-              <span className="node-number">05</span>
-              <small>OUTPUTS</small>
+              <div className="signal-node-top">
+                <small>OUTPUTS</small>
+                <span className="node-number">05</span>
+              </div>
               <h3>Main + IEM</h3>
               <p>MONITOR OUT L/R → QSC A IN · LINE</p>
             </article>
