@@ -711,6 +711,8 @@ export default function Home() {
               <span className="card-kicker">INSTRUMENTS</span>
               <h3>악기</h3>
               <ul>
+                <li><span>Acoustic Guitar 1</span><strong>Taylor</strong></li>
+                <li><span>Acoustic Guitar 2</span><strong>Martin</strong></li>
                 <li><span>Keyboard</span><strong>Yamaha P-45</strong></li>
                 <li><span>Elec Guitar</span><strong>Telecaster Type</strong></li>
                 <li><span>Bass</span><strong>Ibanez Soundgear</strong></li>
@@ -724,7 +726,7 @@ export default function Home() {
                 <li><span>Mic Stands</span><strong>수량 확인</strong></li>
                 <li><span>XLR Mic Cables</span><strong>수량 확인</strong></li>
                 <li><span>1/4″ Instrument Cables</span><strong>수량 확인</strong></li>
-                <li><span>Power Station</span><strong>모델 확인</strong></li>
+                <li><span>Power Station</span><strong>충전 확인</strong></li>
               </ul>
             </article>
           </div>
