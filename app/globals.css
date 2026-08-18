@@ -858,6 +858,21 @@ section[id] {
   line-height: 1.55;
 }
 
+.signal-output-routes {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  color: rgba(16, 32, 29, 0.72);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.signal-output-routes li + li {
+  padding-top: 7px;
+  border-top: 1px solid rgba(16, 32, 29, 0.12);
+}
+
 .flow-arrow {
   display: grid;
   place-items: center;

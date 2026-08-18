@@ -614,7 +614,11 @@ export default function Home() {
                 <span className="node-number">05</span>
               </div>
               <h3>Main + IEM</h3>
-              <p>MONITOR OUT L/R → QSC A IN · LINE</p>
+              <ul className="signal-output-routes" aria-label="메인 및 인이어 출력 연결">
+                <li>MONITOR OUT L/R → QSC A IN · LINE</li>
+                <li>Headphone 1 &amp; 2 → Voxfull Transmitter 1 &amp; 2</li>
+                <li>Line Out 1/2 &amp; 3/4 → Voxfull Transmitter 3 &amp; 4</li>
+              </ul>
             </article>
           </div>
 

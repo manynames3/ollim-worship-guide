@@ -289,6 +289,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   );
   assert.match(signalFlow, /<small>INPUTS<\/small>/);
   assert.doesNotMatch(signalFlow, /MacBook 14″ · Record/);
+  assert.match(
+    signalFlow,
+    /Main \+ IEM[\s\S]*MONITOR OUT L\/R → QSC A IN · LINE[\s\S]*Headphone 1 &amp; 2 → Voxfull Transmitter 1 &amp; 2[\s\S]*Line Out 1\/2 &amp; 3\/4 → Voxfull Transmitter 3 &amp; 4/,
+  );
   const cueGuideStart = html.indexOf('class="cue-mix-guide"');
   const cueGuideEnd = channelsIndex;
   const cueGuide = html.slice(cueGuideStart, cueGuideEnd);
