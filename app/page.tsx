@@ -876,11 +876,6 @@ export default function Home() {
                     ADA8200과 Apollo x4는 광(Optical/TOSLINK) 케이블 2개로
                     서로의 OUT을 상대 장비의 IN에 연결합니다.
                   </p>
-                  <small lang="en">
-                    To connect the ADA8200 to the Apollo x4, pair each optical
-                    OUT with the other device&apos;s optical IN. We use two
-                    optical cables.
-                  </small>
                 </div>
                 <ol
                   className="adat-route-list"

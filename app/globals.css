@@ -1591,18 +1591,12 @@ section[id] {
   line-height: 1.35;
 }
 
-.adat-connection-copy p,
-.adat-connection-copy small {
+.adat-connection-copy p {
   display: block;
   margin-top: 7px;
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.8125rem;
   line-height: 1.65;
-}
-
-.adat-connection-copy small {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.75rem;
 }
 
 .adat-route-list {

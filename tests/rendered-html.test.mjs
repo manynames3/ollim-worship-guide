@@ -241,8 +241,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(adaCard, /ADAT CONNECTION TO APOLLO/);
   assert.match(adaCard, /2 × OPTICAL CABLES/);
   assert.match(adaCard, /OUT과 IN을 교차 연결합니다/);
-  assert.match(adaCard, /To connect the ADA8200 to the Apollo x4/);
-  assert.match(adaCard, /We use two[\s\S]*optical cables/);
+  assert.doesNotMatch(
+    adaCard,
+    /To connect the ADA8200 to the Apollo x4|We use two[\s\S]*optical cables/,
+  );
   assert.match(adaCard, /Apollo x4 · OPTICAL OUT[\s\S]*ADA8200 · ADAT IN/);
   assert.match(adaCard, /Apollo x4 · OPTICAL IN[\s\S]*ADA8200 · ADAT OUT/);
   assert.match(
