@@ -338,7 +338,7 @@ section[id] {
 }
 
 .button-primary {
-  justify-content: space-between;
+  justify-content: center;
   background: var(--lime);
   color: var(--ink);
 }
@@ -3281,14 +3281,6 @@ section[id] {
 
   .button {
     width: 100%;
-  }
-
-  .hero-actions .button-primary {
-    justify-content: center;
-  }
-
-  .hero-actions .button-primary span {
-    display: none;
   }
 
   .hero-field-photo {

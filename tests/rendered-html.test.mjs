@@ -105,6 +105,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     heroActions,
     /href="#mission"[\s\S]*버스킹 미션 보기[\s\S]*href="#setup"[\s\S]*셋업 &amp; 사운드체크/,
   );
+  assert.doesNotMatch(heroActions, /→/);
   assert.doesNotMatch(header, /header-brand-logo|class="brand"|class="header-cta"|미션 보기/);
   assert.equal((header.match(/<a /g) ?? []).length, 6);
   assert.match(
@@ -655,6 +656,8 @@ test("keeps the hero actions balanced across the copy width", async () => {
   const heroActionsRule =
     css.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
   const buttonRule = css.match(/\.button\s*\{([^}]*)\}/)?.[1] ?? "";
+  const primaryButtonRule =
+    css.match(/\.button-primary\s*\{([^}]*)\}/)?.[1] ?? "";
   const tabletStart = css.indexOf("@media (max-width: 960px)");
   const mobileStart = css.indexOf("@media (max-width: 680px)");
   const tabletCss = css.slice(tabletStart, mobileStart);
@@ -664,11 +667,6 @@ test("keeps the hero actions balanced across the copy width", async () => {
     tabletCss.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
   const mobileHeroActionsRule =
     mobileCss.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
-  const mobilePrimaryButtonRule =
-    mobileCss.match(/\.hero-actions \.button-primary\s*\{([^}]*)\}/)?.[1] ?? "";
-  const mobilePrimaryArrowRule =
-    mobileCss.match(/\.hero-actions \.button-primary span\s*\{([^}]*)\}/)?.[1] ?? "";
-
   assert.match(heroActionsRule, /width\s*:\s*100%/);
   assert.match(heroActionsRule, /max-width\s*:\s*520px/);
   assert.match(
@@ -676,10 +674,9 @@ test("keeps the hero actions balanced across the copy width", async () => {
     /grid-template-columns\s*:\s*repeat\(2, minmax\(0, 1fr\)\)/,
   );
   assert.match(buttonRule, /width\s*:\s*100%/);
+  assert.match(primaryButtonRule, /justify-content\s*:\s*center/);
   assert.match(tabletHeroActionsRule, /max-width\s*:\s*680px/);
   assert.match(mobileHeroActionsRule, /grid-template-columns\s*:\s*1fr/);
-  assert.match(mobilePrimaryButtonRule, /justify-content\s*:\s*center/);
-  assert.match(mobilePrimaryArrowRule, /display\s*:\s*none/);
 });
 
 test("keeps the footer balanced and accessible across breakpoints", async () => {

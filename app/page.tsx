@@ -209,7 +209,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#mission">
-                버스킹 미션 보기 <span aria-hidden="true">→</span>
+                버스킹 미션 보기
               </a>
               <a className="button button-ghost" href="#setup">
                 셋업 &amp; 사운드체크
