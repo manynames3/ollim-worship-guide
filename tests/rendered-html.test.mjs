@@ -326,6 +326,19 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     soundcheck,
     /적정한 출력 위치를 찾았다면 표시하거나 기억해 두고,[\s\S]*매달 연주할 때마다 같은 레벨로 사용해 주세요\.[\s\S]*사운드 체크가 끝난 후에는 가급적 악기 자체의 출력 레벨을 변경하지 않는 것이 좋습니다\.[\s\S]*곡 사이에 엔지니어에게 신호를 주세요\./,
   );
+  const step09Start = soundcheck.indexOf('soundcheck-number">09<');
+  const step09End = soundcheck.indexOf("</li>", step09Start);
+  assert.ok(step09Start >= 0 && step09End > step09Start, "Soundcheck step 09 should render");
+  const step09 = soundcheck.slice(step09Start, step09End);
+  assert.match(
+    step09,
+    /한 곡을 함께 연주하며 테스트합니다[\s\S]*싱어와 연주자들의 feedback을 받은 후,[\s\S]*Reverb와 EQ는 사전에 설정한 값을 기준으로 사용하고,[\s\S]*현장에서는 가급적 크게 변경하지 않습니다\./,
+  );
+  assert.match(
+    step09,
+    /메인 믹스와 각 인이어 모니터의 밸런스를 확인하고,[\s\S]*REAPER가 녹음 준비 상태인지도 점검합니다\.[\s\S]*현재 시스템의 한계로 인해 모든 연주자에게 100% 개별 최적화된 모니터 믹스를 제공하기는 어려운 점 양해 부탁드립니다\./,
+  );
+  assert.doesNotMatch(step09, /현제 시스템|한 곡을 함께 테스트합니다/);
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
