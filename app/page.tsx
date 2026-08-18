@@ -428,12 +428,15 @@ export default function Home() {
           <div className="setup-notes">
             <div className="safety-note">
               <strong>SAFE START</strong>
-              <p>
-                모든 케이블은 QSC 스피커 전원을 켜기 전에 먼저 연결하세요.
-                스피커가 이미 켜져 있다면 Apollo 또는 UAD Console의 메인 출력을
-                MUTE한 뒤 연결합니다. 연결과 전원 순서를 확인한 후 MUTE를
-                해제하고 메인 스피커 볼륨을 천천히 올리세요.
-              </p>
+              <div>
+                <h3>모든 연결을 마친 뒤 전원을 올려 주세요.</h3>
+                <p>
+                  모든 케이블은 QSC 스피커 전원을 켜기 전에 먼저 연결하세요.
+                  스피커가 이미 켜져 있다면 Apollo 또는 UAD Console의 메인 출력을
+                  MUTE한 뒤 연결합니다. 연결과 전원 순서를 확인한 후 MUTE를
+                  해제하고 메인 스피커 볼륨을 천천히 올리세요.
+                </p>
+              </div>
             </div>
 
             <aside className="equipment-care-note" aria-label="장비 관리 안내">

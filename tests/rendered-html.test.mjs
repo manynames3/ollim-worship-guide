@@ -206,6 +206,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /Power station에 MacBook, Apollo x4, ADA8200와 QSC 메인 스피커 전원을 연결합니다\./,
   );
   assert.doesNotMatch(setupSection, /ADA8200와 인이어 장비를 연결합니다/);
+  assert.match(
+    setupSection,
+    /SAFE START[\s\S]*<h3>모든 연결을 마친 뒤 전원을 올려 주세요\.<\/h3>/,
+  );
   assert.match(setupSection, /장비 관리/);
   assert.match(setupSection, /소중한 장비를 함께 아껴 주세요/);
   assert.match(
