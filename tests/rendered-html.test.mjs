@@ -460,6 +460,8 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(footer, /<nav class="footer-actions" aria-label="푸터 링크">/);
   assert.match(footer, /href="https:\/\/www\.youtube\.com\/@THEOLLIMWORSHIP"/);
   assert.match(footer, /href="#top"/);
+  assert.match(footer, /United in worship\. Sent to share the gospel\./);
+  assert.doesNotMatch(footer, /Connect with clarity\. Worship with confidence\./);
   assert.ok(
     footer.indexOf("@THEOLLIMWORSHIP") < footer.indexOf('href="#top"'),
     "YouTube should precede the back-to-top action",

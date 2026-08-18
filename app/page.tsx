@@ -1199,7 +1199,7 @@ export default function Home() {
               decoding="async"
             />
           </div>
-          <p>Connect with clarity. Worship with confidence.</p>
+          <p>United in worship. Sent to share the gospel.</p>
           <nav className="footer-actions" aria-label="푸터 링크">
             <a
               className="footer-youtube"
