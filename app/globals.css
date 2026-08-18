@@ -310,19 +310,22 @@ section[id] {
 }
 
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 34px;
 }
 
 .button {
+  width: 100%;
   min-height: 58px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  padding: 0 22px;
+  gap: 16px;
+  padding: 0 18px;
   border: 1px solid transparent;
   border-radius: 12px;
   font-size: 0.875rem;
@@ -335,6 +338,7 @@ section[id] {
 }
 
 .button-primary {
+  justify-content: space-between;
   background: var(--lime);
   color: var(--ink);
 }
@@ -2857,6 +2861,10 @@ section[id] {
     max-width: 680px;
   }
 
+  .hero-actions {
+    max-width: 680px;
+  }
+
   .split-heading {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -3060,6 +3068,12 @@ section[id] {
 
   .hero-lede {
     font-size: 0.9rem;
+  }
+
+  .hero-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 26px;
   }
 
   .button {

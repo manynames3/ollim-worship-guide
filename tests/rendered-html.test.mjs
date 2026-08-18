@@ -61,6 +61,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const heroBriefStart = html.indexOf('class="hero-brief page-shell"');
   const heroBriefEnd = html.indexOf('class="hero-ticker"', heroBriefStart);
   const heroBrief = html.slice(heroBriefStart, heroBriefEnd);
+  const heroActionsStart = heroBrief.indexOf('class="hero-actions"');
+  const heroActions = heroBrief.slice(
+    heroActionsStart,
+    heroBrief.indexOf("</div>", heroActionsStart),
+  );
   const heroSection = html.slice(html.indexOf('class="hero"'), missionIndex);
   const headerStart = html.indexOf('class="site-header"');
   const header = html.slice(headerStart, html.indexOf("</header>", headerStart));
@@ -92,6 +97,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /CONTROL & RECORD · 03|PHOTO & VIDEO · 04|AUDIO INTERFACE · 01|INPUT EXPANSION · 02/,
   );
   assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
+  assert.equal((heroActions.match(/<a /g) ?? []).length, 2);
+  assert.match(
+    heroActions,
+    /href="#mission"[\s\S]*버스킹 미션 보기[\s\S]*href="#setup"[\s\S]*셋업 &amp; 사운드체크/,
+  );
   assert.doesNotMatch(header, /header-brand-logo|class="brand"|class="header-cta"|미션 보기/);
   assert.equal((header.match(/<a /g) ?? []).length, 6);
   assert.match(
@@ -499,4 +509,33 @@ test("keeps setup and signal-flow cards compact and consistently aligned", async
   assert.match(mobileSignalRule, /min-height\s*:\s*0/);
   assert.match(mobileCss, /\.setup-section\s*\{[\s\S]*?padding\s*:\s*52px 0 56px/);
   assert.match(mobileCss, /\.flow-section\s*\{[\s\S]*?padding\s*:\s*54px 0 58px/);
+});
+
+test("keeps the hero actions balanced across the copy width", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const heroActionsRule =
+    css.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
+  const buttonRule = css.match(/\.button\s*\{([^}]*)\}/)?.[1] ?? "";
+  const tabletStart = css.indexOf("@media (max-width: 960px)");
+  const mobileStart = css.indexOf("@media (max-width: 680px)");
+  const tabletCss = css.slice(tabletStart, mobileStart);
+  const mobileEnd = css.indexOf("@media (max-width: 360px)", mobileStart);
+  const mobileCss = css.slice(mobileStart, mobileEnd);
+  const tabletHeroActionsRule =
+    tabletCss.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobileHeroActionsRule =
+    mobileCss.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(heroActionsRule, /width\s*:\s*100%/);
+  assert.match(heroActionsRule, /max-width\s*:\s*520px/);
+  assert.match(
+    heroActionsRule,
+    /grid-template-columns\s*:\s*repeat\(2, minmax\(0, 1fr\)\)/,
+  );
+  assert.match(buttonRule, /width\s*:\s*100%/);
+  assert.match(tabletHeroActionsRule, /max-width\s*:\s*680px/);
+  assert.match(mobileHeroActionsRule, /grid-template-columns\s*:\s*1fr/);
 });
