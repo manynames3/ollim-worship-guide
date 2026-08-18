@@ -69,6 +69,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const heroSection = html.slice(html.indexOf('class="hero"'), missionIndex);
   const headerStart = html.indexOf('class="site-header"');
   const header = html.slice(headerStart, html.indexOf("</header>", headerStart));
+  const setupSection = html.slice(setupIndex, flowIndex);
   const flowSection = html.slice(flowIndex, channelsIndex);
   const channelsSection = html.slice(channelsIndex, workstationIndex);
   const sectionLabels = [
@@ -126,6 +127,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.doesNotMatch(
     flowSection,
     /무대의 소스부터 메인 스피커와 인이어까지 모든 팀원이 같은\s*흐름을 봅니다/,
+  );
+  assert.match(
+    setupSection,
+    /CH 1–4 싱어 마이크들은 Apollo x4, CH 5–12 악기들은 ADA8200입니다\.[\s\S]*마이크는 XLR, 악기는 1\/4″ 케이블을 확인합니다\.[\s\S]*Apollo x4와 ADA8200는 광\(Optical\/TOSLINK\) 케이블 2개로 서로의 OUT을 상대 장비의 IN에 연결합니다\./,
   );
   assert.match(
     channelsSection,
@@ -196,7 +201,6 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     workstationSection,
     /src="\/media\/uad-console\.jpg"[\s\S]*src="\/media\/reaper-daw\.jpg"/,
   );
-  const setupSection = html.slice(setupIndex, flowIndex);
   assert.match(
     setupSection,
     /Power station에 MacBook, Apollo x4, ADA8200와 QSC 메인 스피커 전원을 연결합니다\./,

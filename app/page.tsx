@@ -84,7 +84,7 @@ const setupSteps = [
     number: "02",
     label: "INPUTS",
     title: "입력 케이블을 연결합니다",
-    body: "CH 1–4는 Apollo x4, CH 5–12는 ADA8200입니다. 마이크는 XLR, 악기는 1/4″ 케이블을 확인합니다.",
+    body: "CH 1–4 싱어 마이크들은 Apollo x4, CH 5–12 악기들은 ADA8200입니다. 마이크는 XLR, 악기는 1/4″ 케이블을 확인합니다. Apollo x4와 ADA8200는 광(Optical/TOSLINK) 케이블 2개로 서로의 OUT을 상대 장비의 IN에 연결합니다.",
   },
   {
     number: "03",
