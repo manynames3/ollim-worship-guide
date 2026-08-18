@@ -316,6 +316,14 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(soundcheck, /PART 2 · SOUNDCHECK/);
   assert.match(
     soundcheck,
+    /케이블을 뺐다가 다시 연결해야 할 때는 UAD Console에서 해당[\s\S]*채널을 먼저 Mute해 주세요\./,
+  );
+  assert.doesNotMatch(
+    soundcheck,
+    /케이블을 다시 꽂거나 설정을 바꾸기 전에는 Apollo MONITOR와[\s\S]*인이어 수신기 볼륨을 먼저 낮추세요/,
+  );
+  assert.match(
+    soundcheck,
     /soundcheck-number">06<[\s\S]*soundcheck-number">07<[\s\S]*soundcheck-number">08<[\s\S]*soundcheck-number">09</,
   );
   assert.match(
