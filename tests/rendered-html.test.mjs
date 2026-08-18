@@ -158,6 +158,40 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     "The MacBook workstation panel should render once",
   );
   const workstationSection = html.slice(workstationIndex, gearIndex);
+  const quickStartLinks = [
+    ...workstationSection.matchAll(
+      /<a class="quick-start-video"([^>]*)>([\s\S]*?)<\/a>/g,
+    ),
+  ];
+  const expectedQuickStarts = [
+    {
+      href: "https://www.youtube.com/watch?v=iNcNCGhvghE",
+      product: "Apollo x4",
+    },
+    {
+      href: "https://www.youtube.com/watch?v=i-89GSwhmo4",
+      product: "UAD Console",
+    },
+    {
+      href: "https://www.youtube.com/watch?v=uHlQJgOTcSQ",
+      product: "REAPER",
+    },
+  ];
+  assert.match(workstationSection, /class="quick-start-videos"/);
+  assert.match(workstationSection, /aria-label="빠른 시작 영상"/);
+  assert.equal(quickStartLinks.length, 3);
+  quickStartLinks.forEach((link, index) => {
+    const [, attributes, content] = link;
+    const expected = expectedQuickStarts[index];
+    assert.match(attributes, new RegExp(`href="${expected.href.replace(/[?]/g, "\\?")}"`));
+    assert.match(attributes, /target="_blank"/);
+    assert.match(attributes, /rel="[^"]*noopener[^"]*noreferrer[^"]*"/);
+    assert.match(
+      attributes,
+      new RegExp(`aria-label="${expected.product} 빠른 시작 영상 새 탭에서 열기"`),
+    );
+    assert.match(content, new RegExp(expected.product));
+  });
   assert.match(
     workstationSection,
     /src="\/media\/uad-console\.jpg"[\s\S]*src="\/media\/reaper-daw\.jpg"/,
@@ -453,7 +487,7 @@ test("visually separates the camera and teamwear sections", async () => {
   assert.match(teamwearRule, /border-top\s*:\s*1px solid/);
 });
 
-test("stacks workstation screenshots and keeps mobile navigation coherent", async () => {
+test("keeps workstation resources and mobile navigation coherent", async () => {
   const css = await readFile(
     new URL("../app/globals.css", import.meta.url),
     "utf8",
@@ -462,6 +496,8 @@ test("stacks workstation screenshots and keeps mobile navigation coherent", asyn
     css.match(/\.software-card\s*\{([^}]*)\}/)?.[1] ?? "";
   const softwareStackRule =
     css.match(/\.software-stack\s*\{([^}]*)\}/)?.[1] ?? "";
+  const quickStartListRule =
+    css.match(/\.quick-start-video-list\s*\{([^}]*)\}/)?.[1] ?? "";
   const mobileStart = css.indexOf("@media (max-width: 680px)");
   const mobileEnd = css.indexOf("@media (max-width: 360px)", mobileStart);
   const mobileCss = css.slice(mobileStart, mobileEnd);
@@ -471,9 +507,17 @@ test("stacks workstation screenshots and keeps mobile navigation coherent", asyn
     mobileCss.match(/\.mobile-dock\s*\{([^}]*)\}/)?.[1] ?? "";
 
   assert.match(softwareCardRule, /grid-template-columns\s*:\s*1fr/);
-  assert.match(softwareCardRule, /grid-template-rows\s*:\s*auto auto auto/);
+  assert.match(softwareCardRule, /grid-template-rows\s*:\s*auto auto auto auto/);
   assert.match(softwareStackRule, /grid-template-columns\s*:\s*1fr/);
-  assert.match(softwareStackRule, /grid-row\s*:\s*3/);
+  assert.match(softwareStackRule, /grid-row\s*:\s*4/);
+  assert.match(
+    quickStartListRule,
+    /grid-template-columns\s*:\s*repeat\(3, minmax\(0, 1fr\)\)/,
+  );
+  assert.match(
+    mobileCss,
+    /\.quick-start-video-list\s*\{[\s\S]*?grid-template-columns\s*:\s*1fr/,
+  );
   assert.match(mobileHeaderRule, /display\s*:\s*none/);
   assert.doesNotMatch(mobileHeaderRule, /position\s*:\s*(?:fixed|sticky)/);
   assert.match(

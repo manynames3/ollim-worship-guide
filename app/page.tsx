@@ -136,6 +136,30 @@ const cueMixRoutes = [
   { cue: "CUE MIX 4", destination: "Wireless Monitor Mix 3" },
 ];
 
+const quickStartVideos = [
+  {
+    number: "01",
+    role: "HARDWARE",
+    product: "Apollo x4",
+    title: "오디오 인터페이스 시작하기",
+    href: "https://www.youtube.com/watch?v=iNcNCGhvghE",
+  },
+  {
+    number: "02",
+    role: "LIVE MIX",
+    product: "UAD Console",
+    title: "라이브 믹스 시작하기",
+    href: "https://www.youtube.com/watch?v=i-89GSwhmo4",
+  },
+  {
+    number: "03",
+    role: "RECORDING",
+    product: "REAPER",
+    title: "멀티트랙 녹음 시작하기",
+    href: "https://www.youtube.com/watch?v=uHlQJgOTcSQ",
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -701,6 +725,44 @@ export default function Home() {
                 <span>02 · RECORD</span>
               </div>
             </div>
+            <nav
+              className="quick-start-videos"
+              aria-labelledby="quick-start-title"
+            >
+              <div className="quick-start-heading">
+                <div>
+                  <span>QUICK START VIDEOS</span>
+                  <h4 id="quick-start-title">처음이라면 이 영상부터</h4>
+                </div>
+                <p>
+                  셋업 전에 Apollo x4, UAD Console, REAPER의 기본 조작을
+                  영상으로 익혀두세요.
+                </p>
+              </div>
+              <ol className="quick-start-video-list" aria-label="빠른 시작 영상">
+                {quickStartVideos.map((video) => (
+                  <li key={video.product}>
+                    <a
+                      className="quick-start-video"
+                      href={video.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${video.product} 빠른 시작 영상 새 탭에서 열기`}
+                    >
+                      <span className="quick-start-video-index" aria-hidden="true">
+                        {video.number}
+                      </span>
+                      <span className="quick-start-video-copy">
+                        <small>{video.role}</small>
+                        <strong>{video.product}</strong>
+                        <span>{video.title}</span>
+                      </span>
+                      <span className="quick-start-play" aria-hidden="true">▶</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
             <div className="software-stack">
               <figure>
                 <img
