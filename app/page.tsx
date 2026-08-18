@@ -110,7 +110,8 @@ const soundcheckItems = [
   {
     number: "06",
     title: "ADA8200 악기 게인을 맞춥니다",
-    body: "악기 본체의 출력 레벨을 먼저 올립니다. 적정값이 확실하지 않으면 80%에서 시작하세요. 실제 연주 강도로 소리를 내면서 ADA8200의 해당 채널 GAIN 노브를 돌려 UAD Console의 악기 채널 피크가 −20 dB에서 −10 dB 사이에 오도록 맞춥니다.",
+    body: "먼저 악기 본체의 출력 레벨을 올려주세요. 적정 레벨을 잘 모르겠다면 80% 정도에서 시작하면 됩니다. 실제 연주할 때와 같은 강도로 소리를 내면서 ADA8200의 해당 채널 GAIN 노브를 조절해, UAD Console에서 악기 채널의 피크 레벨이 −20dB에서 −10dB 사이에 오도록 맞춰주세요.",
+    note: "적정한 출력 위치를 찾았다면 표시하거나 기억해 두고, 매달 연주할 때마다 같은 레벨로 사용해 주세요. 사운드 체크가 끝난 후에는 가급적 악기 자체의 출력 레벨을 변경하지 않는 것이 좋습니다. 모니터 볼륨 조정이 필요하면 곡 사이에 엔지니어에게 신호를 주세요.",
   },
   {
     number: "07",
@@ -473,7 +474,10 @@ export default function Home() {
                 <li key={item.number}>
                   <span className="soundcheck-number">{item.number}</span>
                   <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+                  <div className="soundcheck-body">
+                    <p>{item.body}</p>
+                    {item.note ? <p>{item.note}</p> : null}
+                  </div>
                 </li>
               ))}
             </ol>

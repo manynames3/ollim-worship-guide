@@ -320,7 +320,11 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   );
   assert.match(
     soundcheck,
-    /악기 본체의 출력 레벨[\s\S]*80%[\s\S]*ADA8200의 해당 채널 GAIN[\s\S]*UAD Console의 악기 채널 피크[\s\S]*−20 dB에서 −10 dB/,
+    /먼저 악기 본체의 출력 레벨을 올려주세요\.[\s\S]*80% 정도에서 시작하면 됩니다\.[\s\S]*ADA8200의 해당 채널 GAIN 노브를 조절해,[\s\S]*UAD Console에서 악기 채널의 피크 레벨이 −20dB에서 −10dB 사이에 오도록 맞춰주세요\./,
+  );
+  assert.match(
+    soundcheck,
+    /적정한 출력 위치를 찾았다면 표시하거나 기억해 두고,[\s\S]*매달 연주할 때마다 같은 레벨로 사용해 주세요\.[\s\S]*사운드 체크가 끝난 후에는 가급적 악기 자체의 출력 레벨을 변경하지 않는 것이 좋습니다\.[\s\S]*곡 사이에 엔지니어에게 신호를 주세요\./,
   );
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);

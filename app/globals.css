@@ -2483,6 +2483,14 @@ section[id] {
   word-break: keep-all;
 }
 
+.soundcheck-body {
+  min-width: 0;
+}
+
+.soundcheck-body p + p {
+  margin-top: 12px;
+}
+
 .troubleshooting-heading {
   display: flex;
   align-items: end;
@@ -3748,8 +3756,11 @@ section[id] {
     padding: 18px 15px;
   }
 
-  .simple-soundcheck p {
+  .soundcheck-body {
     grid-column: 2;
+  }
+
+  .simple-soundcheck p {
     font-size: 0.875rem;
   }
 
