@@ -331,6 +331,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /src=["']\/media\/sennheiser-e945\.webp["']/);
   assert.match(html, /alt=["'][^"']*Shure SM7B[^"']*["']/);
   assert.match(html, /alt=["'][^"']*Sennheiser E945[^"']*["']/);
+  const speakerCardStart = html.indexOf('class="output-card speaker-card"');
+  const speakerCardEnd = html.indexOf("</article>", speakerCardStart);
+  const speakerCard = html.slice(speakerCardStart, speakerCardEnd);
+  assert.doesNotMatch(speakerCard, /class="quantity"|>×\s*2</);
   const iemCardStart = html.indexOf('class="output-card iem-card"');
   const iemCardEnd = html.indexOf("</article>", iemCardStart);
   const iemCard = html.slice(iemCardStart, iemCardEnd);

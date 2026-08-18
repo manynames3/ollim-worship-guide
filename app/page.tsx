@@ -969,7 +969,6 @@ export default function Home() {
                 <span className="card-kicker">MAIN OUTPUT</span>
                 <h3>QSC K10.2</h3>
                 <p>K.2 Series · 메인 스피커 좌·우</p>
-                <strong className="quantity">× 2</strong>
               </div>
               <img
                 src="/media/qsc-k10-pair.png"

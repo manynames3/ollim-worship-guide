@@ -2147,15 +2147,6 @@ section[id] {
   font-size: clamp(2rem, 3.4vw, 3.3rem);
 }
 
-.quantity {
-  display: inline-block;
-  margin-top: 30px;
-  font-family: Georgia, serif;
-  font-size: 2.3rem;
-  font-style: italic;
-  font-weight: 500;
-}
-
 .output-card img {
   position: absolute;
   right: -2%;
