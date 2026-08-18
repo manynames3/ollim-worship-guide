@@ -445,6 +445,21 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /target=["']_blank["']/);
   assert.match(html, /rel=["']noopener noreferrer["']/);
   assert.match(html, /Ollim Worship 공식 YouTube 채널 새 탭에서 열기/);
+  const footerStart = html.indexOf('<footer class="site-footer">');
+  const footerEnd = html.indexOf("</footer>", footerStart);
+  const footer = html.slice(footerStart, footerEnd);
+  assert.ok(
+    html.indexOf('class="team-photo"') < footerStart &&
+      footerEnd < html.indexOf('class="mobile-dock"'),
+    "Footer should sit between the team photo and mobile navigation",
+  );
+  assert.match(footer, /<nav class="footer-actions" aria-label="푸터 링크">/);
+  assert.match(footer, /href="https:\/\/www\.youtube\.com\/@THEOLLIMWORSHIP"/);
+  assert.match(footer, /href="#top"/);
+  assert.ok(
+    footer.indexOf("@THEOLLIMWORSHIP") < footer.indexOf('href="#top"'),
+    "YouTube should precede the back-to-top action",
+  );
   assert.doesNotMatch(html, /OPEN DECISIONS|아직 결정이 필요합니다|LIVE PROGRESS|type=["']checkbox["']/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
   assert.doesNotMatch(html, /class="hero-facts"|07 · SOUNDCHECK|09 · TEAM WEAR|08 · PHOTO &amp; VIDEO/);
@@ -659,4 +674,51 @@ test("keeps the hero actions balanced across the copy width", async () => {
   assert.match(mobileHeroActionsRule, /grid-template-columns\s*:\s*1fr/);
   assert.match(mobilePrimaryButtonRule, /justify-content\s*:\s*center/);
   assert.match(mobilePrimaryArrowRule, /display\s*:\s*none/);
+});
+
+test("keeps the footer balanced and accessible across breakpoints", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const footerGridRule =
+    css.match(/\.footer-grid\s*\{([^}]*)\}/)?.[1] ?? "";
+  const footerActionsRule =
+    css.match(/\.footer-actions\s*\{([^}]*)\}/)?.[1] ?? "";
+  const footerTopRule =
+    css.match(/\.footer-top\s*\{([^}]*)\}/)?.[1] ?? "";
+  const footerFocusRule =
+    css.match(/\.site-footer a:focus-visible\s*\{([^}]*)\}/)?.[1] ?? "";
+  const tabletStart = css.indexOf("@media (max-width: 960px)");
+  const mobileStart = css.indexOf("@media (max-width: 680px)");
+  const narrowStart = css.indexOf("@media (max-width: 420px)");
+  const tabletCss = css.slice(tabletStart, mobileStart);
+  const mobileCss = css.slice(mobileStart, narrowStart);
+  const narrowCss = css.slice(
+    narrowStart,
+    css.indexOf("@media (max-width: 360px)", narrowStart),
+  );
+
+  assert.match(
+    footerGridRule,
+    /grid-template-areas\s*:\s*"brand actions"\s*"tagline actions"/,
+  );
+  assert.match(
+    footerActionsRule,
+    /grid-template-columns\s*:\s*minmax\(205px, auto\) minmax\(142px, auto\)/,
+  );
+  assert.match(footerTopRule, /min-height\s*:\s*58px/);
+  assert.match(footerFocusRule, /outline-color\s*:\s*var\(--ink\)/);
+  assert.match(
+    tabletCss,
+    /\.footer-grid\s*\{[\s\S]*?grid-template-areas\s*:\s*"brand"\s*"tagline"\s*"actions"/,
+  );
+  assert.match(
+    mobileCss,
+    /\.footer-actions\s*\{[\s\S]*?grid-template-columns\s*:\s*minmax\(0, 1\.35fr\) minmax\(118px, 0\.8fr\)/,
+  );
+  assert.match(
+    narrowCss,
+    /\.footer-actions\s*\{[^}]*grid-template-columns\s*:\s*1fr/,
+  );
 });

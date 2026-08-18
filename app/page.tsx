@@ -1200,7 +1200,7 @@ export default function Home() {
             />
           </div>
           <p>Connect with clarity. Worship with confidence.</p>
-          <div className="footer-actions">
+          <nav className="footer-actions" aria-label="푸터 링크">
             <a
               className="footer-youtube"
               href="https://www.youtube.com/@THEOLLIMWORSHIP"
@@ -1217,7 +1217,7 @@ export default function Home() {
             <a className="footer-top" href="#top">
               BACK TO TOP <span aria-hidden="true">↑</span>
             </a>
-          </div>
+          </nav>
         </div>
       </footer>
 
