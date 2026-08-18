@@ -193,7 +193,7 @@ export default function Home() {
         <div className="hero-brief page-shell">
           <div className="hero-brief-title">
             <p className="eyebrow eyebrow-light">
-              <span>CONNECT · SHARE · PRAY</span> BUSKING MISSION
+              <span>CONNECT · SHARE · PRAY</span> OUTREACH MISSION
             </p>
             <h1 id="hero-title">
               음악으로 마음을 연결하고,

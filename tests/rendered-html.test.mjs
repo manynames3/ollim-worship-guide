@@ -98,6 +98,8 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /CONTROL & RECORD · 03|PHOTO & VIDEO · 04|AUDIO INTERFACE · 01|INPUT EXPANSION · 02/,
   );
   assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
+  assert.match(heroBrief, /CONNECT · SHARE · PRAY<\/span> OUTREACH MISSION/);
+  assert.doesNotMatch(heroBrief, /CONNECT · SHARE · PRAY<\/span> BUSKING MISSION/);
   assert.equal((heroActions.match(/<a /g) ?? []).length, 2);
   assert.match(
     heroActions,
