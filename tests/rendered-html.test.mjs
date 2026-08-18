@@ -326,6 +326,20 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     soundcheck,
     /적정한 출력 위치를 찾았다면 표시하거나 기억해 두고,[\s\S]*매달 연주할 때마다 같은 레벨로 사용해 주세요\.[\s\S]*사운드 체크가 끝난 후에는 가급적 악기 자체의 출력 레벨을 변경하지 않는 것이 좋습니다\.[\s\S]*곡 사이에 엔지니어에게 신호를 주세요\./,
   );
+  const step08Start = soundcheck.indexOf('soundcheck-number">08<');
+  const step08End = soundcheck.indexOf("</li>", step08Start);
+  assert.ok(step08Start >= 0 && step08End > step08Start, "Soundcheck step 08 should render");
+  const step08 = soundcheck.slice(step08Start, step08End);
+  assert.match(step08, /인이어 네 대를 확인합니다/);
+  assert.match(
+    step08,
+    /먼저 Voxfull의 전원과 배터리 상태를 확인하고,[\s\S]*UAD Console CUE MIX의 채널별 레벨과 마스터 레벨을 점검합니다\.[\s\S]*Template을 열면 사전에 저장한 설정값이 자동으로 불러와지므로, 이를 기준으로 시작합니다\./,
+  );
+  assert.match(
+    step08,
+    /Voxfull Receiver의 볼륨은 최대치에서 두 칸 낮은 위치로 시작한 후,[\s\S]*CUE MIX 출력을 과도하게 높이면,[\s\S]*Voxfull Transmitter에 너무 강한 신호가 입력되어 오버로드될 수 있습니다\.[\s\S]*소리가 끊기거나 나오지 않는 현상이 발생할 수 있습니다\./,
+  );
+  assert.doesNotMatch(step08, /Voxfull 전원과 배터리, UAD Console CUE MIX/);
   const step09Start = soundcheck.indexOf('soundcheck-number">09<');
   const step09End = soundcheck.indexOf("</li>", step09Start);
   assert.ok(step09Start >= 0 && step09End > step09Start, "Soundcheck step 09 should render");

@@ -121,7 +121,8 @@ const soundcheckItems = [
   {
     number: "08",
     title: "인이어 네 대를 확인합니다",
-    body: "Voxfull 전원과 배터리, UAD Console CUE MIX의 채널별 레벨과 마스터 레벨을 확인합니다.",
+    body: "먼저 Voxfull의 전원과 배터리 상태를 확인하고, UAD Console CUE MIX의 채널별 레벨과 마스터 레벨을 점검합니다. Template을 열면 사전에 저장한 설정값이 자동으로 불러와지므로, 이를 기준으로 시작합니다.",
+    note: "Voxfull Receiver의 볼륨은 최대치에서 두 칸 낮은 위치로 시작한 후, 필요에 따라 조절하는 것을 권장드립니다. Receiver 볼륨을 너무 낮게 설정한 상태에서 소리가 잘 들리지 않는다고 CUE MIX 출력을 과도하게 높이면, Voxfull Transmitter에 너무 강한 신호가 입력되어 오버로드될 수 있습니다. 이 경우 소리가 끊기거나 나오지 않는 현상이 발생할 수 있습니다.",
   },
   {
     number: "09",
