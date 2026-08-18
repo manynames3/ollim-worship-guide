@@ -371,6 +371,8 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
+  assert.match(html, /REAR · CAMERA CONTROLS/);
+  assert.doesNotMatch(html, /REAR · FLIP SCREEN/);
   const cameraIndex = html.indexOf("Sony α7 IV");
   const teamwearIndex = html.indexOf("TEAM WEAR · OLLIM WORSHIP");
   assert.ok(

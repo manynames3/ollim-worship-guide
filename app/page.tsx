@@ -1113,7 +1113,7 @@ export default function Home() {
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption><span>VIEW 02</span><strong>REAR · FLIP SCREEN</strong></figcaption>
+                <figcaption><span>VIEW 02</span><strong>REAR · CAMERA CONTROLS</strong></figcaption>
               </figure>
             </div>
           </article>
