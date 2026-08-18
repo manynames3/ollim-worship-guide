@@ -296,8 +296,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.doesNotMatch(signalFlow, /MacBook 14″ · Record/);
   assert.match(
     signalFlow,
-    /Main \+ IEM[\s\S]*MONITOR OUT L\/R → QSC A IN · LINE[\s\S]*Headphone 1 &amp; 2 → Voxfull Transmitter 1 &amp; 2[\s\S]*Line Out 1\/2 &amp; 3\/4 → Voxfull Transmitter 3 &amp; 4/,
+    /Main \+ IEM[\s\S]*MONITOR OUT L\/R → QSC A IN · LINE[\s\S]*Headphone 1 &amp; 2 → Voxfull Transmitter 1 &amp; 2[\s\S]*Line Out 1\/2 → Stereo Splitter → Voxfull Transmitter 3 &amp; 4/,
   );
+  assert.doesNotMatch(signalFlow, /Line Out 1\/2 &amp; 3\/4/);
   const cueGuideStart = html.indexOf('class="cue-mix-guide"');
   const cueGuideEnd = channelsIndex;
   const cueGuide = html.slice(cueGuideStart, cueGuideEnd);
@@ -307,9 +308,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     "Cue Mix guide should include four routes",
   );
   assert.match(cueGuide, /CUE MIX 1[\s\S]*Main Out \(QSC\)/);
-  assert.match(cueGuide, /CUE MIX 2[\s\S]*Wireless Monitor Mix 1/);
-  assert.match(cueGuide, /CUE MIX 3[\s\S]*Wireless Monitor Mix 2/);
-  assert.match(cueGuide, /CUE MIX 4[\s\S]*Wireless Monitor Mix 3/);
+  assert.match(cueGuide, /CUE MIX 2[\s\S]*Wireless Monitor Mix 1 \(Headphone Out 1\)/);
+  assert.match(cueGuide, /CUE MIX 3[\s\S]*Wireless Monitor Mix 2 \(Headphone Out 2\)/);
+  assert.match(cueGuide, /CUE MIX 4[\s\S]*Wireless Monitor Mix 3 \(Line Out 1\/2\)/);
   assert.ok(
     signalFlowStart < cueGuideStart && cueGuideStart < cueGuideEnd,
     "Cue Mix guide should appear after the signal-flow path",

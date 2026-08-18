@@ -134,9 +134,9 @@ const soundcheckItems = [
 
 const cueMixRoutes = [
   { cue: "CUE MIX 1", destination: "Main Out (QSC)" },
-  { cue: "CUE MIX 2", destination: "Wireless Monitor Mix 1" },
-  { cue: "CUE MIX 3", destination: "Wireless Monitor Mix 2" },
-  { cue: "CUE MIX 4", destination: "Wireless Monitor Mix 3" },
+  { cue: "CUE MIX 2", destination: "Wireless Monitor Mix 1 (Headphone Out 1)" },
+  { cue: "CUE MIX 3", destination: "Wireless Monitor Mix 2 (Headphone Out 2)" },
+  { cue: "CUE MIX 4", destination: "Wireless Monitor Mix 3 (Line Out 1/2)" },
 ];
 
 const quickStartVideos = [
@@ -617,7 +617,7 @@ export default function Home() {
               <ul className="signal-output-routes" aria-label="메인 및 인이어 출력 연결">
                 <li>MONITOR OUT L/R → QSC A IN · LINE</li>
                 <li>Headphone 1 &amp; 2 → Voxfull Transmitter 1 &amp; 2</li>
-                <li>Line Out 1/2 &amp; 3/4 → Voxfull Transmitter 3 &amp; 4</li>
+                <li>Line Out 1/2 → Stereo Splitter → Voxfull Transmitter 3 &amp; 4</li>
               </ul>
             </article>
           </div>
