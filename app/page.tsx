@@ -866,7 +866,7 @@ export default function Home() {
                 </figcaption>
               </figure>
               <h3>Behringer ADA8200</h3>
-              <p>추가 8채널 입력 · CH 5–12</p>
+              <p>악기들을 위한 추가 8채널 입력 · CH 5–12</p>
               <div className="adat-connection-guide">
                 <div className="adat-connection-heading">
                   <strong>ADAT CONNECTION TO APOLLO</strong>
@@ -956,7 +956,7 @@ export default function Home() {
                 <li><span>Keyboard</span><strong>Yamaha P-45</strong></li>
                 <li><span>Elec Guitar</span><strong>Telecaster Type</strong></li>
                 <li><span>Bass</span><strong>Ibanez Soundgear</strong></li>
-                <li><span>Elec Drum</span><strong>TBD</strong></li>
+                <li><span>Drum</span><strong>TBD</strong></li>
               </ul>
             </article>
             <article className="compact-gear-card stage-card">

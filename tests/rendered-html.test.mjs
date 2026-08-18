@@ -239,7 +239,10 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /<li><span>Keyboard<\/span><strong>Yamaha P-45<\/strong><\/li>/);
   assert.match(html, /<li><span>Elec Guitar<\/span><strong>Telecaster Type<\/strong><\/li>/);
   assert.match(html, /<li><span>Bass<\/span><strong>Ibanez Soundgear<\/strong><\/li>/);
-  assert.match(html, /<li><span>Elec Drum<\/span><strong>TBD<\/strong><\/li>/);
+  assert.match(html, /악기들을 위한 추가 8채널 입력 · CH 5–12/);
+  assert.doesNotMatch(html, /<p>추가 8채널 입력 · CH 5–12<\/p>/);
+  assert.match(html, /<li><span>Drum<\/span><strong>TBD<\/strong><\/li>/);
+  assert.doesNotMatch(html, /<li><span>Elec Drum<\/span>/);
   assert.match(html, /<li><span>Power Station<\/span><strong>충전 확인<\/strong><\/li>/);
   assert.doesNotMatch(html, /<li><span>Power Station<\/span><strong>모델 확인<\/strong><\/li>/);
   assert.doesNotMatch(html, /Headphone out/);
