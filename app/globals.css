@@ -3737,22 +3737,26 @@ section[id] {
   }
 
   .output-card {
-    min-height: 420px;
-    padding: 25px;
+    min-height: auto;
+    padding: 22px;
   }
 
   .output-copy {
-    max-width: 72%;
+    max-width: 100%;
   }
 
-  .output-card img {
-    right: -8%;
-    width: 68%;
-  }
-
+  .output-card img,
   .iem-card img {
-    right: -4%;
-    width: 58%;
+    position: static;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 250px;
+    display: block;
+    margin: 16px auto 0;
+    object-fit: contain;
   }
 
   .qsc-connection-copy {

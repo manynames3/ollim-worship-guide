@@ -402,10 +402,14 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const speakerCardEnd = html.indexOf("</article>", speakerCardStart);
   const speakerCard = html.slice(speakerCardStart, speakerCardEnd);
   assert.doesNotMatch(speakerCard, /class="quantity"|>×\s*2</);
+  assert.match(speakerCard, /src="\/media\/qsc-k10-pair\.png"/);
+  assert.match(speakerCard, /alt="QSC K10\.2 스피커 2대와 스탠드, 케이블 세트"/);
   const iemCardStart = html.indexOf('class="output-card iem-card"');
   const iemCardEnd = html.indexOf("</article>", iemCardStart);
   const iemCard = html.slice(iemCardStart, iemCardEnd);
   assert.doesNotMatch(iemCard, /class="quantity"|×\s*4/);
+  assert.match(iemCard, /src="\/media\/voxfull-wireless-iem\.png"/);
+  assert.match(iemCard, /alt="Voxfull 무선 인이어 송신기와 수신기"/);
   assert.match(html, /QSC 스피커 전원을 켜기 전에 먼저 연결하세요/);
   assert.match(html, /Apollo 또는 UAD Console의 메인 출력을/);
   assert.match(html, /MUTE한 뒤 연결합니다/);
@@ -721,4 +725,29 @@ test("keeps the footer balanced and accessible across breakpoints", async () => 
     narrowCss,
     /\.footer-actions\s*\{[^}]*grid-template-columns\s*:\s*1fr/,
   );
+});
+
+test("keeps mobile output equipment images inside their cards", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const mobileStart = css.indexOf("@media (max-width: 680px)");
+  const mobileEnd = css.indexOf("@media (max-width: 420px)", mobileStart);
+  const mobileCss = css.slice(mobileStart, mobileEnd);
+  const outputCardRule =
+    mobileCss.match(/\.output-card\s*\{([^}]*)\}/)?.[1] ?? "";
+  const outputImageRule =
+    mobileCss.match(/\.output-card img,\s*\.iem-card img\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(outputCardRule, /min-height\s*:\s*auto/);
+  assert.match(outputImageRule, /position\s*:\s*static/);
+  assert.match(outputImageRule, /right\s*:\s*auto/);
+  assert.match(outputImageRule, /bottom\s*:\s*auto/);
+  assert.match(outputImageRule, /width\s*:\s*auto/);
+  assert.match(outputImageRule, /height\s*:\s*auto/);
+  assert.match(outputImageRule, /max-width\s*:\s*100%/);
+  assert.match(outputImageRule, /max-height\s*:\s*250px/);
+  assert.match(outputImageRule, /object-fit\s*:\s*contain/);
+  assert.doesNotMatch(outputImageRule, /(?:right|bottom)\s*:\s*-/);
 });
