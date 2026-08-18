@@ -95,8 +95,8 @@ const setupSteps = [
   {
     number: "04",
     label: "SOFTWARE",
-    title: "Console과 REAPER를 엽니다",
-    body: "MacBook에서 UAD Console을 먼저 확인한 뒤 REAPER 세션을 열고 12개 입력이 보이는지 확인합니다.",
+    title: "UAD Console과 REAPER 템플릿을 엽니다",
+    body: "MacBook에서 준비된 UAD Console과 REAPER 템플릿 파일을 각각 열어 셋업을 시작하고, 12개 입력이 모두 보이는지 확인합니다.",
   },
   {
     number: "05",

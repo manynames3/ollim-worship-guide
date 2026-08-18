@@ -206,6 +206,12 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /Power station에 MacBook, Apollo x4, ADA8200와 QSC 메인 스피커 전원을 연결합니다\./,
   );
   assert.doesNotMatch(setupSection, /ADA8200와 인이어 장비를 연결합니다/);
+  assert.match(setupSection, /UAD Console과 REAPER 템플릿을 엽니다/);
+  assert.match(
+    setupSection,
+    /UAD Console과 REAPER 템플릿 파일을 각각 열어 셋업을 시작하고, 12개 입력이 모두 보이는지 확인합니다\./,
+  );
+  assert.doesNotMatch(setupSection, /Console과 REAPER를 엽니다/);
   assert.match(
     setupSection,
     /SAFE START[\s\S]*<h3>모든 연결을 마친 뒤 전원을 올려 주세요\.<\/h3>/,
