@@ -3237,6 +3237,14 @@ section[id] {
     width: 100%;
   }
 
+  .hero-actions .button-primary {
+    justify-content: center;
+  }
+
+  .hero-actions .button-primary span {
+    display: none;
+  }
+
   .hero-field-photo {
     margin-bottom: 0;
     border-radius: 16px;

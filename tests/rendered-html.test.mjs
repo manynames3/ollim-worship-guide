@@ -640,6 +640,10 @@ test("keeps the hero actions balanced across the copy width", async () => {
     tabletCss.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
   const mobileHeroActionsRule =
     mobileCss.match(/\.hero-actions\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobilePrimaryButtonRule =
+    mobileCss.match(/\.hero-actions \.button-primary\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobilePrimaryArrowRule =
+    mobileCss.match(/\.hero-actions \.button-primary span\s*\{([^}]*)\}/)?.[1] ?? "";
 
   assert.match(heroActionsRule, /width\s*:\s*100%/);
   assert.match(heroActionsRule, /max-width\s*:\s*520px/);
@@ -650,4 +654,6 @@ test("keeps the hero actions balanced across the copy width", async () => {
   assert.match(buttonRule, /width\s*:\s*100%/);
   assert.match(tabletHeroActionsRule, /max-width\s*:\s*680px/);
   assert.match(mobileHeroActionsRule, /grid-template-columns\s*:\s*1fr/);
+  assert.match(mobilePrimaryButtonRule, /justify-content\s*:\s*center/);
+  assert.match(mobilePrimaryArrowRule, /display\s*:\s*none/);
 });
