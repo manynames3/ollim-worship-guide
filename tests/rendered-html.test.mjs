@@ -35,7 +35,6 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /<title>Ollim Worship · Busking Mission<\/title>/i);
   assert.match(html, /src=["']\/og\.png["']/);
   assert.match(html, /src=["']\/media\/ollim-worship-logo\.png["']/);
-  assert.match(html, /class=["']brand-logo header-brand-logo["'][^>]+alt=["']["']/);
   assert.match(html, /class=["']brand-logo footer-brand-logo["'][^>]+alt=["']The Ollim Worship["']/);
   assert.match(html, /href=["']\/favicon-16\.png["']/);
   assert.match(html, /href=["']\/favicon-32\.png["']/);
@@ -63,6 +62,8 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   const heroBriefEnd = html.indexOf('class="hero-ticker"', heroBriefStart);
   const heroBrief = html.slice(heroBriefStart, heroBriefEnd);
   const heroSection = html.slice(html.indexOf('class="hero"'), missionIndex);
+  const headerStart = html.indexOf('class="site-header"');
+  const header = html.slice(headerStart, html.indexOf("</header>", headerStart));
   const flowSection = html.slice(flowIndex, channelsIndex);
   const channelsSection = html.slice(channelsIndex, workstationIndex);
   const sectionLabels = [
@@ -91,6 +92,12 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /CONTROL & RECORD · 03|PHOTO & VIDEO · 04|AUDIO INTERFACE · 01|INPUT EXPANSION · 02/,
   );
   assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
+  assert.doesNotMatch(header, /header-brand-logo|class="brand"|class="header-cta"|미션 보기/);
+  assert.equal((header.match(/<a /g) ?? []).length, 6);
+  assert.match(
+    header,
+    /href="#mission"[\s\S]*>01<\/span>미션[\s\S]*href="#setup"[\s\S]*>02<\/span>셋업·체크[\s\S]*href="#flow"[\s\S]*>03<\/span>흐름[\s\S]*href="#channels"[\s\S]*>04<\/span>채널[\s\S]*href="#workstation"[\s\S]*>05<\/span>제어·녹음[\s\S]*href="#gear"[\s\S]*>06<\/span>장비/,
+  );
   assert.match(heroSection, /src=["']\/media\/ollim-worship-field\.webp["']/);
   assert.doesNotMatch(heroSection, /WORSHIP IN THE OPEN|함께 예배하는 우리의 현장/);
   assert.match(heroSection, /class="hero-scripture"/);
@@ -457,7 +464,8 @@ test("stacks workstation screenshots and keeps mobile navigation coherent", asyn
   assert.match(softwareCardRule, /grid-template-rows\s*:\s*auto auto auto/);
   assert.match(softwareStackRule, /grid-template-columns\s*:\s*1fr/);
   assert.match(softwareStackRule, /grid-row\s*:\s*3/);
-  assert.match(mobileHeaderRule, /position\s*:\s*absolute/);
+  assert.match(mobileHeaderRule, /display\s*:\s*none/);
+  assert.doesNotMatch(mobileHeaderRule, /position\s*:\s*(?:fixed|sticky)/);
   assert.match(
     mobileDockRule,
     /grid-template-columns\s*:\s*repeat\(6, minmax\(0, 1fr\)\)/,

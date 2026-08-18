@@ -141,25 +141,14 @@ export default function Home() {
     <main>
       <a className="skip-link" href="#mission">본문으로 바로가기</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Ollim Worship 홈">
-          <img
-            className="brand-logo header-brand-logo"
-            src="/media/ollim-worship-logo.png"
-            alt=""
-            width="1100"
-            height="496"
-          />
-        </a>
         <nav className="top-nav" aria-label="주요 메뉴">
-          <a href="#mission">미션 팀</a>
-          <a href="#setup">셋업·체크</a>
-          <a href="#flow">신호 흐름</a>
-          <a href="#channels">채널표</a>
-          <a href="#gear">장비</a>
+          <a href="#mission"><span aria-hidden="true">01</span>미션</a>
+          <a href="#setup"><span aria-hidden="true">02</span>셋업·체크</a>
+          <a href="#flow"><span aria-hidden="true">03</span>흐름</a>
+          <a href="#channels"><span aria-hidden="true">04</span>채널</a>
+          <a href="#workstation"><span aria-hidden="true">05</span>제어·녹음</a>
+          <a href="#gear"><span aria-hidden="true">06</span>장비</a>
         </nav>
-        <a className="header-cta" href="#mission">
-          미션 보기 <span aria-hidden="true">↘</span>
-        </a>
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
