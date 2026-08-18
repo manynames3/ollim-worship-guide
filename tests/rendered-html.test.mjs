@@ -92,8 +92,19 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   );
   assert.doesNotMatch(heroBrief, /MISSION TEAMS/);
   assert.match(heroSection, /src=["']\/media\/ollim-worship-field\.webp["']/);
-  assert.match(heroSection, /WORSHIP IN THE OPEN/);
-  assert.match(heroSection, /함께 예배하는 우리의 현장/);
+  assert.doesNotMatch(heroSection, /WORSHIP IN THE OPEN|함께 예배하는 우리의 현장/);
+  assert.match(heroSection, /class="hero-scripture"/);
+  assert.match(heroSection, /<blockquote class="hero-scripture-copy">/);
+  assert.match(heroSection, /너희는 온 천하에 다니며 만민에게 복음을 전파하라/);
+  assert.match(heroSection, /Go into all the world and preach the gospel to all creation/);
+  assert.match(heroSection, /MARK[\s\S]*16:15[\s\S]*마가복음 16:15/);
+  assert.ok(
+    heroSection.indexOf('class="hero-field-photo"') <
+      heroSection.indexOf('class="hero-scripture"') &&
+      heroSection.indexOf('class="hero-scripture"') <
+        heroSection.indexOf('class="hero-ticker"'),
+    "The bilingual scripture should appear between the field photo and ticker",
+  );
   assert.doesNotMatch(heroSection, /12[\s\S]*INPUTS|04[\s\S]*WIRELESS IEM/);
   assert.doesNotMatch(
     flowSection,

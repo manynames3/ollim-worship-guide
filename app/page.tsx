@@ -211,10 +211,22 @@ export default function Home() {
             loading="lazy"
             decoding="async"
           />
-          <figcaption>
-            <span>WORSHIP IN THE OPEN</span>
-            <strong>함께 예배하는 우리의 현장</strong>
+        </figure>
+
+        <figure className="hero-scripture">
+          <figcaption className="hero-scripture-reference">
+            <span>MARK</span>
+            <strong>16:15</strong>
+            <small>마가복음 16:15</small>
           </figcaption>
+          <blockquote className="hero-scripture-copy">
+            <p className="hero-scripture-ko" lang="ko">
+              “너희는 온 천하에 다니며 만민에게 복음을 전파하라.”
+            </p>
+            <p className="hero-scripture-en" lang="en">
+              “Go into all the world and preach the gospel to all creation.”
+            </p>
+          </blockquote>
         </figure>
 
         <div className="hero-ticker" aria-hidden="true">
