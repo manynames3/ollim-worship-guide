@@ -180,8 +180,8 @@ export default function Home() {
               <span>CONNECT · SHARE · PRAY</span> BUSKING MISSION
             </p>
             <h1 id="hero-title">
-              음악으로 연결하고,
-              <span>말씀과 기도로 함께합니다.</span>
+              음악으로 마음을 연결하고,
+              <span>말씀과 기도로 복음을 전합니다.</span>
             </h1>
           </div>
 

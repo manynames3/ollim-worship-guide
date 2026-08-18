@@ -40,8 +40,9 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /href=["']\/favicon-16\.png["']/);
   assert.match(html, /href=["']\/favicon-32\.png["']/);
   assert.match(html, /href=["']\/apple-touch-icon\.png["']/);
-  assert.match(html, /음악으로 연결하고/);
-  assert.match(html, /말씀과 기도로 함께합니다/);
+  assert.match(html, /음악으로 마음을 연결하고/);
+  assert.match(html, /말씀과 기도로 복음을 전합니다/);
+  assert.doesNotMatch(html, /음악으로 연결하고,[\s\S]{0,80}말씀과 기도로 함께합니다/);
   assert.match(html, /src=["']\/media\/ollim-worship-field\.webp["']/);
   const tickerStart = html.indexOf('class="hero-ticker"');
   const tickerEnd = html.indexOf("</section>", tickerStart);

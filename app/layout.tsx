@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       title: "Ollim Worship · Busking Mission",
-      description: "음악으로 연결하고, 말씀으로 나누고, 기도로 함께합니다.",
+      description: "음악으로 마음을 연결하고, 말씀과 기도로 복음을 전합니다.",
       type: "website",
       locale: "ko_KR",
       images: [
