@@ -140,6 +140,34 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /class="channel-performer-note"[\s\S]*싱어와 연주자는 본인이 몇 번 채널인지 알고 있어야 합니다/,
   );
   assert.match(channelsSection, /사운드체크 전에 아래 입력표에서 확인하세요/);
+  const channelCards = [
+    ...channelsSection.matchAll(
+      /<article class="channel-card[^"]*"[^>]*>[\s\S]*?<\/article>/g,
+    ),
+  ].map((match) => match[0]);
+  const expectedChannelArt = [
+    "/media/channel-art/channel-01-male-singer.webp",
+    "/media/channel-art/channel-02-female-singer.webp",
+    "/media/channel-art/channel-03-male-singer.webp",
+    "/media/channel-art/channel-04-female-singer.webp",
+    "/media/channel-art/channel-05-acoustic-taylor.webp",
+    "/media/channel-art/channel-06-acoustic-martin.webp",
+    "/media/channel-art/channel-07-keyboard-di.webp",
+    "/media/channel-art/channel-08-drums.webp",
+    "/media/channel-art/channel-09-bass.webp",
+    "/media/channel-art/channel-10-electric-guitar.webp",
+  ];
+  assert.equal(channelCards.length, 12, "The channel map should render twelve cards");
+  expectedChannelArt.forEach((src, index) => {
+    assert.match(channelCards[index], new RegExp(`src=["']${src}["']`));
+    assert.match(channelCards[index], /class="channel-card-art"/);
+    assert.match(channelCards[index], /alt=""/);
+    assert.match(channelCards[index], /aria-hidden="true"/);
+    assert.match(channelCards[index], /loading="lazy"/);
+    assert.match(channelCards[index], /decoding="async"/);
+  });
+  assert.doesNotMatch(channelCards[10], /channel-card-art|channel-art\//);
+  assert.doesNotMatch(channelCards[11], /channel-card-art|channel-art\//);
   assert.ok(
     missionIndex < setupIndex &&
       setupIndex < flowIndex &&
@@ -523,6 +551,20 @@ test("removes the disposable starter preview", async () => {
         import.meta.url,
       ),
     ),
+    ...[
+      "channel-01-male-singer.webp",
+      "channel-02-female-singer.webp",
+      "channel-03-male-singer.webp",
+      "channel-04-female-singer.webp",
+      "channel-05-acoustic-taylor.webp",
+      "channel-06-acoustic-martin.webp",
+      "channel-07-keyboard-di.webp",
+      "channel-08-drums.webp",
+      "channel-09-bass.webp",
+      "channel-10-electric-guitar.webp",
+    ].map((file) =>
+      access(new URL(`../public/media/channel-art/${file}`, import.meta.url)),
+    ),
   ]);
   await assert.rejects(access(new URL("../public/favicon.svg", import.meta.url)));
 });
@@ -749,4 +791,28 @@ test("keeps mobile output equipment images inside their cards", async () => {
   assert.match(outputImageRule, /max-height\s*:\s*250px/);
   assert.match(outputImageRule, /object-fit\s*:\s*contain/);
   assert.doesNotMatch(outputImageRule, /(?:right|bottom)\s*:\s*-/);
+});
+
+test("keeps channel artwork compact and behind the channel copy", async () => {
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
+  const artRule = css.match(/\.channel-card-art\s*\{([^}]*)\}/)?.[1] ?? "";
+  const cardRule = css.match(/\.channel-card\s*\{([^}]*)\}/)?.[1] ?? "";
+  const mobileStart = css.indexOf("@media (max-width: 680px)");
+  const mobileEnd = css.indexOf("@media (max-width: 420px)", mobileStart);
+  const mobileCss = css.slice(mobileStart, mobileEnd);
+  const mobileArtRule =
+    mobileCss.match(/\.channel-card-art\s*\{([^}]*)\}/)?.[1] ?? "";
+
+  assert.match(cardRule, /overflow\s*:\s*hidden/);
+  assert.match(cardRule, /isolation\s*:\s*isolate/);
+  assert.match(artRule, /position\s*:\s*absolute/);
+  assert.match(artRule, /object-fit\s*:\s*contain/);
+  assert.match(artRule, /pointer-events\s*:\s*none/);
+  assert.match(artRule, /width\s*:\s*82px/);
+  assert.match(mobileArtRule, /width\s*:\s*58px/);
+  assert.match(mobileArtRule, /height\s*:\s*58px/);
+  assert.doesNotMatch(mobileArtRule, /(?:right|bottom)\s*:\s*-/);
 });

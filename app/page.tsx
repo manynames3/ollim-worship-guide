@@ -4,60 +4,70 @@ const channels = [
     source: "Shure SM7B",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-01-male-singer.webp",
   },
   {
     number: 2,
     source: "Shure SM7B",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-02-female-singer.webp",
   },
   {
     number: 3,
     source: "Sennheiser E945",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-03-male-singer.webp",
   },
   {
     number: 4,
     source: "Sennheiser E945",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-04-female-singer.webp",
   },
   {
     number: 5,
     source: "Acoustic Guitar (Taylor)",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-05-acoustic-taylor.webp",
   },
   {
     number: 6,
     source: "Acoustic Guitar (Martin)",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-06-acoustic-martin.webp",
   },
   {
     number: 7,
     source: "Keyboard through DI",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-07-keyboard-di.webp",
   },
   {
     number: 8,
     source: "Drum",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-08-drums.webp",
   },
   {
     number: 9,
     source: "Bass",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-09-bass.webp",
   },
   {
     number: 10,
     source: "Elec Guitar",
     status: "ready",
     label: "확정",
+    art: "/media/channel-art/channel-10-electric-guitar.webp",
   },
   {
     number: 11,
@@ -676,7 +686,7 @@ export default function Home() {
             <div className="channel-grid channel-grid-four">
               {channels.slice(0, 4).map((channel) => (
                 <article
-                  className={`channel-card channel-${channel.status}`}
+                  className={`channel-card channel-${channel.status}${channel.art ? " channel-has-art" : ""}`}
                   key={channel.number}
                 >
                   <div className="channel-topline">
@@ -685,6 +695,18 @@ export default function Home() {
                     <i className="channel-status">{channel.label}</i>
                   </div>
                   <h4>{channel.source}</h4>
+                  {channel.art ? (
+                    <img
+                      className="channel-card-art"
+                      src={channel.art}
+                      alt=""
+                      aria-hidden="true"
+                      width="512"
+                      height="512"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
                 </article>
               ))}
             </div>
@@ -702,7 +724,7 @@ export default function Home() {
             <div className="channel-grid channel-grid-eight">
               {channels.slice(4).map((channel) => (
                 <article
-                  className={`channel-card channel-${channel.status}`}
+                  className={`channel-card channel-${channel.status}${channel.art ? " channel-has-art" : ""}`}
                   key={channel.number}
                 >
                   <div className="channel-topline">
@@ -711,6 +733,18 @@ export default function Home() {
                     <i className="channel-status">{channel.label}</i>
                   </div>
                   <h4>{channel.source}</h4>
+                  {channel.art ? (
+                    <img
+                      className="channel-card-art"
+                      src={channel.art}
+                      alt=""
+                      aria-hidden="true"
+                      width="512"
+                      height="512"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
                 </article>
               ))}
             </div>
