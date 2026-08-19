@@ -470,7 +470,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(html, /Ollim Worship(?:<br\s*\/?>)?팀 티셔츠/);
   assert.match(html, /BLACK · BROWN/);
   assert.match(html, /ORDERED AT COST/);
-  assert.match(html, /\$25/);
+  assert.match(html, /\$27/);
   assert.match(html, /src=["']\/media\/team-shirt-black\.webp["']/);
   assert.match(html, /src=["']\/media\/team-shirt-brown\.webp["']/);
   assert.match(html, /href=["']https:\/\/www\.youtube\.com\/@THEOLLIMWORSHIP["']/);

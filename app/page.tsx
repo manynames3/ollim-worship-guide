@@ -1161,7 +1161,7 @@ export default function Home() {
             <h2>Ollim Worship<br />팀 티셔츠</h2>
             <p>
               블랙과 브라운 두 가지 컬러로 준비되며, 주문 시 제작 원가
-              그대로 $25입니다.
+              그대로 $27입니다.
             </p>
             <div className="teamwear-meta" aria-label="팀 티셔츠 주문 정보">
               <div>
@@ -1170,7 +1170,7 @@ export default function Home() {
               </div>
               <div>
                 <small>ORDERED AT COST</small>
-                <strong>$25</strong>
+                <strong>$27</strong>
               </div>
             </div>
           </div>
