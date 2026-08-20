@@ -400,6 +400,38 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
     /메인 믹스와 각 인이어 모니터의 밸런스를 확인하고,[\s\S]*REAPER가 녹음 준비 상태인지도 점검합니다\.[\s\S]*현재 시스템의 한계로 인해 모든 연주자에게 100% 개별 최적화된 모니터 믹스를 제공하기는 어려운 점 양해 부탁드립니다\./,
   );
   assert.doesNotMatch(step09, /현제 시스템|한 곡을 함께 테스트합니다/);
+  const apolloOutputStart = soundcheck.indexOf('class="apollo-output-control"');
+  const troubleshootingStart = soundcheck.indexOf('class="troubleshooting-heading"');
+  assert.ok(
+    step09End < apolloOutputStart && apolloOutputStart < troubleshootingStart,
+    "Apollo output controls should follow soundcheck and precede troubleshooting",
+  );
+  const apolloOutputGuide = soundcheck.slice(apolloOutputStart, troubleshootingStart);
+  assert.equal(
+    (apolloOutputGuide.match(/class="apollo-output-setting/g) ?? []).length,
+    3,
+    "Apollo output guide should render one card for MONITOR, HP1, and HP2",
+  );
+  assert.match(
+    apolloOutputGuide,
+    /MONITOR 버튼으로 출력 전환[\s\S]*큰 원형[\s\S]*노브를 돌려 해당 출력의 볼륨을 조절합니다[\s\S]*아래 사진의[\s\S]*레벨은 사운드체크를 위한 권장 시작점입니다/,
+  );
+  assert.match(
+    apolloOutputGuide,
+    /MONITOR[\s\S]*메인 스피커[\s\S]*낮게 시작[\s\S]*피드백이 안생기게 천천히 올립니다/,
+  );
+  assert.match(
+    apolloOutputGuide,
+    /HP 1[\s\S]*인이어 모니터 그룹 1[\s\S]*LED 링 중앙에서 시계 방향으로 1칸/,
+  );
+  assert.match(
+    apolloOutputGuide,
+    /HP 2[\s\S]*인이어 모니터 그룹 2[\s\S]*LED 링 중앙에서 시계 방향으로 1칸/,
+  );
+  assert.doesNotMatch(apolloOutputGuide, /피드백이 나면|즉시 MUTE/);
+  assert.match(apolloOutputGuide, /src="\/media\/apollo-monitor-main\.webp"/);
+  assert.match(apolloOutputGuide, /src="\/media\/apollo-monitor-hp1\.webp"/);
+  assert.match(apolloOutputGuide, /src="\/media\/apollo-monitor-hp2\.webp"/);
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);
@@ -545,6 +577,9 @@ test("removes the disposable starter preview", async () => {
     access(new URL("../public/favicon.ico", import.meta.url)),
     access(new URL("../public/media/shure-sm7b.webp", import.meta.url)),
     access(new URL("../public/media/sennheiser-e945.webp", import.meta.url)),
+    access(new URL("../public/media/apollo-monitor-main.webp", import.meta.url)),
+    access(new URL("../public/media/apollo-monitor-hp1.webp", import.meta.url)),
+    access(new URL("../public/media/apollo-monitor-hp2.webp", import.meta.url)),
     access(
       new URL(
         "../public/media/behringer-ada8200-adat-optical-io.webp",

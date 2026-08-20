@@ -494,6 +494,106 @@ export default function Home() {
               ))}
             </ol>
 
+            <section
+              className="apollo-output-control"
+              aria-labelledby="apollo-output-control-title"
+            >
+              <header className="apollo-output-heading">
+                <div>
+                  <span className="card-kicker">APOLLO OUTPUT CONTROL</span>
+                  <h3 id="apollo-output-control-title">
+                    출력을 선택하고 볼륨을 조절합니다
+                  </h3>
+                </div>
+                <div className="apollo-control-instruction">
+                  <span aria-hidden="true">01</span>
+                  <div>
+                    <strong>MONITOR 버튼으로 출력 전환</strong>
+                    <p>
+                      MONITOR 버튼을 눌러 화면의 출력 이름을 선택한 뒤, 큰 원형
+                      노브를 돌려 해당 출력의 볼륨을 조절합니다. 아래 사진의
+                      레벨은 사운드체크를 위한 권장 시작점입니다.
+                    </p>
+                  </div>
+                </div>
+              </header>
+
+              <div className="apollo-output-gallery">
+                <figure className="apollo-output-setting apollo-main-setting">
+                  <div className="apollo-output-photo">
+                    <img
+                      src="/media/apollo-monitor-main.webp"
+                      alt="Apollo x4에서 MONITOR가 선택되고 메인 QSC 스피커 출력 레벨이 낮게 설정된 모습"
+                      width="2100"
+                      height="1576"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>SAFE START</span>
+                  </div>
+                  <figcaption>
+                    <div>
+                      <span>MONITOR</span>
+                      <strong>메인 스피커</strong>
+                    </div>
+                    <p>
+                      <b>낮게 시작</b>
+                      피드백이 안생기게 천천히 올립니다.
+                    </p>
+                  </figcaption>
+                </figure>
+
+                <figure className="apollo-output-setting">
+                  <div className="apollo-output-photo">
+                    <img
+                      src="/media/apollo-monitor-hp1.webp"
+                      alt="Apollo x4에서 HP1이 선택되고 인이어 그룹 1 레벨이 LED 링 중앙에서 시계 방향으로 한 칸 지난 위치에 설정된 모습"
+                      width="2100"
+                      height="1576"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>RECOMMENDED</span>
+                  </div>
+                  <figcaption>
+                    <div>
+                      <span>HP 1</span>
+                      <strong>인이어 모니터 그룹 1</strong>
+                    </div>
+                    <p>
+                      <b>권장 시작점</b>
+                      LED 링 중앙에서 시계 방향으로 1칸
+                    </p>
+                  </figcaption>
+                </figure>
+
+                <figure className="apollo-output-setting">
+                  <div className="apollo-output-photo">
+                    <img
+                      src="/media/apollo-monitor-hp2.webp"
+                      alt="Apollo x4에서 HP2가 선택되고 인이어 그룹 2 레벨이 LED 링 중앙에서 시계 방향으로 한 칸 지난 위치에 설정된 모습"
+                      width="2100"
+                      height="1576"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>RECOMMENDED</span>
+                  </div>
+                  <figcaption>
+                    <div>
+                      <span>HP 2</span>
+                      <strong>인이어 모니터 그룹 2</strong>
+                    </div>
+                    <p>
+                      <b>권장 시작점</b>
+                      LED 링 중앙에서 시계 방향으로 1칸
+                    </p>
+                  </figcaption>
+                </figure>
+              </div>
+
+            </section>
+
             <div className="troubleshooting-heading">
               <div>
                 <span>COMMON TROUBLESHOOTING</span>
