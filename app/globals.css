@@ -2634,26 +2634,6 @@ section[id] {
   object-fit: cover;
 }
 
-.apollo-output-photo > span {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  background: rgba(8, 18, 15, 0.84);
-  color: var(--lime);
-  font-size: 0.75rem;
-  font-weight: 880;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(10px);
-}
-
-.apollo-main-setting .apollo-output-photo > span {
-  color: var(--amber);
-}
-
 .apollo-output-setting figcaption {
   display: grid;
   gap: 16px;

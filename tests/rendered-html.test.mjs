@@ -432,6 +432,7 @@ test("server-renders the Ollim Worship onboarding experience", async () => {
   assert.match(apolloOutputGuide, /src="\/media\/apollo-monitor-main\.webp"/);
   assert.match(apolloOutputGuide, /src="\/media\/apollo-monitor-hp1\.webp"/);
   assert.match(apolloOutputGuide, /src="\/media\/apollo-monitor-hp2\.webp"/);
+  assert.doesNotMatch(apolloOutputGuide, /SAFE START|RECOMMENDED/);
   assert.match(html, /Sony α7 IV/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-ports\.webp["']/);
   assert.match(html, /src=["']\/media\/sony-a7-iv-rear\.webp["']/);

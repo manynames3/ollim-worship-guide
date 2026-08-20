@@ -529,7 +529,6 @@ export default function Home() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>SAFE START</span>
                   </div>
                   <figcaption>
                     <div>
@@ -553,7 +552,6 @@ export default function Home() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>RECOMMENDED</span>
                   </div>
                   <figcaption>
                     <div>
@@ -577,7 +575,6 @@ export default function Home() {
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>RECOMMENDED</span>
                   </div>
                   <figcaption>
                     <div>
