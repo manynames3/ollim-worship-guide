@@ -1,28 +1,43 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
+
+import { fileURLToPath } from "node:url";
+import { Miniflare } from "miniflare";
 
 const templateRoot = new URL("../", import.meta.url);
 
 async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
+  // The generated bundle imports cloudflare:workers. Run it in workerd.
+  const root = new URL("../dist/server/", import.meta.url);
+  const modules = {};
+  for (const file of await readdir(root, { recursive: true })) {
+    if (file.endsWith(".js")) {
+      const contents = await readFile(new URL(file, root), "utf8");
+      modules[file.replaceAll("\\", "/")] = { type: "esm", contents };
+    }
+  }
+  const runtime = new Miniflare({
+    workers: [{
+      config: {
+        name: "ollim",
+        compatibilityDate: "2026-08-17",
+        compatibilityFlags: ["nodejs_compat"],
+        manifest: { mainModule: "index.js", modulesRoot: fileURLToPath(root), modules },
       },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+    }],
+  });
+  try {
+    const response = await runtime.dispatchFetch("http://localhost/", {
+      headers: { accept: "text/html" },
+    });
+    return new Response(await response.text(), {
+      status: response.status,
+      headers: response.headers,
+    });
+  } finally {
+    await runtime.dispose();
+  }
 }
 
 test("server-renders the Ollim Worship onboarding experience", async () => {

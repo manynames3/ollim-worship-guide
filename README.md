@@ -42,7 +42,7 @@ A song can make someone pause. A flower, a verse, or a moment of prayer can turn
 
 ## Local development
 
-Requires Node.js 22.13 or newer.
+Requires Node.js 22.19 or newer.
 
 ```bash
 npm install
